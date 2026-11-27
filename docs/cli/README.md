@@ -76,13 +76,29 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed skills`](./skills/README.md) | The Edith skill library: preview, copy, and install into detected agents |
 | [`ed download`](./download/README.md) | The download queue and the tools that back it |
 | [`ed running-apps`](./running-apps/README.md) | Running applications, and quitting them |
+| [`ed ports`](./ports/README.md) | Local servers listening on this Mac: who holds a port, opening and stopping them |
 | [`ed keyboard`](./keyboard/README.md) | Locking the keyboard so you can clean the keys |
 | [`ed tools`](./tools/README.md) | The command line tools Edith can install for you |
 | [`ed flags`](./flags/README.md) | The feature flags this Mac uses and the beta toggle |
 | [`ed shelf`](./shelf/README.md) | Files parked on the Shelf |
 | [`ed cleaner`](./cleaner/README.md) | Scanning and reclaiming disk space |
 | [`ed brew`](./brew/README.md) | Searching and managing Homebrew formulae and casks |
+| [`ed http`](./http/README.md) | Saved HTTP requests: listing, sending, running a collection, and converting curl commands |
 | [`ed cursors`](./cursors/README.md) | Cursor themes: listing packs, applying one, and restoring the macOS pointers |
+| [`ed voice`](./voice/README.md) | On-device dictation: status, history, vocabulary, language, and transcribing a file |
+| [`ed launchd`](./launchd/README.md) | Background items: launch agents, daemons and cron jobs, their logs, and controlling your own agents |
+| [`ed grab`](./grab/README.md) | Text Grab: reading text in images and the clipboard, and the grab history |
+| [`ed contexts`](./contexts/README.md) | Cloud, cluster and runtime contexts: listing them, switching safely and guarding production |
+| [`ed repos`](./repos/README.md) | Local repositories and worktrees: status, fetching, and pruning stale worktrees |
+| [`ed keys`](./keys/README.md) | Caps Lock as Hyper, Hyper shortcuts and turning every key back |
+| [`ed screen-saver`](./screen-saver/README.md) | An idle screen drawn by Edith: listing scenes, starting or stopping it, the scene and the idle minutes |
+| [`ed windows`](./windows/README.md) | Window switching: listing windows in recent order and focusing one by id |
+| [`ed tile`](./tile/README.md) | Window tiling: tiling the front window, moving it between displays, and listing shortcuts |
+| [`ed pet`](./pet/README.md) | A small animated pet beside the notch: listing pets, picking one, playing a mood and moving it |
+| [`ed menu-bar-styles`](./menu-bar-styles/README.md) | Menu bar styles: listing them, applying one, turning it off, and choosing displays |
+| [`ed cursor-effects`](./cursor-effects/README.md) | Pointer trails and click effects: listing styles, applying one, and turning them off |
+| [`ed wallpapers`](./wallpapers/README.md) | Live wallpapers: listing scenes, applying one or a video, pausing, and turning it off |
+| [`ed sounds`](./sounds/README.md) | Sound packs for typing, clicks and alerts: listing, applying, previewing and volume |
 | [`ed app-updates`](./app-updates/README.md) | Verified app installs, updates, inventory, and review-first removal |
 | [`ed site-audit`](./site-audit/README.md) | Site audits: projects, page selection, page scores, and saved runs |
 | [`ed code-stats`](./code-stats/README.md) | Your GitHub mirror, refresh schedule, identities, and code report |

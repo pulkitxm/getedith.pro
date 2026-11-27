@@ -42,6 +42,7 @@ present. JSON previews include `action`, `targets`, `applied`, `changed`, and
 | `ed app forward` | Advance through route history. |
 | `ed app snapshot` | Save rendered open windows as PNG files. |
 | `ed app notch` | Show the notch state, or open and close it. |
+| `ed app desktop` | Place, move and remove widgets on the desktop. |
 
 ## Commands
 
@@ -70,6 +71,7 @@ present. JSON previews include `action`, `targets`, `applied`, `changed`, and
 - [`ed app forward`](./forward.md)
 - [`ed app snapshot`](./snapshot.md)
 - [`ed app notch`](./notch.md)
+- [`ed app desktop`](./desktop.md)
 
 ## Exit codes
 
