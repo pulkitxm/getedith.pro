@@ -86,14 +86,12 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed http`](./http/README.md) | Saved HTTP requests: listing, sending, running a collection, and converting curl commands |
 | [`ed cursors`](./cursors/README.md) | Cursor themes: listing packs, applying one, and restoring the macOS pointers |
 | [`ed voice`](./voice/README.md) | On-device dictation: status, history, vocabulary, language, and transcribing a file |
-| [`ed launchd`](./launchd/README.md) | Background items: launch agents, daemons and cron jobs, their logs, and controlling your own agents |
+| [`ed launchd`](./launchd/README.md) | Background items in Running Apps: launch agents, daemons and cron jobs, their logs, and controlling your own agents |
 | [`ed grab`](./grab/README.md) | Text Grab: reading text in images and the clipboard, and the grab history |
-| [`ed contexts`](./contexts/README.md) | Cloud, cluster and runtime contexts: listing them, switching safely and guarding production |
-| [`ed repos`](./repos/README.md) | Local repositories and worktrees: status, fetching, and pruning stale worktrees |
 | [`ed keys`](./keys/README.md) | Caps Lock as Hyper, Hyper shortcuts and turning every key back |
 | [`ed screen-saver`](./screen-saver/README.md) | An idle screen drawn by Edith: listing scenes, starting or stopping it, the scene and the idle minutes |
 | [`ed windows`](./windows/README.md) | Window switching: listing windows in recent order and focusing one by id |
-| [`ed tile`](./tile/README.md) | Window tiling: tiling the front window, moving it between displays, and listing shortcuts |
+| [`ed tile`](./tile/README.md) | Window tiling: tiling the front window, zones, arranging every window, workspaces and app rules |
 | [`ed pet`](./pet/README.md) | A small animated pet beside the notch: listing pets, picking one, playing a mood and moving it |
 | [`ed menu-bar-styles`](./menu-bar-styles/README.md) | Menu bar styles: listing them, applying one, turning it off, and choosing displays |
 | [`ed cursor-effects`](./cursor-effects/README.md) | Pointer trails and click effects: listing styles, applying one, and turning them off |

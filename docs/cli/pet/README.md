@@ -1,6 +1,6 @@
 # `ed pet`
 
-`ed pet` is the command-line surface for the Notch Pet page under Mac Utilities. It lists the six original pets drawn for Edith, picks one and its colourway, plays a mood to test it, moves it to the other side of the notch and tucks it away.
+`ed pet` is the command-line surface for the Notch Pet page under Mac Utilities. It lists the twelve original pets drawn for Edith, picks one and its colourway, plays a mood to test it, moves it to the other side of the notch and tucks it away.
 
 [The `ed` command line](../README.md)
 

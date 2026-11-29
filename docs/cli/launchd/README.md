@@ -1,6 +1,6 @@
 # `ed launchd`
 
-`ed launchd` is the command-line surface for the Background Items page under Developer. It lists what runs in the background on this Mac: your launch agents, the agents and daemons installed for every user, jobs that apps registered with launchd, and the lines in your crontab, with each schedule in plain words, the live state and the last exit code.
+`ed launchd` is the command-line surface for the Background items tab of Running Apps. It lists what runs in the background on this Mac: your launch agents, the agents and daemons installed for every user, jobs that apps registered with launchd, and the lines in your crontab, with each schedule in plain words, the live state and the last exit code.
 
 [The `ed` command line](../README.md)
 
