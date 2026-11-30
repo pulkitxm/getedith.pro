@@ -114,10 +114,13 @@ the process state between metric records.
 | `ed machines unmount` | Unmounts it again and tidies the folder away. Aliased `umount`. |
 | `ed machines mounts` | Lists every machine file system Edith mounted or can see, and whether each one still answers. |
 | `ed machines mount-reveal` | Reveals a mounted machine file system in Finder. |
+| [`ed machines host-keys`](./host-keys.md) | Reviews saved host-key fingerprints without connecting, and compares one you trust. |
+| [`ed machines toolchain`](./toolchain.md) | Compares a local repository's declared tool versions with this Mac and saved machines. |
 | `ed machines terminal broadcast` | Sends one line to every terminal tab already open for one machine in the Edith app. |
 
-Ten more subcommands live under `ed machines` and are documented on seven
+Eleven more subcommands live under `ed machines` and are documented on eight
 further pages: [`docker`](../machines-docker/README.md), [`files`](../machines-files/README.md),
+[`env`](../machines-env/README.md),
 [`power`](../machines-power/README.md), [`services`](../machines-power/README.md),
 [`kill`](../machines-power/README.md), [`broadcast`](../machines-power/README.md),
 [`thermal`](../machines-thermal/README.md), [`control`](../machines-control/README.md),

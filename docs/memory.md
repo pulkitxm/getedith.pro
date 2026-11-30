@@ -12,7 +12,7 @@ The Memory screen has seven areas:
 | Area | Purpose |
 | --- | --- |
 | Chat | Ask questions over your own history, inspect supporting citations and request a three-lens second opinion. |
-| Capture | Record speech and queue it safely when the backend is unavailable. |
+| Capture | Record, pause, play and keep voice memos, hand them to Studio, and queue them safely when the backend is unavailable. |
 | Desk | Review current work assembled from the memory. |
 | Library | Add notes, audio, images, video and PDFs; search and inspect the resulting episodes. |
 | Mind | Inspect observations, beliefs, entities and other derived memory. |
@@ -24,6 +24,29 @@ can be interpreted by the vision service, and text is split and embedded for
 retrieval. Chat answers can cite the episodes that support them. The system also
 runs scheduled reflection to build higher-level memory from the material you gave
 it.
+
+## Voice capture
+
+Capture records a local WAV with the microphone. Pause and Resume exclude the
+paused time from the memo, and the timer rests while paused. A stopped memo can be
+played, sent to Studio's Files library, remembered (queued for Memory) or
+discarded. Leaving Capture, an audio write failure or a microphone change stops
+the recording and keeps the captured audio. Live text uses on-device speech
+recognition only when it is already authorized; recording works without it.
+Show recordings opens the capture folder under Memory's extension data.
+
+The Voice capture shortcut, Control + Option + Command + D by default, opens
+Capture. Once Edith has microphone access it also starts or stops a memo; before
+that it only opens Capture, so the microphone permission prompt appears when you
+press Record. Change or clear the shortcut in Memory's settings or in Shortcuts
+settings. The [`capture`](cli/memory/capture.md) command drives the same
+recorder from the terminal.
+
+Other extensions can save text to Memory through the `memory.saveRelease`
+worker operation, which Release inbox uses. It accepts
+`{"name":"release-<slug>.txt","text":"..."}` with a name of up to 128 bytes and
+text of up to 12,000 bytes, ingests it as one note and fails unless Memory
+confirms an ingested or duplicate episode.
 
 ## Host requirements
 

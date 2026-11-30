@@ -13,6 +13,8 @@ The extension identifier is `bifrost`; its displayed name is Bifrost.
 | [`ed bifrost convert <sentence>`](./convert.md) | Converts units |
 | [`ed bifrost reindex`](./reindex.md) | Rebuilds the application index |
 | [`ed bifrost clear`](./clear.md) | Resets learned ranking, retaining favorites and aliases |
+| [`ed bifrost actions [query]`](./actions.md) | Lists, or with `--run` performs, the actions running extensions offer |
+| [`ed bifrost gestures`](./gestures.md) | Assigns extra mouse buttons and drags to launcher actions |
 
 All commands accept `--json`. `ed bifrost` defaults to `ls`; `list` is an alias
 for `ls`. Commands are served by the installed extension through Edith's CLI.
@@ -22,6 +24,14 @@ The application index scans the standard application folders without Spotlight.
 It is cached under the extension's data root and refreshed on first use or when
 opening the bar after five minutes. `reindex` requests a fresh scan and returns
 before it completes. Use `ls` after indexing finishes.
+
+## Extension actions
+
+The Extension actions command turns the bar into a list of what your running
+extensions offer, such as Caliper's tools or a Home card's buttons, with a
+Recent scope. A catalog action also shows up in ordinary searches. `ed bifrost
+actions` lists the same actions and `--run <key>` performs one. Both need Edith
+running with Bifrost on, and exit 4 otherwise or when an action is refused.
 
 ## Sources
 
@@ -66,7 +76,9 @@ placeholder sits bare, inside double quotes or inside single quotes.
 Quicklinks, snippets and shell commands are editable in settings and support local
 JSON import/export. Plain Raycast Quicklinks and Snippets JSON can be imported.
 Supported placeholders are `{query}`, `{argument}`, `{clipboard}`, `{selection}`,
-`{date}`, `{time}` and `{uuid}`. A format after a colon customizes dates and times.
+`{date}`, `{time}`, `{uuid}` and `{cursor}`. A format after a colon customizes dates
+and times. `{cursor}` marks where Longhand leaves the cursor after expanding a
+snippet keyword; `ed longhand ls` lists the keywords it expands.
 Shell placeholder values are passed through environment variables rather than
 interpolated as executable input.
 

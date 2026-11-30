@@ -4,9 +4,18 @@ Live Wallpapers is the Edith extension (`liveWallpapers`, page under Media, comm
 
 ## Scenes
 
-There are ten scenes, each drawn by Edith from a small Metal shader rather than from images or video: Aurora Curtains, Colour Drift, Starfield, Rain on Glass, Ocean Swell, Fireflies, Ink Clouds, Tile Shift, Dune Ripples and Nebula. Every scene has three or four colour presets. Nothing is downloaded, and the scenes look the same on every Mac.
+There are 48 scenes, each drawn by Edith from a small Metal shader rather than from images or video, in six groups:
 
-The gallery shows a still of each scene. Only the card under the pointer, or the one you last picked when the pointer is elsewhere, moves, so the page itself stays cheap. Click a colour dot to pick a preset, then Apply.
+- Sky and space: Aurora Curtains, Starfield, Nebula, Spiral Galaxy, Event Horizon, Ringed Planet, Meteor Shower and Moonrise.
+- Nature: Ocean Swell, Fireflies, Dune Ripples, Misty Peaks, Mirror Lake, Foggy Pines, Windy Meadow, Drifting Clouds, Thunderstorm, Snowfall, Blossom Breeze, Autumn Leaves, Sunlit Shallows, Koi Pond and Jellyfish.
+- Abstract: Colour Drift, Ink Clouds, Mesh Gradient, Lava Lamp, Plasma, Silk Folds, Flow Lines, Topography, Bokeh Lights and Iridescent Foil.
+- Geometric: Tile Shift, Hex Pulse, Stained Glass, Kaleidoscope, Bauhaus, Truchet Weave and Halftone Waves.
+- Retro: Retro Sunset, Code Rain, Circuit Board and Hyperspace.
+- Cozy: Rain on Glass, Night City, Fireplace and Lantern Festival.
+
+Every scene has three or four colour presets. The scenes download once to an activated Edith and then work offline; they look the same on every Mac.
+
+The gallery shows a still of each scene, and the chips above it narrow the gallery to one group. Only the card under the pointer, or the one you last picked when the pointer is elsewhere, moves, so the page itself stays cheap. Click a colour dot to pick a preset, then Apply.
 
 ## Your own video
 
@@ -27,7 +36,7 @@ A resting wallpaper stops drawing completely and keeps its last frame on screen.
 - on battery, when Rest on battery is on in Live Wallpapers settings,
 - and while you pause it from the page, the Home widget or `ed wallpapers pause`.
 
-Scenes draw at 30 frames per second, or 15 when you choose it in settings. Balanced detail draws at half resolution and scales up, which looks the same for these soft scenes and costs a quarter of the pixels. Measured on an Apple silicon Mac, one scene at 1512 by 982 pixels and 30 frames per second used under 1% of one CPU core and about 2 ms of GPU time per frame; a resting wallpaper does no work at all.
+Scenes draw at 30 frames per second, or 15 when you choose it in settings. Balanced detail draws at half resolution and scales up, which looks the same for these soft scenes and costs a quarter of the pixels. Measured on an Apple silicon Mac, one scene at 1512 by 982 pixels and 30 frames per second used under 1% of one CPU core and about 2 ms of GPU time per frame, and no scene takes more than about 1 ms of GPU time at the Balanced half resolution; a resting wallpaper does no work at all.
 
 ## The macOS desktop picture
 

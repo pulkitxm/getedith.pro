@@ -41,7 +41,15 @@ ed studio run image.convert *.heic --set format=jpg --output-dir ~/Desktop/conve
 ed studio run video.to-gif demo.mov --set range=0:02-0:06 --set width=480
 ed studio run pdf.redact contract.pdf --set "terms=Jane Doe" --set phones=true
 ed studio run pdf.scan receipt-1.jpg receipt-2.jpg --set look=mono
+ed studio run font.proof-sheet --set faces=Helvetica,Helvetica-Bold --set "sample=Hello नमस्ते" --set sizes=18,36
+ed studio run font.proof-sheet Regular.ttf Bold.ttf --output-dir ~/Desktop/proofs
 ```
+
+Font proof sheets take installed PostScript names in `faces` (see
+[`ed studio fonts`](./fonts.md)) and up to 12 TTF, OTF, TTC, OTC or DFONT files,
+24 faces in all. Each file adds every face it holds. The sample holds up to 2000
+characters and `sizes` takes up to 8 point sizes from 8 to 96. Fonts are read in
+place and never installed.
 
 ## Tools
 
@@ -149,6 +157,7 @@ Every tool id `ed studio run` accepts, in the order `ed studio tools` lists them
 | `web.to-pdf` | HTML to PDF | Save any web page as a PDF, split into printable pages or as one long page. |
 | `web.to-image` | HTML to image | Capture a web page as a PNG or JPG screenshot, including the full scroll height. |
 | `web.html-to-pdf` | HTML file to PDF | Render saved HTML pages to PDF with the same engine as Safari. |
+| `font.proof-sheet` | Font proof sheet | Compare font faces with your sample and export a PDF with family, style, size and missing glyphs. |
 | `files.zip` | Compress to ZIP | Bundle files and folders into one ZIP archive that opens anywhere. |
 | `files.unzip` | Extract archive | Open ZIP, TAR, GZ, BZ2, XZ, 7Z, RAR and other archives into a folder. |
 | `files.tar` | Create TAR archive | Pack files into a .tar.gz or .tar.xz archive for Unix and Linux systems. |

@@ -76,6 +76,7 @@ are ignored so their output paths and postprocessing commands cannot alter a job
 | [`ed download open <n>`](./open.md) | Opens completed files. |
 | [`ed download reveal <n>`](./reveal.md) | Reveals completed files in Finder. |
 | [`ed download tool`](./tool.md) | Reports yt-dlp; `--update` requests its self-update. |
+| [`ed download inbox`](./inbox.md) | Reviews recent files in a folder you choose and moves ready ones by hand. |
 
 All commands accept `--json`. `ed downloads` and `ed dl` are aliases;
 `ed download` defaults to `ls`. Queue mutations require the background agent;
@@ -92,6 +93,7 @@ ed download ls --json
 ## Related commands
 
 - [`ed download add`](./add.md)
+- [`ed download inbox`](./inbox.md)
 - [`ed tools`](../tools/README.md)
 - [`ed music`](../music/README.md)
 - [All `ed` commands](../README.md)

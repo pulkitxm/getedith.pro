@@ -6,14 +6,19 @@ against this Mac or one configured SSH machine.
 
 `ed code-review` defaults to `ed code-review projects`. A local or remote Quinjet CLI
 must be installed and able to return its current JSON format. The Edith Code Review
-extension does not have to be enabled.
+extension does not have to be enabled for discovery and standalone launch. The
+review inbox and parent board commands need the enabled extension and the GitHub
+CLI signed in to github.com on this Mac.
 
 ## At a glance
 
 | Command | What it does |
 | --- | --- |
 | `ed code-review projects` | List recent projects and their worktrees |
-| `ed code-review worktrees <path>` | List every worktree for a project or worktree path |
+| `ed code-review worktrees <path>` | List every worktree for a project or worktree path, with local change status |
+| `ed code-review inbox` | List pull requests waiting on you or your teams |
+| `ed code-review inbox-open <id>` | Recheck an inbox pull request and open it in a review session |
+| [`ed code-review parent-board <owner/repository> --parent <branch>`](./parent-board.md) | Show open and landed task pull requests for one parent branch |
 | `ed code-review open <path>` | Print the exact launch command without running it |
 | `ed code-review launch <path>` | Run a standalone Quinjet process in the current terminal or cmux |
 | `ed code-review status [session]` | Show one native session in the running Edith page |
@@ -26,8 +31,8 @@ extension does not have to be enabled.
 
 ## Targeting
 
-Every command accepts `--machine <name>`. Omit it, or use `--machine local`, for
-this Mac. A configured machine name, SSH alias, UUID or unique prefix resolves
+Discovery, launch and native session commands accept `--machine <name>`. Omit
+it, or use `--machine local`, for this Mac. A configured machine name, SSH alias, UUID or unique prefix resolves
 through Edith's machine directory. The command connects through Edith's shared
 SSH control socket and gives that socket to Quinjet for remote discovery and
 launch.
@@ -120,6 +125,58 @@ the only native session cannot be closed.
 client used by the picker, then replaces the review in the same tab. Both route
 through the same app-side operation method used by the corresponding buttons.
 
+## Worktree status
+
+On this Mac, `ed code-review worktrees` runs one read-only `git status` per
+worktree, at most four at a time, using the `git` found on your tool path. Git
+runs with optional locks and filesystem monitoring disabled, so reading status
+never refreshes the index or rewrites worktree records, and it never searches
+parent folders for another repository. The state column shows `clean`,
+`uncommitted changes`, `missing folder` or `status unavailable` next to
+`current`, `detached`, `locked` and `prunable`. A failed status read is reported
+as unavailable, never as clean, and does not stop you from opening the
+worktree. A missing folder does. Remote machines report no change status.
+
+The worktree list in Code Review reads the same status when it opens, for the
+worktrees it shows, and offers Show in Finder for each local worktree that can
+be opened.
+
+## Review inbox
+
+`ed code-review inbox` lists open pull requests where you or one of your teams is a
+requested reviewer, pull requests assigned to you, and your own open pull
+requests. It uses the GitHub CLI account signed in to github.com and the
+repositories chosen on the Home GitHub card. With no card, every repository you
+can read is included. Each category loads up to 50 recently updated pull
+requests, and the output says when more exist.
+
+```sh
+ed code-review inbox
+ed code-review inbox --json
+ed code-review inbox --repository example/app --kind review --filter search
+ed code-review inbox-open PR_example
+```
+
+| Name | Values | What it does |
+| --- | --- | --- |
+| `--repository <owner/name>` | repository | Only show one repository |
+| `--kind <kind>` | `review`, `assigned`, `authored` | Only show one reason |
+| `--filter <text>` | text | Match titles, repositories, numbers, authors, labels and teams |
+| `--json` | flag | Emit an array of pull requests on stdout |
+
+`inbox-open <id>` takes an id from the last inbox refresh. It rechecks the
+account, the open state and the reason the pull request is waiting on you, then
+opens it with `quinjet tui --pr <number>` in the recent local project whose
+GitHub `origin` matches. It never checks out the pull request branch. Running it
+again for the same pull request focuses the session already showing it instead
+of opening another. A pull request with no matching local project exits 3 and
+asks you to open a local checkout first. A pull request that is no longer
+waiting on you also exits 3. GitHub rate limits pause requests until the time
+GitHub gives, and the last results stay on screen.
+
+The Review inbox section of the Code Review page offers the same list, filters
+and open action, and refreshes every two minutes while it is visible.
+
 ## JSON
 
 `projects --json` returns `local`, `machine` and `projects`. Each project has
@@ -127,8 +184,17 @@ through the same app-side operation method used by the corresponding buttons.
 `machine` and `worktrees`.
 
 A worktree object has these stable keys: `bare`, `branch`, `canOpen`, `current`,
-`detached`, `displayName`, `head`, `locked`, `path` and `prunable`. Nullable
-values are JSON null. Object keys are sorted.
+`detached`, `dirty`, `displayName`, `head`, `locked`, `missing`, `path`,
+`prunable` and `statusError`. `dirty`, `missing` and `statusError` come from the
+local status read and are null in `projects` output and on remote machines.
+Nullable values are JSON null. Object keys are sorted.
+
+`inbox --json` returns an array of pull requests with `id`, `repository`,
+`number`, `title`, `author`, `url`, `updatedAt` (ISO 8601), `isDraft`,
+`reviewDecision`, `checks`, `labels`, `roles` and `teams`. `roles` holds
+`review`, `assigned` or `authored`. `teams` lists the requested teams, as
+`organization/slug`, that put the pull request in your inbox. `inbox-open --json`
+returns `repository`, `number`, `sessionID` and `reused`.
 
 `open --json` and `launch --json` return `arguments`, `command`,
 `currentDirectory`, `executable`, `launched`, `local`, `machine`, `terminal` and

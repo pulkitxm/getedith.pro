@@ -26,11 +26,13 @@ the UI would act on.
 | `ed clipboard ls` | List the history, pinned first, with each entry's number |
 | `ed clipboard stats` | How many entries there are, what they weigh, and the split by family |
 | `ed clipboard get <index>` | Print one entry as plain text on stdout |
-| `ed clipboard copy <index>` | Put one entry back on the pasteboard and bump it to the top |
+| `ed clipboard inspect <index>` | List or preview the representations of one entry |
+| `ed clipboard copy <index>` | Put one entry back on the pasteboard and bump it to the top; `--type` copies one representation |
 | `ed clipboard pin <index>` | Keep one entry at the top and out of the retention sweep |
 | `ed clipboard unpin <index>` | Let one entry age out again |
 | `ed clipboard rm <index>` | Preview forgetting one entry and deleting its blob; `--yes` applies it |
 | `ed clipboard clear` | Preview forgetting the whole history; `--yes` applies it |
+| `ed clipboard scratch` | Edit text in a floating scratch buffer, then copy or save it |
 
 A bare `ed clipboard` runs `ls`. `ls` also answers to `list`, and `stats` also
 answers to `size`.
@@ -40,11 +42,13 @@ answers to `size`.
 - [`ed clipboard ls`](./ls.md)
 - [`ed clipboard stats`](./stats.md)
 - [`ed clipboard get`](./get.md)
+- [`ed clipboard inspect`](./inspect.md)
 - [`ed clipboard copy`](./copy.md)
 - [`ed clipboard pin`](./pin.md)
 - [`ed clipboard unpin`](./unpin.md)
 - [`ed clipboard rm`](./rm.md)
 - [`ed clipboard clear`](./clear.md)
+- [`ed clipboard scratch`](./scratch.md)
 
 ## Exit codes
 
@@ -117,6 +121,11 @@ hint: pass 0 or more
   new entries. `ed extensions enable clipboard` turns capture on, and
   `ed config ls --group clipboard` lists the retention, hotkey, ignore-list and
   capture switches that shape what ends up here.
+- **Secret refusal is opt in.** With **Skip likely passwords and keys** on in
+  Clipboard settings (`clipboardRefuseSecrets`), a copy whose text looks like a
+  token, private key or password assignment is not recorded. Only the first
+  1 MB of a copy is checked; longer text is still recorded. File links and file
+  lists are never checked, and HTML is checked as its visible text.
 - **`preview` is a preview.** It is capped at 500 characters, so it is a search
   target and a display string, not the content. Use `get` for the content.
 - **Everything works with the app closed.** Nothing in this group waits on

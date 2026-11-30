@@ -1,7 +1,10 @@
 # `ed calendar join`
 
 Finds an event by exact ID, exact title, or an unambiguous title fragment and
-opens its detected meeting URL.
+opens its detected meeting URL. The link opens in the app chosen for that
+meeting service in Calendar settings, or the default app. When Calendar settings
+ask for Presenter Mode on join, Presenter starts first, and the join stops with
+exit 4 if Presenter is off.
 
 ```text
 ed calendar join <event> [--json]

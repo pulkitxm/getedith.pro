@@ -22,6 +22,7 @@ the collecting process; application duration does not.
 - [`ed attention categories`](./categories/README.md)
 - [`ed attention rules`](./rules/README.md)
 - [`ed attention focus`](./focus/README.md)
+- [`ed attention breaks`](./breaks/README.md)
 - [`ed attention doctor`](./doctor.md)
 - `ed attention extension install`
 - `ed attention extension open`
@@ -31,7 +32,7 @@ the collecting process; application duration does not.
 
 A bare `ed attention` runs `status`. Events live in the background agent's
 `~/Library/Application Support/Edith/edith.sqlite` database. Settings, focus sessions,
-and pending delivery files live in its `attention` directory. These paths follow
+screen break state, and pending delivery files live in its `attention` directory. These paths follow
 the app's data directory in test or development environments. CLI event queries
 report agent failures instead of returning an empty summary.
 

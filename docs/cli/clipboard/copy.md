@@ -3,13 +3,14 @@
 Puts one entry back on the pasteboard, the same as clicking it in the panel.
 
 ```
-ed clipboard copy <index> [--plain] [--json]
+ed clipboard copy <index> [--plain] [--type <type>] [--json]
 ```
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
 | `<index>` | integer, from 1 | required | The entry number, counting from 1. |
 | `--plain` | flag | off | Copy as plain text even when the entry is styled. |
+| `--type` | type identifier or number | none | Copy only this representation, by type identifier or by its number. |
 | `--json` | flag | off | Emit JSON on stdout. |
 
 `--json` is the entry object exactly as `ls` emits it, with no extra keys. It
@@ -30,12 +31,20 @@ the pasteboard is stamped with a private `com.pulkit.edith.clipboard.own` type,
 which is how the app's watcher knows this came from Edith and does not file it
 as a fresh entry.
 
+`--type` copies one representation that
+[`ed clipboard inspect`](./inspect.md) lists, by its type identifier or number,
+and leaves the others off the pasteboard. While the entry is still the current
+pasteboard every listed type can be copied; afterwards only the saved copy can.
+`--type` cannot be combined with `--plain`. With `--json` the entry object gains
+a `representation` key describing the copied type.
+
 Examples:
 
 ```
 ed clipboard copy 1
 ed clipboard copy 4 --plain
 ed clipboard copy 2 --json
+ed clipboard copy 1 --type public.html
 ```
 
 ```

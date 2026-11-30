@@ -34,7 +34,7 @@ ed app pins --reset
 `shown` is false for a pinned extension that is off or not installed; its row
 returns when it is turned on. `customized` is false while the sidebar follows
 the profile's starter pages. The sidebar order is the order of `pins`, and
-Option-1 to Option-8 select the sidebar rows in that order, starting with Home.
+Control-1 to Control-8 select the sidebar rows in that order, starting with Home.
 The main window process must be running; without it the command exits 4.
 
 ## Where to go next

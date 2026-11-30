@@ -19,8 +19,11 @@ was.
 | `ed calendar open` | Opens the Calendar application |
 | `ed calendar join <event>` | Opens the meeting link for an event ID or unambiguous title |
 | `ed calendar directions <event>` | Opens the event location in Maps |
+| `ed calendar availability` | Lists open times for a meeting length without event details, optionally copied |
+| `ed calendar cost <event> --scenario 6x90` | Estimates the event's cost from your own headcount and hourly rates |
 
-`ed calendar list` is an alias for `ed calendar ls`.
+`ed calendar list` is an alias for `ed calendar ls`, and `ed calendar free` is
+an alias for `ed calendar availability`.
 
 ## Commands
 
@@ -28,14 +31,16 @@ was.
 - [`ed calendar open`](./open.md)
 - [`ed calendar join`](./join.md)
 - [`ed calendar directions`](./directions.md)
+- [`ed calendar availability`](./availability.md)
+- [`ed calendar cost`](./cost.md)
 
 ## Exit codes
 
 | Code | When |
 | --- | --- |
 | 0 | Events were printed, including the case where the window holds none |
-| 2 | `--days` was outside 0 through 120, had no value or was not an integer, or the command line carried an unknown flag |
-| 3 | `join` or `directions` could not find one unambiguous event |
+| 2 | `--days` was outside 0 through 120, had no value or was not an integer, an `availability` option or a `cost` assumption was invalid, or the command line carried an unknown flag |
+| 3 | `join`, `directions` or `cost` could not find one unambiguous event |
 | 4 | The menu bar app is not running, the Calendar extension is off, macOS has not granted calendar access, or the app did not answer within 4 seconds |
 
 ## Notes and gotchas
@@ -49,7 +54,7 @@ was.
 - Every window starts at midnight today. A positive value ends at midnight that
   many days later. `--days 0` ends at the moment the command starts, so it includes
   events from earlier today.
-- `join` and `directions` search the full 120-day window. An ID returned by
+- `join`, `directions` and `cost` search the full 120-day window. An ID returned by
   `ed calendar ls --days 120 --json` can therefore be used by either action.
 - Ordering is fixed: all-day events first, then everything else by start time
   ascending. The JSON array uses the same order as the table.
@@ -58,12 +63,15 @@ was.
   when the same invitation lands in two calendars. The surviving row keeps
   whichever calendar EventKit listed first.
 - A meeting link is detected, not stored. `ed` shows the event's own URL when it
-  points at a known conferencing host, and otherwise the first such link found
-  in the location and notes. The hosts are `zoom.us`, `meet.google.com`,
-  `teams.microsoft.com`, `teams.live.com`, `webex.com`, `whereby.com`,
-  `meet.jit.si`, `chime.aws`, `gotomeeting.com`, `bluejeans.com` and `8x8.vc`,
-  including their subdomains. A link to anything else is left in `location` and
-  `meetingURL` stays `null`.
+  points at a known meeting service, and otherwise the first such link found in
+  the location and notes, preferring a video link over a dial-in number. The
+  detector knows the common services (Zoom, Google Meet, Teams, Webex, Whereby,
+  Jitsi, Chime and many more) including their tenant subdomains, the native
+  `zoommtg:`, `msteams:`, `webex:`, `facetime:` and `tel:` links, and unwraps
+  Outlook SafeLinks. Lookalike hosts, links with credentials and unknown hosts are
+  left in `location` and `meetingURL` stays `null`.
+- `join` follows the Calendar settings: it starts Presenter Mode first when asked
+  to and opens the link in the app chosen for that meeting service.
 - Times are transported and printed as two different things. `--json` gives
   ISO 8601 in UTC; the table renders in the local time zone with localised day
   and month names, so the two can look like different days near midnight.

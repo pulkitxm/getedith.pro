@@ -12,7 +12,8 @@ text, position and removal mutations work without Edith running. `share` asks
 the running Shelf to send the selected items with AirDrop.
 
 Items are numbered from 1, newest first by the time they were added. That
-number is what `path`, `update`, `rm`, `open`, `reveal` and `share` take. It is
+number is what `path`, `update`, `rm`, `open`, `reveal`, `share`, `copy-path`,
+`rename` and `qr --item` take. It is
 `ed`'s own ordering: the notch tray shows the newest file first too, so the
 number here names a row in this listing.
 
@@ -32,6 +33,15 @@ number here names a row in this listing.
 | `ed shelf open <n...>` | Opens selected items in their default applications. |
 | `ed shelf reveal <n...>` | Reveals selected items in Finder. |
 | `ed shelf share <n...>` | Sends selected items with AirDrop. |
+| `ed shelf copy-path <n...>` | Copies the parked paths of selected items in one of five formats. |
+| `ed shelf rename <n...>` | Previews a batch rename of selected shelf copies and saves the plan. |
+| `ed shelf rename-apply <plan>` | Applies a saved rename plan with `--yes`. |
+| `ed shelf rename-history` | Lists finished renames, newest first. |
+| `ed shelf rename-undo <record>` | Previews restoring the names from a finished rename. |
+| `ed shelf metadata <file...>` | Shows embedded metadata and flags identifying fields. |
+| `ed shelf manifest create\|verify` | Creates or checks a SHA-256 manifest. |
+| `ed shelf qr` | Makes a QR code PNG from text or a text item. |
+| `ed shelf review` | Reviews text for likely credentials before you share it. |
 
 `ed shelf list` is the same command as `ed shelf ls`, and `ed shelf` with
 nothing after it runs `ls`, including its flags: `ed shelf --json` is
@@ -50,6 +60,15 @@ nothing after it runs `ls`, including its flags: `ed shelf --json` is
 - [`ed shelf open`](./open.md)
 - [`ed shelf reveal`](./reveal.md)
 - [`ed shelf share`](./share.md)
+- [`ed shelf copy-path`](./copy-path.md)
+- [`ed shelf rename`](./rename.md)
+- [`ed shelf rename-apply`](./rename-apply.md)
+- [`ed shelf rename-history`](./rename-history.md)
+- [`ed shelf rename-undo`](./rename-undo.md)
+- [`ed shelf metadata`](./metadata.md)
+- [`ed shelf manifest`](./manifest.md)
+- [`ed shelf qr`](./qr.md)
+- [`ed shelf review`](./review.md)
 
 ## Exit codes
 
@@ -91,6 +110,14 @@ probing state.
 - There is no `ed shelf get`, no `ed shelf copy` and no way to pull an item
   back out. `path` plus `cp` is the whole story, and the shelf's copy stays
   until you remove it.
+- The tools behind `rename`, `metadata`, `manifest`, `qr` and `review` also
+  open from the notch tray: right-click a file, or use the tray's more menu for
+  every file. Each opens in its own window so the notch can close while you
+  work. None of them live in Shelf settings.
+- A rename is journaled before any file moves. If Edith stops in the middle,
+  the next shelf read finishes or rolls it back. A journal that cannot be read
+  is moved aside to a `.rename-quarantined-<id>` folder in the shelf folder,
+  with any files it was holding, so `ls` and every other command keep working.
 - Local file, text, position and removal commands do not need the Shelf to be
   running, so you can park and read files even when the notch is hidden.
   `share` needs the Shelf turned on. Turn it on in the Library or with

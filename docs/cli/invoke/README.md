@@ -29,3 +29,13 @@ ed invoke usage usage.statusline.hook --json - --raw < synthetic-status.json
 ```
 
 The installed provider hook pipes its JSON input to `usage.statusline.hook`. It returns a JSON string, and `--raw` prints the provider's plain-text line. Input is limited to 512 KiB and must finish within five seconds. A document without usable limits returns an empty line. Disabling Usage restores the previous command or removes its exact owned hook; reenabling resumes only the saved opt-in connection. Foreign edits remain untouched. Explicitly disconnecting clears the connection intent.
+
+## Device scenes
+
+Save, preview and apply Simulator setups with the [Device scenes actions](./device-scenes.md).
+
+## Link routing and project presets
+
+Preview and save link routing with the [Crossway operations](../crossway/README.md),
+and save, open and retry project presets with the
+[Launchweave operations](../launchweave/README.md).

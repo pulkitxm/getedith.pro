@@ -104,6 +104,7 @@ For the machinery behind these commands, start at
 - [`ed memory claims`](./claims.md)
 - [`ed memory corroborate`](./corroborate.md)
 - [`ed memory runs`](./runs.md)
+- [`ed memory capture`](./capture.md)
 - [`ed memory chat`](./chat.md)
 - [`ed memory conversations`](./conversations.md)
 - [`ed memory forget`](./forget.md)

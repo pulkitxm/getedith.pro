@@ -18,7 +18,8 @@
 | [`ed app-updates snooze`](./snooze.md) | Hides one update for a duration. |
 | [`ed app-updates exclude`](./exclude.md) | Stops offering updates for a bundle identifier. |
 | [`ed app-updates reset`](./reset.md) | Clears ignore, snooze and exclude policy. |
+| [`ed app-updates inspect-package`](./inspect-package.md) | Reads installer package declarations and prints a concise manifest. |
 
-Commands run locally and do not require Edith to be open. `inventory`, `updates`, `history`, and `scan` are read-only. `update`, `remove`, and `install` require `--yes` before applying their reviewed plan.
+Commands run locally and do not require Edith to be open. `inventory`, `updates`, `history`, `scan`, and `inspect-package` are read-only. `update`, `remove`, and `install` require `--yes` before applying their reviewed plan.
 
 The App Updates extension settings explain the same supported paths and safety rules in the app.

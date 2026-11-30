@@ -16,5 +16,6 @@
 | [`ed site-audit start`](./start.md) | Audits the selected pages. |
 | [`ed site-audit stop`](./stop.md) | Cancels a running audit after `--yes`. |
 | [`ed site-audit run`](./run.md) | Shows one run, its issues, and a social card. |
+| [`ed site-audit certificate`](./certificate.md) | Shows or checks the site's TLS certificate. |
 
-`ls` is the default, so a bare `ed site-audit` lists projects. `ls` is also `list`, and `delete` is also `rm`.
+`ls` is the default, so a bare `ed site-audit` lists projects. `ls` is also `list`, `delete` is also `rm`, and `certificate` is also `cert`.

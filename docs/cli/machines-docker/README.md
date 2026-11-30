@@ -48,6 +48,8 @@ being the usual example.
 | `ed machines docker rmi` | Removes an image. Destructive, needs `--yes`. Aliased `remove-image`. |
 | `ed machines docker volume-rm` | Removes a volume and the data in it. Destructive, needs `--yes`. |
 | `ed machines docker prune` | Reclaims space from unused objects. Destructive, needs `--yes`. |
+| [`ed machines docker compose config`](./compose-config.md) | Prints and saves a masked effective configuration revision. Starts nothing. |
+| [`ed machines docker compose compare`](./compose-compare.md) | Compares images, bind mounts, ports and port conflicts in two saved revisions. |
 | `ed machines docker compose ls` | Lists compose projects. Runs when you name no compose subcommand. Aliased `list`. |
 | `ed machines docker compose up` | Brings a project up in the background. |
 | `ed machines docker compose down` | Takes a project down, removing its containers and networks. Destructive. |

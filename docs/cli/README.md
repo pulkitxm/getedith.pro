@@ -61,10 +61,10 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed music`](./music/README.md) | Playback control and the local music library |
 | [`ed latex`](./latex/README.md) | LaTeX source projects, checked edits, PDF compilation, and GitHub pull requests |
 | [`ed studio`](./studio/README.md) | Studio: edit, convert and compress images, PDFs, video, audio and documents |
-| [`ed calendar`](./calendar/README.md) | Your agenda |
+| [`ed calendar`](./calendar/README.md) | Your agenda, open times and meeting cost |
 | [`ed camera`](./camera/README.md) | Edith Camera: framing, looks, backgrounds, overlays, scenes and pausing for any video app |
 | [`ed audio`](./audio/README.md) | Per-app volume for whatever is playing |
-| [`ed presenter`](./presenter/README.md) | Manual presenter mode at runtime |
+| [`ed presenter`](./presenter/README.md) | Manual presenter mode, screen annotation and the pointer ring |
 | [`ed agents`](./agents/README.md) | Live Herdr sessions on this Mac and your SSH machines |
 | [`ed code-review`](./code-review/README.md) | Discover, inspect and launch Quinjet review workspaces locally or on a configured machine |
 | [`ed database`](./database/README.md) | Saved database connections and capability reports through the authenticated local broker |
@@ -76,8 +76,11 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed skills`](./skills/README.md) | The Edith skill library: preview, copy, and install into detected agents |
 | [`ed download`](./download/README.md) | The download queue and the tools that back it |
 | [`ed running-apps`](./running-apps/README.md) | Running applications, and quitting them |
+| [`ed run` and `ed runs`](./run-inbox.md) | Wrapping a long command, its saved output and exit status, and completion notifications |
+| [Terminal](./terminal/README.md) | Opening a project folder in a new tab and exporting a demo from a VHS tape |
 | [`ed ports`](./ports/README.md) | Local servers listening on this Mac: who holds a port, opening and stopping them |
 | [`ed keyboard`](./keyboard/README.md) | Locking the keyboard so you can clean the keys |
+| [`ed longhand`](./longhand/README.md) | Expanding Bifrost snippet keywords as you type, and importing Espanso matches |
 | [`ed tools`](./tools/README.md) | The command line tools Edith can install for you |
 | [`ed flags`](./flags/README.md) | The feature flags this Mac uses and the beta toggle |
 | [`ed shelf`](./shelf/README.md) | Files parked on the Shelf |
@@ -98,7 +101,25 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed wallpapers`](./wallpapers/README.md) | Live wallpapers: listing scenes, applying one or a video, pausing, and turning it off |
 | [`ed sounds`](./sounds/README.md) | Sound packs for typing, clicks and alerts: listing, applying, previewing and volume |
 | [`ed app-updates`](./app-updates/README.md) | Verified app installs, updates, inventory, and review-first removal |
-| [`ed site-audit`](./site-audit/README.md) | Site audits: projects, page selection, page scores, and saved runs |
+| [`ed site-audit`](./site-audit/README.md) | Site audits: projects, page selection, page scores, saved runs, and TLS certificates |
+| [Dependency Evidence](./dependency-evidence/README.md) | Read-only license and notice evidence for a local repository |
+| [Locale Lens](./locale-lens/README.md) | Read-only localization coverage and checklist actions |
+| [`ed spec-compare`](./spec-compare/README.md) | Compare two local OpenAPI contracts with grouped findings and source locations |
+| [`ed schema-check`](./schema-check/README.md) | Validate local JSON documents against a local JSON Schema with property paths |
+| [`ed file-changes`](./file-changes/README.md) | Workspace change bursts, exclusions, watcher restart and debugging bookmarks |
+| [Project checklist](./project-checklist/README.md) | Plain-text checklist reads, toggles, additions, archiving and open-task copies |
+| [Test run ledger](./test-run-ledger/README.md) | Local JUnit imports and run comparisons through `ed invoke` |
+| [`ed chime`](./chime/README.md) | Quick reminders: add, list, snooze, complete and cancel |
+| [Spanwell](./spanwell/README.md) | Image and display measurements, exports and annotated images through `ed invoke` |
+| [`ed pare`](./pare/README.md) | Image optimization: lossless and lossy PNG, JPEG, GIF and SVG copies |
+| [Tracepad](./tracepad/README.md) | Screenshot editors, clipboard images and flattened PNG hand-offs through `ed invoke` |
+| [Crossway](./crossway/README.md) | Link routing rules, projects and previews through `ed invoke` |
+| [Launchweave](./launchweave/README.md) | Project presets: save, open, retry and cancel through `ed invoke` |
+| [Release inbox](./release-inbox/README.md) | RSS and Atom release feeds, read state and saves to Memory through `ed invoke` |
+| [Inbox scope](./inbox-scope/README.md) | Local Mailpit projects, captured messages, codes and links, checks, read state and delete through `ed invoke` |
+| [Desk Loom](./desk-loom/README.md) | Saved window desks: save, preview, restore, rename, delete and automatic restores through `ed invoke` |
+| [Switchyard](./switchyard/README.md) | Local rules: save, run, pause, dry run, import, export and run history through `ed invoke` |
+| [Wayline](./wayline/README.md) | Nearby transfers with LocalSend devices: receive, find, send, accept and history through `ed invoke` |
 | [`ed code-stats`](./code-stats/README.md) | Your GitHub mirror, refresh schedule, identities, and code report |
 | [`ed memory`](./memory/README.md) | Local memory health, status, Markdown ingest and episodes |
 
@@ -110,6 +131,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [Running commands on a machine](./machines-remote/README.md) | The `ed <machine> ...` shorthand, `ed machines exec`, remote working directories and completion |
 | [`ed machines docker`](./machines-docker/README.md) | Containers, images, volumes, networks and compose projects |
 | [`ed machines files`](./machines-files/README.md) | Browsing, transferring and editing files over SSH, and the undo model |
+| [`ed machines env`](./machines-env/README.md) | Compare allowlisted environment names across two saved project shells |
 | [`ed machines power`](./machines-power/README.md) | Power state, processes and system services |
 | [`ed machines thermal`](./machines-thermal/README.md) | Thermal readings and temporary or persistent performance profiles |
 | [`ed machines terminal`](./machines-terminal/README.md) | Send a line to terminal tabs already open in the Edith app |

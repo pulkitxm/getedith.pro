@@ -20,6 +20,8 @@ its Cancel button does. `ed studio reveal report.pdf` and
 | `ed studio` | Runs `ed studio tools`, the default subcommand. |
 | [`ed studio tools`](./tools.md) | Lists every tool, optionally only those for one kind of file. |
 | [`ed studio info <tool>`](./info.md) | Shows what a tool does and every setting it takes. |
+| [`ed studio fonts`](./fonts.md) | Lists installed font faces for font proof sheets. |
+| [`ed studio compare-folders <left> <right>`](./compare-folders.md) | Compares two folders recursively and lists what changed. |
 | [`ed studio run <tool> <files...>`](./run.md) | Runs a tool and saves the results. Image and PDF pixel editing stays here. |
 | `ed studio cancel` | Cancels the run the Studio window started. |
 | `ed studio reveal <files...>` | Selects result files in Finder. |
@@ -73,7 +75,10 @@ its Cancel button does. `ed studio reveal report.pdf` and
 - **Documents and the web:** Word, text, Markdown, Excel, CSV and PowerPoint
   to PDF, documents to Markdown or text, and web pages or HTML files to PDF or
   an image.
-- **Files:** zip, unzip and tar.
+- **Files:** zip, unzip and tar. The **Folders** tab compares two folders
+  byte by byte.
+- **Fonts:** font proof sheets compare installed faces or font files with your
+  own text, mark missing glyphs and export a PDF.
 - **Intelligence:** on-device summaries with Apple Intelligence, and
   translation with the macOS Translation languages you have downloaded.
 
