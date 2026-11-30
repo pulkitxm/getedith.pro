@@ -8,7 +8,7 @@ Cleaner combines Cleanup, Disk Map and File review. It uses native filesystem AP
 | [`categories`](./categories.md) | Show every rule, path and default selection. |
 | [`clean`](./clean.md) | Preview or move an explicit selection to Trash. |
 | [`drives`](./drives.md) | List available volumes. |
-| [`machines [scan\|clean]`](./machines.md) | Scan and clean caches on the machines saved in Machines. |
+| [`machines [scan\|clean]`](./machines.md) | Scan and clean the machines saved in Machines like this Mac. |
 | `worktrees --root <folder>` | Inspect worktree size, age and git status. |
 | [`map <folder> --json`](./map.md) | Export allocated and logical sizes, coverage and ranked entries. |
 | [`review <folder> --json`](./review.md) | Find large, old and duplicate files and installers. |
