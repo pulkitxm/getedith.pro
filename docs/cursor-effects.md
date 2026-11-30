@@ -4,8 +4,8 @@ Cursor Effects is the Edith extension (`cursorEffects`, page under Mac Utilities
 
 ## What it draws
 
-- Trails: Comet, Stardust, Ribbon, Ink Brush, Pixel Blocks, Bubbles, Prism Band and Soft Glow. Every style is drawn procedurally from the pointer path. Each one has its own colours or uses one of seven palettes, and Trail length and Trail size set how long it lingers and how wide it draws.
-- Click effects: a ripple, a burst of rays or a ring that closes in, with one colour for left clicks and another for right clicks.
+- Trails: 26 styles in four families, filtered on the page. Strokes: Comet, Ribbon, Ink Brush, Prism Band, Soft Glow, Laser, Lightning, Helix, Chalk and Marching Ants. Sparkles: Stardust, Starfall, Bubbles, Spray Paint, Sonar and Bead Chain. Nature: Snowfall, Autumn Leaves, Petals, Flame, Smoke and Fireflies. Playful: Pixel Blocks, Confetti, Hearts and Echo. Every style is drawn procedurally from the pointer path. Each one has its own colours or uses one of fifteen palettes, and Trail length and Trail size set how long it lingers and how wide it draws.
+- Click effects: Ripple, Burst, Target Ring, Pulse, Shockwave, Focus Corners, Orbit, Sparkle, Star Pop, Bloom, Heart Pop, Confetti Pop and Firework, with one colour for left clicks and another for right clicks (eleven colours to choose from).
 - Spotlight: dims every display except a circle around the pointer while its shortcut (Control Option S by default) is held, or until it is pressed again in Toggle mode.
 - Highlight ring: a ring that stays around the pointer for recordings and demos.
 
