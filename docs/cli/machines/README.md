@@ -196,6 +196,8 @@ reads and writes.
 - [`ed machines snippets rm`](./snippets-rm.md)
 - [`ed machines snippets run`](./snippets-run.md)
 - [`ed machines metrics`](./metrics.md)
+- [`ed machines balance`](./balance.md)
+- [`ed machines routes`](./routes.md)
 - [`ed machines exec`](./exec.md)
 - [`ed machines connect`](./connect.md)
 - [`ed machines disconnect`](./disconnect.md)

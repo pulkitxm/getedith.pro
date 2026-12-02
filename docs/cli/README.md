@@ -66,6 +66,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed audio`](./audio/README.md) | Per-app volume for whatever is playing |
 | [`ed presenter`](./presenter/README.md) | Manual presenter mode, screen annotation and the pointer ring |
 | [`ed agents`](./agents/README.md) | Live Herdr sessions on this Mac and your SSH machines |
+| [`ed crew`](./crew/README.md) | Beta: agents on Edith's own engine, here and on your SSH machines |
 | [`ed code-review`](./code-review/README.md) | Discover, inspect and launch Quinjet review workspaces locally or on a configured machine |
 | [`ed database`](./database/README.md) | Saved database connections and capability reports through the authenticated local broker |
 | [`ed clipboard`](./clipboard/README.md) | Clipboard history: read, copy, pin and prune |
