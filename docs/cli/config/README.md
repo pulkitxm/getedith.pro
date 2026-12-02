@@ -1,7 +1,7 @@
 # `ed config`
 
 Every preference the Edith UI writes is a key in the same defaults the app
-reads, and `ed config` is that surface from the command line: 341 settings in 39
+reads, and `ed config` is that surface from the command line: 342 settings in 39
 groups, each with a type, a default, a scope and a one-line summary. Reach for
 it when you want to know what a switch in Settings is actually called, flip one
 without opening the window, or move a whole setup to another Mac.
@@ -95,6 +95,7 @@ not here cannot be set, and `import` skips it.
 | `settingsTab` | string | none | shared | Settings tab shown on open. |
 | `mainSidebarOpen` | bool | `true` | shared | Whether the main window sidebar starts open. |
 | `mainSidebarWidth` | number | none | shared | Main window sidebar width in points. |
+| `sidebarHoverOpens` | bool | `true` | shared | Whether hovering the collapsed sidebar floats it open. |
 
 ### `attention`
 
