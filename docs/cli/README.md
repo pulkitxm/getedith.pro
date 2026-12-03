@@ -54,6 +54,9 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed extensions`](./extensions/README.md) | Installing, updating, enabling and removing extensions, checking readiness, planning setup, and recovering failures |
 | [`ed invoke`](./invoke/README.md) | Sending JSON to an enabled extension worker |
 | [Keystroke Highlight](./keystroke-highlight/README.md) | Showing key presses on screen for demos and recordings |
+| [Dock Peek](./dock-peek/README.md) | Window previews for the Dock: listing, showing and arranging an app's windows through `ed invoke` |
+| [Screen Ink](./screen-ink/README.md) | Zoom, drawing, spotlight and break timer for talks through `ed invoke` |
+| [Pin Window](./pin-window/README.md) | Always on top and Crop and lock: pinning windows and regions of windows, and moving, fading and closing pins through `ed invoke` |
 | [`ed lid-awake`](./lid-awake/README.md) | Closed-lid sessions, battery auto-pause and live state |
 | [`ed permissions`](./permissions/README.md) | Inspecting and requesting Edith's macOS permissions |
 | [`ed usage`](./usage/README.md) | Agent usage: limits, cost, tokens, projects, sources, and machine attribution |
@@ -64,6 +67,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed calendar`](./calendar/README.md) | Your agenda, open times and meeting cost |
 | [`ed camera`](./camera/README.md) | Edith Camera: framing, looks, backgrounds, overlays, scenes and pausing for any video app |
 | [`ed audio`](./audio/README.md) | Per-app volume for whatever is playing |
+| [`ed audio-devices`](./audio-devices/README.md) | Output and microphone switching, favorites, device priority and per-app output |
 | [`ed presenter`](./presenter/README.md) | Manual presenter mode, screen annotation and the pointer ring |
 | [`ed agents`](./agents/README.md) | Live Herdr sessions on this Mac and your SSH machines |
 | [`ed crew`](./crew/README.md) | Beta: agents on Edith's own engine, here and on your SSH machines |
@@ -80,6 +84,9 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed run` and `ed runs`](./run-inbox.md) | Wrapping a long command, its saved output and exit status, and completion notifications |
 | [Terminal](./terminal/README.md) | Opening a project folder in a new tab and exporting a demo from a VHS tape |
 | [`ed ports`](./ports/README.md) | Local servers listening on this Mac: who holds a port, opening and stopping them |
+| [What's Using This](./whats-using/README.md) | What holds a file, folder or disk open, quitting it, and ejecting a disk or explaining what blocks it |
+| [Default Apps](./default-apps/README.md) | Which app opens each file and link type: changing one or a whole group with a preview, undo, and exporting or importing the setup |
+| [`ed network`](./network/README.md) | Live network speed, traffic per app and per day, speed test, addresses and Wi-Fi |
 | [`ed keyboard`](./keyboard/README.md) | Locking the keyboard so you can clean the keys |
 | [`ed longhand`](./longhand/README.md) | Expanding Bifrost snippet keywords as you type, and importing Espanso matches |
 | [`ed tools`](./tools/README.md) | The command line tools Edith can install for you |
@@ -92,10 +99,22 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed voice`](./voice/README.md) | On-device dictation: status, history, vocabulary, language, and transcribing a file |
 | [`ed launchd`](./launchd/README.md) | Background items in Running Apps: launch agents, daemons and cron jobs, their logs, and controlling your own agents |
 | [`ed grab`](./grab/README.md) | Text Grab: reading text in images and the clipboard, and the grab history |
+| [`ed scratchpad`](./scratchpad/README.md) | Scratchpad notes: listing, reading, adding, searching, exporting and restoring deleted notes |
 | [`ed keys`](./keys/README.md) | Caps Lock as Hyper, Hyper shortcuts and turning every key back |
+| [`ed mouse`](./mouse/README.md) | Mouse Tuner: smooth scrolling, button actions, device profiles and apps left alone |
+| [Quick Toggles](./quick-toggles/README.md) | Listing switches and actions, flipping a switch, running an action, the Trash, the layout and restoring originals |
+| [Finder Plus](./finder-plus/README.md) | Cut and paste, renaming in bulk with a preview, new files from templates, copying paths, pasting images and undo |
+| [Power Timer](./power-timer/README.md) | Scheduling sleep, shut down, restart, log out, lock or display sleep, its status and cancelling it |
+| [Radial Menu](./radial-menu/README.md) | Profiles per app, adding, moving and removing slices, opening the menu and running a slice |
+| [Input Switch](./input-switch/README.md) | Keyboard layout per app, fixed layouts, a default, apps left alone, favorites and the cycle shortcut |
+| [Battery Care](./battery-care/README.md) | The charge limit, sailing, discharge to the limit, heat protection, top ups before events and the charging state |
+| [`ed health`](./health/README.md) | System Health: live CPU, GPU, memory, temperature and power readings, battery health, energy use, Bluetooth and USB devices, and alerts |
+| [Hosts & Environment](./hosts-editor/README.md) | Hosts entries and groups, turning entries on and off, profiles, diffs, backups and the shell's environment block |
+| [Viewer](./viewer/README.md) | Opening files, playback and document controls, inspecting and preparing media, subtitles, tables, playlists and recent files |
 | [`ed screen-saver`](./screen-saver/README.md) | An idle screen drawn by Edith: listing scenes, starting or stopping it, the scene and the idle minutes |
 | [`ed windows`](./windows/README.md) | Window switching: listing windows in recent order and focusing one by id |
 | [`ed tile`](./tile/README.md) | Window tiling: tiling the front window, zones, arranging every window, workspaces and app rules |
+| [App Behavior](./app-behavior/README.md) | Per-app quitting, Command Q protection, the green button, Dock clicks, fixed Spaces order and grabbing windows |
 | [`ed pet`](./pet/README.md) | A small animated pet beside the notch: listing pets, picking one, playing a mood and moving it |
 | [`ed menu-bar-styles`](./menu-bar-styles/README.md) | Menu bar styles: listing them, applying one, turning it off, and choosing displays |
 | [`ed cursor-effects`](./cursor-effects/README.md) | Pointer trails and click effects: listing styles, applying one, and turning them off |
