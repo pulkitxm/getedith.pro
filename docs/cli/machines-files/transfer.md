@@ -11,8 +11,8 @@ uploaded to a temporary destination name and moved into place. Input order is
 preserved in plans, progress, JSON and failure reporting.
 
 ```
-ed machines files transfer tuf server /srv/a.txt /srv/b.txt --into /archive
-ed machines files transfer tuf server /srv/report.txt --into /archive --dry-run
+ed machines files transfer devbox server /srv/a.txt /srv/b.txt --into /archive
+ed machines files transfer devbox server /srv/report.txt --into /archive --dry-run
 ```
 
 Existing names use keep-both numbering by default. `--replace` previews

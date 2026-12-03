@@ -31,9 +31,9 @@ ed machines docker rm [--json] [--yes] <machine> <container>...
   "containers": [
     "open-webui"
   ],
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "targets": [
-    "Asus TUF 7:container:open-webui"
+    "Devbox:container:open-webui"
   ]
 }
 ```
@@ -41,8 +41,8 @@ ed machines docker rm [--json] [--yes] <machine> <container>...
 ## Examples
 
 ```
-ed machines tuf docker rm open-webui
-ed machines tuf docker rm b556d7fef23e --yes --json
+ed machines devbox docker rm open-webui
+ed machines devbox docker rm b556d7fef23e --yes --json
 ```
 
 ## Behaviour notes

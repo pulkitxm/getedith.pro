@@ -19,14 +19,14 @@ ed machines files cp <machine> <path>... <directory> [--dry-run] [--replace] [--
 ```json
 {
   "operation": "machines.files.copy-within-machine",
-  "machine": "Asus TUF 7",
-  "destination": "/home/pulkit/backup",
+  "machine": "Devbox",
+  "destination": "/home/you/backup",
   "dryRun": false,
   "executed": true,
   "requiresConfirmation": false,
   "items": [{
-    "source": "/home/pulkit/notes.md",
-    "destination": "/home/pulkit/backup/notes 2.md",
+    "source": "/home/you/notes.md",
+    "destination": "/home/you/backup/notes 2.md",
     "replacesExisting": false
   }],
   "skipped": []
@@ -34,9 +34,9 @@ ed machines files cp <machine> <path>... <directory> [--dry-run] [--replace] [--
 ```
 
 ```
-ed machines files cp tuf /home/pulkit/notes.md /home/pulkit/backup
-ed machines files cp tuf /srv/a.conf /srv/b.conf /srv/keep
-ed machines files cp tuf /var/log/syslog /tmp --json
+ed machines files cp devbox /home/you/notes.md /home/you/backup
+ed machines files cp devbox /srv/a.conf /srv/b.conf /srv/keep
+ed machines files cp devbox /var/log/syslog /tmp --json
 ```
 
 The last value is always the destination and the rest are sources. Fewer than
@@ -59,8 +59,8 @@ later success cannot hide its status. A non-zero exit on the machine exits 1
 with that same description and whatever the machine printed:
 
 ```
-$ ed machines files cp tuf /srv/a.conf /srv/locked
-error: copied 1 into /srv/locked failed on Asus TUF 7: cp: cannot create regular file '/srv/locked/a.conf': Permission denied
+$ ed machines files cp devbox /srv/a.conf /srv/locked
+error: copied 1 into /srv/locked failed on Devbox: cp: cannot create regular file '/srv/locked/a.conf': Permission denied
 ```
 
 `executed` distinguishes a preview from a completed copy. `items` is the same

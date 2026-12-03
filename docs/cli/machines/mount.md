@@ -25,29 +25,29 @@ ed machines mount <machine> [path] [--at <dir>] [--read-only] [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines mount tuf
-tuf:/  ->  /Users/pulkit/Edith/tuf
+$ ed machines mount devbox
+devbox:/  ->  /Users/you/Edith/devbox
 ```
 
 ## `--json` shape
 
 ```json
 {
-  "machine": "Asus TUF 7",
-  "mountPoint": "/Users/pulkit/Edith/tuf",
+  "machine": "Devbox",
+  "mountPoint": "/Users/you/Edith/devbox",
   "readOnly": false,
   "remotePath": "/",
-  "source": "tuf:/"
+  "source": "devbox:/"
 }
 ```
 
 ## Examples
 
 ```
-ed machines mount tuf
-ed machines mount tuf /srv --read-only
-ed machines mount tuf --at ~/mnt/tuf --json
-ed machines tuf mount /var/log
+ed machines mount devbox
+ed machines mount devbox /srv --read-only
+ed machines mount devbox --at ~/mnt/devbox --json
+ed machines devbox mount /var/log
 ```
 
 ## Behaviour notes
@@ -58,7 +58,7 @@ Tools, or `ed tools install sshfs` installs FUSE-T and its sshfs from their
 signed installer packages (see [`ed tools`](../tools/README.md)):
 
 ```
-$ ed machines mount tuf
+$ ed machines mount devbox
 error: sshfs is not installed on this Mac.
 hint: install FUSE-T and sshfs with `ed tools install sshfs`
 ```
@@ -96,8 +96,8 @@ something in it is refused, and so is a machine that is already mounted and
 answering, both exiting 1:
 
 ```
-$ ed machines mount tuf
-error: That machine is already mounted at /Users/pulkit/Edith/tuf.
+$ ed machines mount devbox
+error: That machine is already mounted at /Users/you/Edith/devbox.
 ```
 
 A mount that is recorded but dead is the case this command repairs instead of
@@ -107,16 +107,16 @@ again where it was, with the same remote path and the same read-only setting:
 ```
 $ ed machines mounts
 MACHINE     REMOTE  AT                       MODE  STATE
-Asus TUF 7  /       /Users/pulkit/Edith/tuf  rw    gone
+Devbox  /       /Users/you/Edith/devbox  rw    gone
 
-$ ed machines mount tuf
-remounted tuf:/  ->  /Users/pulkit/Edith/tuf
+$ ed machines mount devbox
+remounted devbox:/  ->  /Users/you/Edith/devbox
 ```
 
 Naming a `path` or an `--at` turns that off, because then you are asking for a
 different mount rather than for the one that broke.
 
-The default is the whole file system, so `~/Edith/tuf/etc/hosts` is the
+The default is the whole file system, so `~/Edith/devbox/etc/hosts` is the
 machine's `/etc/hosts`. Mounting one directory instead is the same command with
 a path, and `--read-only` is worth having on anything you only meant to read: a
 mounted machine is as easy to delete from as a local disk, root included.

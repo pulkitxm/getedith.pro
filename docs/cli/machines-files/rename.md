@@ -16,16 +16,16 @@ ed machines files rename <machine> <path> <name> [--json]
 ```json
 {
   "done": true,
-  "machine": "Asus TUF 7",
-  "path": "/home/pulkit/notes.md",
-  "to": "/home/pulkit/journal.md"
+  "machine": "Devbox",
+  "path": "/home/you/notes.md",
+  "to": "/home/you/journal.md"
 }
 ```
 
 ```
-ed machines files rename tuf /home/pulkit/notes.md journal.md
-ed machines files rename tuf /srv/app.conf app.conf.bak
-ed machines files rename tuf /tmp/report.txt summary.txt --json
+ed machines files rename devbox /home/you/notes.md journal.md
+ed machines files rename devbox /srv/app.conf app.conf.bak
+ed machines files rename devbox /tmp/report.txt summary.txt --json
 ```
 
 The new name is joined to the original path's directory, so the file stays
@@ -33,7 +33,7 @@ where it is. A name containing a slash is refused before anything is sent, and
 exits 1 rather than 2:
 
 ```
-$ ed machines files rename tuf /home/pulkit/notes.md sub/journal.md
+$ ed machines files rename devbox /home/you/notes.md sub/journal.md
 error: a new name cannot contain a slash
 hint: use `ed machines files mv` to move it somewhere else
 ```
@@ -44,12 +44,12 @@ rather than overwritten. That guard prints nothing, which is why the refusal
 arrives without detail:
 
 ```
-$ ed machines files rename tuf /home/pulkit/notes.md deploy.sh
-error: renamed to /home/pulkit/deploy.sh failed on Asus TUF 7
+$ ed machines files rename devbox /home/you/notes.md deploy.sh
+error: renamed to /home/you/deploy.sh failed on Devbox
 ```
 
 The `to` field carries the full new path, not the bare name you typed, and so
-does the human line, which reads `renamed to /home/pulkit/journal.md`.
+does the human line, which reads `renamed to /home/you/journal.md`.
 
 ## Where to go next
 

@@ -21,12 +21,12 @@ Options
   "installed": [
     {
       "hint": null,
-      "path": "/Users/pulkit/.zsh/completions/_ed",
+      "path": "/Users/you/.zsh/completions/_ed",
       "shell": "zsh"
     },
     {
-      "hint": "add to ~/.bashrc: source /Users/pulkit/.local/share/bash-completion/completions/ed",
-      "path": "/Users/pulkit/.local/share/bash-completion/completions/ed",
+      "hint": "add to ~/.bashrc: source /Users/you/.local/share/bash-completion/completions/ed",
+      "path": "/Users/you/.local/share/bash-completion/completions/ed",
       "shell": "bash"
     }
   ],

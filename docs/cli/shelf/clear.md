@@ -28,8 +28,8 @@ Without `--yes`, `clear` previews every indexed path and changes nothing.
   "remaining": 0,
   "removed": 2,
   "targets": [
-    "/Users/pulkit/Library/Application Support/Edith/Shelf/report.pdf",
-    "/Users/pulkit/Library/Application Support/Edith/Shelf/notes.txt"
+    "/Users/you/Library/Application Support/Edith/Shelf/report.pdf",
+    "/Users/you/Library/Application Support/Edith/Shelf/notes.txt"
   ]
 }
 ```

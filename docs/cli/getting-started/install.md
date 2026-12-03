@@ -17,7 +17,7 @@ Options
 
 ```json
 {
-  "directory": "/Users/pulkit/.local/bin",
+  "directory": "/Users/you/.local/bin",
   "linked": [
     "ed",
     "edith"

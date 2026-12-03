@@ -25,8 +25,8 @@ ed machines forwards add <machine> --local <n> --remote <n>
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines forwards add tuf --local 8080 --remote 80 --title "web"
-added 127.0.0.1:8080:localhost:80 on Asus TUF 7
+$ ed machines forwards add devbox --local 8080 --remote 80 --title "web"
+added 127.0.0.1:8080:localhost:80 on Devbox
 ```
 
 ## `--json` shape
@@ -52,9 +52,9 @@ you need the position to pass to `on`.
 ## Examples
 
 ```
-ed machines forwards add tuf --local 8080 --remote 80
-ed machines forwards add tuf --local 5433 --remote 5432 --title postgres
-ed machines forwards add tuf --local 9000 --remote 9000 --remote-host 10.0.0.7
+ed machines forwards add devbox --local 8080 --remote 80
+ed machines forwards add devbox --local 5433 --remote 5432 --title postgres
+ed machines forwards add devbox --local 9000 --remote 9000 --remote-host 198.51.100.7
 ```
 
 ## Behaviour notes
@@ -63,9 +63,9 @@ Appends to `forwards.json` and posts `machinesChanged`. Two forwards on one
 machine cannot claim the same local port:
 
 ```
-$ ed machines forwards add tuf --local 3000 --remote 3000
-error: Asus TUF 7 already forwards local port 3000
-hint: run `ed machines forwards ls Asus TUF 7` to see them
+$ ed machines forwards add devbox --local 3000 --remote 3000
+error: Devbox already forwards local port 3000
+hint: run `ed machines forwards ls Devbox` to see them
 ```
 
 That exits 1, as does a port outside 1 to 65535. The check is per machine, so

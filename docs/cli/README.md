@@ -167,7 +167,7 @@ ed lid-awake on --for 30m --yes  keep running with the lid closed for 30 minutes
 ed usage limits --json           the numbers behind the rate-limit rings
 ed menu-bar-stats stats --follow         this Mac, sampled continuously
 ed machines ls                   the computers Edith can reach
-ed tuf docker ps                 run anything on one of them
+ed devbox docker ps                 run anything on one of them
 ```
 
 Every reporting command that advertises `--json` prints exactly one document on

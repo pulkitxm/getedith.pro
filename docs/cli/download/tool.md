@@ -49,7 +49,7 @@ Edith finds and where it came from. See [`ed tools`](../tools/README.md).
 ```json
 {
   "installed": true,
-  "path": "/Users/pulkit/Library/Application Support/Edith/Tools/bin/yt-dlp",
+  "path": "/Users/you/Library/Application Support/Edith/Tools/bin/yt-dlp",
   "version": "2026.07.04"
 }
 ```
@@ -61,7 +61,7 @@ Edith finds and where it came from. See [`ed tools`](../tools/README.md).
   "after": "2026.08.02",
   "before": "2026.07.04",
   "changed": true,
-  "path": "/Users/pulkit/Library/Application Support/Edith/Tools/bin/yt-dlp"
+  "path": "/Users/you/Library/Application Support/Edith/Tools/bin/yt-dlp"
 }
 ```
 
@@ -79,7 +79,7 @@ ed download tool --update
 
 ```
 $ ed download tool
-2026.07.04  /Users/pulkit/Library/Application Support/Edith/Tools/bin/yt-dlp
+2026.07.04  /Users/you/Library/Application Support/Edith/Tools/bin/yt-dlp
 
 $ ed download tool --update
 Updating to stable@2026.08.02 ... Updated yt-dlp to stable@2026.08.02

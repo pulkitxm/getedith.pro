@@ -28,7 +28,7 @@ The same four keys, with `action` set to `stop`:
 {
   "action": "stop",
   "applied": true,
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "unit": "nginx.service"
 }
 ```
@@ -36,9 +36,9 @@ The same four keys, with `action` set to `stop`:
 ## Examples
 
 ```
-ed machines services stop tuf nginx.service
-ed machines tuf services stop ollama.service
-ed machines services stop tuf nginx.service --json
+ed machines services stop devbox nginx.service
+ed machines devbox services stop ollama.service
+ed machines services stop devbox nginx.service --json
 ```
 
 ## Behaviour notes
@@ -48,7 +48,7 @@ The most disruptive command on this page that has no confirmation flag. Stopping
 yourself out, and `ed` will not stop you.
 
 The human success line is built by appending `ed` to the verb, so `stop` prints
-`stoped nginx.service on Asus TUF 7`, with one `p`. Match on the JSON if you are
+`stoped nginx.service on Devbox`, with one `p`. Match on the JSON if you are
 scripting against this, not on the prose.
 
 Everything else matches `start`: same command shape with the verb swapped, same

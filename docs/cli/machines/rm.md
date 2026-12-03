@@ -25,13 +25,13 @@ Without `--yes` it reports what it would take with it, changes nothing, and
 exits 0:
 
 ```
-$ ed machines rm tuf
-would remove Asus TUF 7, 1 forward(s) and 0 snippet(s)
+$ ed machines rm devbox
+would remove Devbox, 1 forward(s) and 0 snippet(s)
 nothing was removed; pass --yes to go ahead
 ```
 
 The second line is on stderr. With `--yes` the output is one line,
-`removed Asus TUF 7`.
+`removed Devbox`.
 
 ## `--json` shape
 
@@ -43,16 +43,16 @@ The same four keys either way, with `removed` telling you which run this was:
   "machine": {
     "auth": "SSH agent",
     "connected": true,
-    "controlSocket": "/Users/pulkit/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
+    "controlSocket": "/Users/you/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
     "createdAt": "2026-08-06T12:11:49Z",
-    "host": "192.168.1.12",
+    "host": "192.0.2.12",
     "id": "4303DCF1-52D8-4075-AE9B-C2FD86D3821A",
-    "name": "Asus TUF 7",
+    "name": "Devbox",
     "port": 22,
     "source": "sshConfigAlias",
-    "sshAlias": "tuf",
-    "sshTarget": "tuf",
-    "username": "pulkit",
+    "sshAlias": "devbox",
+    "sshTarget": "devbox",
+    "username": "you",
     "wakeMACAddress": "be:f0:86:8d:58:12"
   },
   "removed": false,

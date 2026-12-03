@@ -10,7 +10,7 @@ The Files pane and `launch` share the same materialized copy. `--json` performs
 the reveal and reports `action`, `local`, `machine` and `remote`.
 
 ```
-ed machines files reveal tuf /srv/reports/latest.pdf
+ed machines files reveal devbox /srv/reports/latest.pdf
 ```
 
 A download failure exits 1. If Finder is unavailable, the command exits 4.

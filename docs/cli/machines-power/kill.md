@@ -23,8 +23,8 @@ ed machines kill <machine> <pid> [--signal <name>] [--json] [--yes]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines kill tuf 4213
-sent SIGTERM to 4213 on Asus TUF 7
+$ ed machines kill devbox 4213
+sent SIGTERM to 4213 on Devbox
 ```
 
 ## `--json` shape
@@ -32,7 +32,7 @@ sent SIGTERM to 4213 on Asus TUF 7
 ```json
 {
   "alreadyExited": false,
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "pid": 4213,
   "sent": true,
   "signal": "KILL"
@@ -47,11 +47,11 @@ means the pid was not there to signal, and then `sent` is `false`.
 ## Examples
 
 ```
-ed machines kill tuf 4213
-ed machines kill tuf 4213 --signal KILL
-ed machines kill tuf 4213 --signal KILL --yes
-ed machines tuf kill 4213 --signal HUP
-ed machines metrics tuf --processes 20 --json | jq -r '.sample.processes[] | "\(.pid) \(.name)"'
+ed machines kill devbox 4213
+ed machines kill devbox 4213 --signal KILL
+ed machines kill devbox 4213 --signal KILL --yes
+ed machines devbox kill 4213 --signal HUP
+ed machines metrics devbox --processes 20 --json | jq -r '.sample.processes[] | "\(.pid) \(.name)"'
 ```
 
 ## Behaviour notes
@@ -66,7 +66,7 @@ The signal name is checked on this Mac before anything is sent, so a typo costs
 nothing and never reaches the remote shell:
 
 ```
-$ ed machines kill tuf 4213 --signal BOOM
+$ ed machines kill devbox 4213 --signal BOOM
 error: there is no signal called BOOM
 hint: signals: TERM, KILL, HUP, INT, QUIT, USR1, USR2
 ```
@@ -84,8 +84,8 @@ signalling another user's process comes back as `Operation not permitted` and
 exits 1.
 
 ```
-$ ed machines kill tuf 1
-error: could not signal 1 on Asus TUF 7: bash: line 1: kill: (1) - Operation not permitted
+$ ed machines kill devbox 1
+error: could not signal 1 on Devbox: bash: line 1: kill: (1) - Operation not permitted
 ```
 
 A pid that is already gone is not a failure, because the process list a pid comes
@@ -94,14 +94,14 @@ between the sample and the signal. It exits 0 and says so, rather than passing
 the shell's `No such process` on:
 
 ```
-$ ed machines kill tuf 205886
-205886 had already exited on Asus TUF 7
+$ ed machines kill devbox 205886
+205886 had already exited on Devbox
 ```
 
 Zero and negative ids are rejected
 locally with `a process id is greater than zero` and exit 1, though a negative
-one needs `--` to get past the parser at all: a bare `ed machines kill tuf -1`
-reads `-1` as an unknown option and exits 2, while `ed machines kill tuf -- -1`
+one needs `--` to get past the parser at all: a bare `ed machines kill devbox -1`
+reads `-1` as an unknown option and exits 2, while `ed machines kill devbox -- -1`
 reaches the check and exits 1.
 
 ## Where to go next

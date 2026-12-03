@@ -46,8 +46,8 @@ failure instead of an empty success.
 ## Examples
 
 ```
-ed machines docker inspect tuf api
-ed machines docker inspect tuf api --json | jq -r '.environment[]'
+ed machines docker inspect devbox api
+ed machines docker inspect devbox api --json | jq -r '.environment[]'
 ```
 
 ## Where to go next

@@ -25,7 +25,7 @@ Without `--yes` the command says what it would do and exits 0. The refusal note
 goes to stderr, so a script reading stdout sees only the plan:
 
 ```
-$ ed machines tuf docker volume-rm pg_data
+$ ed machines devbox docker volume-rm pg_data
 would remove volume pg_data and everything in it
 nothing was removed; pass --yes to go ahead
 ```
@@ -36,7 +36,7 @@ The same three keys in both directions. `removed` is the one that changes:
 
 ```json
 {
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "removed": false,
   "volume": "pg_data"
 }
@@ -46,7 +46,7 @@ With `--yes`, and after docker agreed:
 
 ```json
 {
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "removed": true,
   "volume": "pg_data"
 }
@@ -55,9 +55,9 @@ With `--yes`, and after docker agreed:
 ## Examples
 
 ```
-ed machines tuf docker volume-rm pg_data
-ed machines tuf docker volume-rm pg_data --json
-ed machines tuf docker volume-rm pg_data --yes
+ed machines devbox docker volume-rm pg_data
+ed machines devbox docker volume-rm pg_data --json
+ed machines devbox docker volume-rm pg_data --yes
 ```
 
 ## Behaviour notes

@@ -39,13 +39,13 @@ Examples:
 ```
 ed machines workspace point 1 mini
 ed machines workspace point 1 --screen terminal
-ed machines workspace point 2 tuf --screen files
+ed machines workspace point 2 devbox --screen files
 ed machines workspace point 1 mini --workspace Fleet --json
 ```
 
 ```
-$ ed machines workspace point 2 tuf --screen files
-pane 2 now shows files on Asus TUF 7
+$ ed machines workspace point 2 devbox --screen files
+pane 2 now shows files on Devbox
 ```
 
 Behaviour: `point` is the Workspace tab strip's machine picker as a command. It

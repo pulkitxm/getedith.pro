@@ -19,21 +19,21 @@ ed machines files get <machine> <remote> [local] [--dry-run] [--replace] [--yes]
 ```json
 {
   "operation": "machines.files.download",
-  "sourceMachine": "Asus TUF 7",
+  "sourceMachine": "Devbox",
   "destinationMachine": null,
-  "destination": "/Users/pulkit",
+  "destination": "/Users/you",
   "dryRun": false,
   "executed": true,
   "requiresConfirmation": false,
   "items": [{
     "source": "/etc/os-release",
-    "destination": "/Users/pulkit/os-release 2",
+    "destination": "/Users/you/os-release 2",
     "replacesExisting": false
   }],
   "skipped": [],
   "completed": [{
     "source": "/etc/os-release",
-    "destination": "/Users/pulkit/os-release 2",
+    "destination": "/Users/you/os-release 2",
     "replacesExisting": false
   }],
   "failures": []
@@ -41,9 +41,9 @@ ed machines files get <machine> <remote> [local] [--dry-run] [--replace] [--yes]
 ```
 
 ```
-ed machines files get tuf /etc/os-release
-ed machines files get tuf /var/log/syslog ~/Desktop/syslog.txt
-ed machines files get tuf /etc/hosts --json
+ed machines files get devbox /etc/os-release
+ed machines files get devbox /var/log/syslog ~/Desktop/syslog.txt
+ed machines files get devbox /etc/hosts --json
 ```
 
 The destination directory is listed before the transfer. An existing name is
@@ -60,9 +60,9 @@ destination and removes its new staging data.
 The human output reports the resolved source and destination:
 
 ```
-$ ed machines files get tuf /etc/os-release
+$ ed machines files get devbox /etc/os-release
 downloaded 1 item(s)
-  /etc/os-release -> /Users/pulkit/os-release 2
+  /etc/os-release -> /Users/you/os-release 2
 ```
 
 A remote path that does not exist, or one `cat` refuses such as a directory,
@@ -70,7 +70,7 @@ exits 1, and the half-written staging file is removed rather than left looking
 complete:
 
 ```
-$ ed machines files get tuf /etc/shadow
+$ ed machines files get devbox /etc/shadow
 error: download failed: cat: /etc/shadow: Permission denied
 ```
 

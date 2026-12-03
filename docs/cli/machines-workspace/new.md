@@ -33,7 +33,7 @@ you get from a bad one lists all six.
   "current": true,
   "id": "1F2C77B0-9A34-4C51-B0E7-6D9E42A31C08",
   "machines": 2,
-  "name": "Asus TUF 7 + mini",
+  "name": "Devbox + mini",
   "panes": 2
 }
 ```
@@ -41,15 +41,15 @@ you get from a bad one lists all six.
 Examples:
 
 ```
-ed machines workspace new tuf
-ed machines workspace new tuf mini --screen terminal
-ed machines workspace new tuf mini --name "Deploy" --screen docker
-ed machines workspace new tuf tuf tuf --screen files --json
+ed machines workspace new devbox
+ed machines workspace new devbox mini --screen terminal
+ed machines workspace new devbox mini --name "Deploy" --screen docker
+ed machines workspace new devbox devbox devbox --screen files --json
 ```
 
 ```
-$ ed machines workspace new tuf mini --screen terminal
-made Asus TUF 7 + mini with 2 pane(s)
+$ ed machines workspace new devbox mini --screen terminal
+made Devbox + mini with 2 pane(s)
 ```
 
 Behaviour: `new` is the Workspace toolbar's Layout menu as a command. One

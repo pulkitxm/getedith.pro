@@ -49,32 +49,32 @@ or ambiguous name exits 3 before anything is sent. A machine that cannot be
 reached exits 4 with what `ssh` said:
 
 ```
-$ ed machines files ls tuf
-error: could not reach Asus TUF 7: Connection refused
+$ ed machines files ls devbox
+error: could not reach Devbox: Connection refused
 hint: check the machine is awake and reachable, then retry
 ```
 
 Two spellings put the machine in different places, and both work:
 
 ```
-ed machines files ls tuf /var/log
-ed machines tuf files ls /var/log
+ed machines files ls devbox /var/log
+ed machines devbox files ls /var/log
 ```
 
-`ed tuf files ls` is not one of them. A machine name in the first position is
+`ed devbox files ls` is not one of them. A machine name in the first position is
 shorthand for `ed machines exec`, so that line runs `files ls` as a command on
 the machine and the machine says it does not exist.
 
 Paths are quoted individually before they are sent, so spaces and shell
 metacharacters survive intact. Windows uses PowerShell literal path operations,
 which also avoid wildcard expansion. The machine never expands a glob for you:
-`ed machines files cp tuf '/var/log/*.log' /tmp` looks for a file literally
-named `*.log`. Quote the whole line through `ed tuf 'cp /var/log/*.log /tmp'`
+`ed machines files cp devbox '/var/log/*.log' /tmp` looks for a file literally
+named `*.log`. Quote the whole line through `ed devbox 'cp /var/log/*.log /tmp'`
 when you want a POSIX remote shell to expand it. The `search` operation performs
 its own case-insensitive name matching on every supported platform.
 
 A relative path is resolved by the machine against the SSH login directory,
-normally the home directory. The working directory `ed tuf cd` remembers belongs
+normally the home directory. The working directory `ed devbox cd` remembers belongs
 to `ed machines exec`.
 
 ## Commands

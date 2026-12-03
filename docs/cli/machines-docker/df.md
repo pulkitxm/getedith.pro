@@ -20,7 +20,7 @@ ed machines docker df [--json] <machine>
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines tuf docker df
+$ ed machines devbox docker df
 TYPE           TOTAL  ACTIVE  SIZE     RECLAIMABLE
 Images         12     5       11.3 GB  3.6 GB
 Containers     5      0       462 MB   462 MB
@@ -63,9 +63,9 @@ what `prune images` would free, and the `Local Volumes` row is what
 ## Examples
 
 ```
-ed machines tuf docker df
-ed machines tuf docker df --json | jq -r '.[] | "\(.type) \(.reclaimableBytes)"'
-ed machines tuf docker df --json | jq 'map(.reclaimableBytes) | add'
+ed machines devbox docker df
+ed machines devbox docker df --json | jq -r '.[] | "\(.type) \(.reclaimableBytes)"'
+ed machines devbox docker df --json | jq 'map(.reclaimableBytes) | add'
 ```
 
 ## Behaviour notes

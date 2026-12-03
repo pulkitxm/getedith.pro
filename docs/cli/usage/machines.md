@@ -57,9 +57,9 @@ it has ever been collected:
     "cost": 249.81,
     "counted": true,
     "days": 81,
-    "host": "asus-tuf-7",
+    "host": "devbox",
     "id": "1F0A9C22-4E64-4C63-9E0B-2F5A1E7D2C10",
-    "machine": "Asus TUF 7",
+    "machine": "Devbox",
     "refreshAttemptedAt": "2026-08-08T16:14:51Z",
     "refreshFailure": null,
     "refreshSucceededAt": "2026-08-08T16:14:51Z",
@@ -78,7 +78,7 @@ note with `refreshFailure`.
 ```
 $ ed usage machines
 MACHINE     COUNTED  COLLECTED             REFRESH  SOURCES  COST    TOKENS
-Asus TUF 7  yes      2026-08-08T16:14:51Z  ok       1        249.81  321812580
+Devbox  yes      2026-08-08T16:14:51Z  ok       1        249.81  321812580
 ```
 
 Reads only, mutates nothing, needs no app. With no machines configured at all it
@@ -110,7 +110,7 @@ ed usage machines collect [<machine>] [--once] [--verbose] [--timeout <seconds>]
       "cost": 249.81,
       "days": 81,
       "id": "1F0A9C22-4E64-4C63-9E0B-2F5A1E7D2C10",
-      "machine": "Asus TUF 7",
+      "machine": "Devbox",
       "sources": ["cli"],
       "tokens": 321812580
     }
@@ -138,7 +138,7 @@ stopped and listed in `failed`.
 Progress goes to stderr as each machine lands, so stdout stays parseable:
 
 ```
-  ▸ Asus TUF 7  5 days · 1 agent                   7.19s
+  ▸ Devbox  5 days · 1 agent                   7.19s
 ```
 
 Two collections never run at once. The second stands aside with `another
@@ -146,8 +146,8 @@ collection is already running`, whether it came from another `ed`, the menu bar
 app's own half-hourly round, or the button in Usage settings.
 
 ```
-ed usage machines collect "Asus TUF 7"
-ed usage machines collect tuf --once
+ed usage machines collect "Devbox"
+ed usage machines collect devbox --once
 ed usage machines collect --timeout 1800 --verbose
 ed usage machines collect --json | jq '.collected[].sources'
 ```
@@ -182,7 +182,7 @@ ed usage machines enable <machine> [--json]
 ```json
 {
   "counted": true,
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
@@ -206,7 +206,7 @@ ed usage machines disable <machine> [--json]
 ```json
 {
   "counted": false,
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
@@ -229,7 +229,7 @@ ed usage machines forget <machine> [--json]
 ```json
 {
   "dropped": true,
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "merging": true
 }
 ```

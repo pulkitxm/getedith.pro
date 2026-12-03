@@ -33,7 +33,7 @@ Examples:
 ```
 ed machines workspace split 1 mini
 ed machines workspace split 1 mini --side bottom --screen terminal
-ed machines workspace split 2 tuf --screen docker --workspace Fleet
+ed machines workspace split 2 devbox --screen docker --workspace Fleet
 ed machines workspace split 1 mini --json
 ```
 
@@ -64,11 +64,11 @@ with the known machines in the hint; a bad side or screen exits 3 and lists the
 accepted values:
 
 ```
-$ ed machines workspace split 7 tuf
+$ ed machines workspace split 7 devbox
 error: there is no pane 7 in Compare
 hint: it has 2, numbered from 1
 
-$ ed machines workspace split 1 tuf --side sideways
+$ ed machines workspace split 1 devbox --side sideways
 error: no side called sideways
 hint: sides: left, right, top, bottom
 ```

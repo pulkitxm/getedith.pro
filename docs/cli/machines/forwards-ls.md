@@ -26,12 +26,12 @@ Forwards are sorted by local port ascending and numbered from 1 in that order.
 That number is what `on`, `off` and `rm` take:
 
 ```
-$ ed machines forwards ls tuf
+$ ed machines forwards ls devbox
 #  TITLE  LOCAL  REMOTE
 1         3000   localhost:3000
 ```
 
-A machine with none prints `Asus TUF 7 has no saved forwards` on stderr and
+A machine with none prints `Devbox has no saved forwards` on stderr and
 exits 0 with an empty stdout.
 
 ## `--json` shape
@@ -60,9 +60,9 @@ while the table's TITLE column shows the raw title and stays blank.
 ## Examples
 
 ```
-ed machines forwards ls tuf
-ed machines forwards tuf
-ed machines forwards ls tuf --json | jq -r '.[] | "\(.index) \(.spec)"'
+ed machines forwards ls devbox
+ed machines forwards devbox
+ed machines forwards ls devbox --json | jq -r '.[] | "\(.index) \(.spec)"'
 ```
 
 ## Behaviour notes

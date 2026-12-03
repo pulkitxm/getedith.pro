@@ -17,9 +17,9 @@ The machine needs `/sys/firmware/acpi/platform_profile` and
 `powercfg /list`. Machines without a supported interface simply omit the matching
 part of Control Center.
 
-`status` is the default subcommand, so `ed machines thermal tuf` and
-`ed machines thermal status tuf` are equivalent. The
-machine-first form also works: `ed machines tuf thermal status`.
+`status` is the default subcommand, so `ed machines thermal devbox` and
+`ed machines thermal status devbox` are equivalent. The
+machine-first form also works: `ed machines devbox thermal status`.
 
 ## Commands
 

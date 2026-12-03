@@ -35,11 +35,11 @@ $ ed menu-bar-stats stats --processes 5
 Studio MacBook Pro  macOS Version 26.5.2 (Build 25F84)  14 cores
 cpu  45.3%   mem 72% of 25.8 GB   load 16.54 19.29 17.56   net down 26.0 KB/s up 4.9 KB/s
 PID    USER           CPU    MEM  NAME
-20520  pulkit         195.1  0.0  turbo
+20520  you         195.1  0.0  turbo
 405    _windowserver  32.3   0.3  WindowServer
-36852  pulkit         21.6   1.7  Browser Helper (Renderer)
-25053  pulkit         20.8   2.0  2.1.226
-54438  pulkit         19.6   7.7  com.apple.Virtualization.VirtualMachine
+36852  you         21.6   1.7  Browser Helper (Renderer)
+25053  you         20.8   2.0  2.1.226
+54438  you         19.6   7.7  com.apple.Virtualization.VirtualMachine
 ```
 
 With `--follow` the header prints once and each later sample adds one line. The
@@ -124,7 +124,7 @@ three of the fourteen `corePercent` entries:
         "name": "turbo",
         "pid": 20520,
         "rssKB": 7312,
-        "user": "pulkit"
+        "user": "you"
       }
     ],
     "tasks": {

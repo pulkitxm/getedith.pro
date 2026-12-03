@@ -32,7 +32,7 @@ file, in the order the layouts are stored rather than sorted.
     "current": false,
     "id": "6C1D0E22-5A77-4B3E-9C48-2F0A7D5B4E31",
     "machines": 1,
-    "name": "Asus TUF 7 x3",
+    "name": "Devbox x3",
     "panes": 3
   }
 ]

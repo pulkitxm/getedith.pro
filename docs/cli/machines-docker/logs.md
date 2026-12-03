@@ -27,7 +27,7 @@ output through. `--json` waits for the bounded log, then prints
 `{"machine","container","lines"}`.
 
 ```
-$ ed machines tuf docker logs lobe-chat --tail 3
+$ ed machines devbox docker logs lobe-chat --tail 3
 2026-08-08T07:38:18.342112977Z Warning: Cannot polyfill `DOMMatrix`, rendering may be broken.
 2026-08-08T07:38:18.342116199Z Warning: Cannot polyfill `ImageData`, rendering may be broken.
 2026-08-08T07:38:18.342119077Z Warning: Cannot polyfill `Path2D`, rendering may be broken.
@@ -36,9 +36,9 @@ $ ed machines tuf docker logs lobe-chat --tail 3
 ## Examples
 
 ```
-ed machines tuf docker logs lobe-chat
-ed machines tuf docker logs tuf-api --tail 50
-ed machines tuf docker logs open-webui --tail 0 --follow
+ed machines devbox docker logs lobe-chat
+ed machines devbox docker logs devbox-api --tail 50
+ed machines devbox docker logs open-webui --tail 0 --follow
 ```
 
 ## Behaviour notes
@@ -62,7 +62,7 @@ write `--tail=-1` to reach the check because `--tail -1` is read as a missing
 value and exits 2 for that reason instead.
 
 ```
-$ ed machines tuf docker logs open-webui --tail=-1
+$ ed machines devbox docker logs open-webui --tail=-1
 error: --tail cannot be negative
 hint: pass 0 or more
 ```

@@ -52,6 +52,7 @@ to the engine, not to the Edith window.
 | `ed crew schedules` | Prompts on a timer or when a webhook arrives |
 | `ed crew providers` | Agent CLIs threads can use, sign-in and models |
 | `ed crew integrations` | Hooks that let agents report their state |
+| `ed crew activity` | Sessions and approvals Crew's provider hooks observed |
 | `ed crew local` | Turn this Mac's local environment on or off |
 | `ed crew close-tab` | Close one tab after `--yes` |
 | `ed crew close-others` | Close every tab except one after `--yes` |
@@ -95,6 +96,7 @@ need that window.
 - [`ed crew schedules`](./schedules.md)
 - [`ed crew providers`](./providers.md)
 - [`ed crew integrations`](./integrations.md)
+- [`ed crew activity`](./activity.md)
 - [`ed crew local`](./local.md)
 - [Terminals in agent tabs](./terminals.md)
 

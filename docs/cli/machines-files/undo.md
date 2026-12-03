@@ -13,15 +13,15 @@ ed machines files undo <machine> [--json]
 
 ```json
 {
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "undone": true,
   "what": "Undo Rename"
 }
 ```
 
 ```
-ed machines files undo tuf
-ed machines files undo tuf --json
+ed machines files undo devbox
+ed machines files undo devbox --json
 ```
 
 This is the only verb in the group that does not touch SSH. The machine name is
@@ -66,16 +66,16 @@ is checked as soon as the name has resolved, so a name that matches nothing
 still exits 3 ahead of it:
 
 ```
-$ ed machines files undo tuf
+$ ed machines files undo devbox
 error: the undo history lives in an open Finder window, and Edith is not running
-hint: open Edith and its Files window for Asus TUF 7, then retry
+hint: open Edith and its Files window for Devbox, then retry
 ```
 
 A running app with nothing to give back:
 
 ```
-$ ed machines files undo tuf
-error: no Finder window for Asus TUF 7 has anything to undo
+$ ed machines files undo devbox
+error: no Finder window for Devbox has anything to undo
 hint: open one with the Files tab, or reverse it with `ed machines files mv`
 ```
 
@@ -89,8 +89,8 @@ pane's own menu title, which already starts with the word Undo, so the line
 reads a little oddly and the JSON does too:
 
 ```
-$ ed machines files undo tuf
-undid Undo Rename on Asus TUF 7
+$ ed machines files undo devbox
+undid Undo Rename on Devbox
 ```
 
 The only values `what` takes are `Undo Rename`, `Undo Move` and, if the pane has

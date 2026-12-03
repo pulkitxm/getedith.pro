@@ -22,7 +22,7 @@ ed machines forwards on <machine> <index> [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines forwards on tuf 1
+$ ed machines forwards on devbox 1
 localhost:3000 now reaches localhost:3000
 ```
 
@@ -46,8 +46,8 @@ The forward object with one extra key:
 ## Examples
 
 ```
-ed machines forwards on tuf 1
-ed machines forwards on tuf 1 --json
+ed machines forwards on devbox 1
+ed machines forwards on devbox 1 --json
 ```
 
 ## Behaviour notes

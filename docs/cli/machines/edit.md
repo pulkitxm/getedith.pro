@@ -43,7 +43,7 @@ lives in the keychain, never in `machines.json`.
 
 ```
 ed machines edit box --name shed
-ed machines edit shed --host 10.0.0.9 --port 2222
+ed machines edit shed --host 198.51.100.9 --port 2222
 ed machines edit shed --key ~/.ssh/id_ed25519
 ed machines edit shed --agent
 ed machines edit shed --mac ""
@@ -75,7 +75,7 @@ Two shapes surprise people:
   no-op with a notification.
 
 ```
-$ ed machines edit tuf --agent --key ~/.ssh/id_ed25519
+$ ed machines edit devbox --agent --key ~/.ssh/id_ed25519
 error: --agent and --key are different answers to the same question
 ```
 

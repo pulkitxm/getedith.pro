@@ -38,14 +38,14 @@ leaving the files and index bytes unchanged.
       "id": "0B7A44E2-51C8-4F0A-8D33-9C6B2E5A1477",
       "index": 1,
       "name": "report.pdf",
-      "path": "/Users/pulkit/Library/Application Support/Edith/Shelf/report.pdf",
+      "path": "/Users/you/Library/Application Support/Edith/Shelf/report.pdf",
       "position": null,
       "sizeBytes": 184320
     }
   ],
   "remaining": 1,
   "removed": 2,
-  "targets": ["/Users/pulkit/Library/Application Support/Edith/Shelf/report.pdf"]
+  "targets": ["/Users/you/Library/Application Support/Edith/Shelf/report.pdf"]
 }
 ```
 

@@ -27,7 +27,7 @@ The group reads nothing until a subcommand runs.
 
 ```
 ed machines routes ls box
-ed machines routes add box 192.168.1.20 --first
+ed machines routes add box 192.0.2.20 --first
 ed machines routes check box
 ```
 

@@ -20,7 +20,7 @@ which is the order they were added. Nothing is sorted:
 ```
 $ ed machines ls
 NAME        TARGET                     AUTH       STATE
-Asus TUF 7  tuf · pulkit@192.168.1.12  SSH agent  connected
+Devbox  devbox · you@192.0.2.12  SSH agent  connected
 ```
 
 STATE is `connected` when the ControlMaster socket answers, and `-` when it does
@@ -37,16 +37,16 @@ A top-level array of machine records, empty when nothing is configured:
   {
     "auth": "SSH agent",
     "connected": false,
-    "controlSocket": "/Users/pulkit/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
+    "controlSocket": "/Users/you/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
     "createdAt": "2026-08-06T12:11:49Z",
-    "host": "192.168.1.12",
+    "host": "192.0.2.12",
     "id": "4303DCF1-52D8-4075-AE9B-C2FD86D3821A",
-    "name": "Asus TUF 7",
+    "name": "Devbox",
     "port": 22,
     "source": "sshConfigAlias",
-    "sshAlias": "tuf",
-    "sshTarget": "tuf",
-    "username": "pulkit",
+    "sshAlias": "devbox",
+    "sshTarget": "devbox",
+    "username": "you",
     "wakeMACAddress": "be:f0:86:8d:58:12"
   }
 ]

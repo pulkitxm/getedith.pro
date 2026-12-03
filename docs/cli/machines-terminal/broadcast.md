@@ -23,8 +23,8 @@ ed machines terminal broadcast <machine> [--] <command...> [--json]
 | `--help`, `-h` | flag | off | Print this command's help and exit 0. |
 
 ```
-$ ed machines terminal broadcast tuf -- uptime
-sent to 2 open tabs on Asus TUF 7: uptime
+$ ed machines terminal broadcast devbox -- uptime
+sent to 2 open tabs on Devbox: uptime
 ```
 
 ## `--json` shape
@@ -32,7 +32,7 @@ sent to 2 open tabs on Asus TUF 7: uptime
 ```json
 {
   "command": "uptime",
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "machineID": "4303DCF1-52D8-4075-AE9B-C2FD86D3821A",
   "tabs": 2
 }
@@ -69,9 +69,9 @@ tabs for exactly one machine.
 ## Examples
 
 ```
-ed machines terminal broadcast tuf -- uptime
-ed machines terminal broadcast tuf -- "printf '%s\n' ready"
-ed machines terminal broadcast tuf uptime --json
+ed machines terminal broadcast devbox -- uptime
+ed machines terminal broadcast devbox -- "printf '%s\n' ready"
+ed machines terminal broadcast devbox uptime --json
 ed machines terminal broadcast local -- clear
 ```
 

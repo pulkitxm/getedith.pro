@@ -12,8 +12,8 @@ directory must already exist. Duplicate names in one request are numbered in
 input order.
 
 ```
-ed machines files get-many tuf /etc/hosts /etc/services --to ~/Desktop
-ed machines files get-many tuf /srv/a.txt /srv/b.txt --to ./out --dry-run
+ed machines files get-many devbox /etc/hosts /etc/services --to ~/Desktop
+ed machines files get-many devbox /srv/a.txt /srv/b.txt --to ./out --dry-run
 ```
 
 `--dry-run` resolves every destination and moves no bytes. `--replace` shows

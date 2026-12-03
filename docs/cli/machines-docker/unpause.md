@@ -28,15 +28,15 @@ ed machines docker unpause [--json] <machine> <container>...
   "containers": [
     "open-webui"
   ],
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
 ## Examples
 
 ```
-ed machines tuf docker unpause open-webui
-ed machines tuf docker unpause open-webui --json
+ed machines devbox docker unpause open-webui
+ed machines devbox docker unpause open-webui --json
 ```
 
 ## Behaviour notes

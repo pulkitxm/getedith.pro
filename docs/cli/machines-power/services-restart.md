@@ -21,8 +21,8 @@ ed machines services restart <machine> <unit> [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines services restart tuf nginx.service
-restarted nginx.service on Asus TUF 7
+$ ed machines services restart devbox nginx.service
+restarted nginx.service on Devbox
 ```
 
 ## `--json` shape
@@ -31,7 +31,7 @@ restarted nginx.service on Asus TUF 7
 {
   "action": "restart",
   "applied": true,
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "unit": "nginx.service"
 }
 ```
@@ -39,9 +39,9 @@ restarted nginx.service on Asus TUF 7
 ## Examples
 
 ```
-ed machines services restart tuf nginx.service
-ed machines tuf services restart docker.service
-ed machines services restart tuf nginx.service --json
+ed machines services restart devbox nginx.service
+ed machines devbox services restart docker.service
+ed machines services restart devbox nginx.service --json
 ```
 
 ## Behaviour notes
@@ -53,7 +53,7 @@ then reports a failure for something that finishes fine a moment later.
 
 Only `start`, `stop` and `restart` exist. There is no `enable`, `disable`,
 `reload`, `status` or `journal` verb; for those, use the raw form,
-`ed tuf systemctl reload nginx` or `ed tuf journalctl -u nginx -n 100`.
+`ed devbox systemctl reload nginx` or `ed devbox journalctl -u nginx -n 100`.
 
 ## Where to go next
 

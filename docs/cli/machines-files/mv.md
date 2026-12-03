@@ -19,14 +19,14 @@ ed machines files mv <machine> <path>... <directory> [--dry-run] [--replace] [--
 ```json
 {
   "operation": "machines.files.move-within-machine",
-  "machine": "Asus TUF 7",
-  "destination": "/home/pulkit/archive",
+  "machine": "Devbox",
+  "destination": "/home/you/archive",
   "dryRun": false,
   "executed": false,
   "requiresConfirmation": true,
   "items": [{
-    "source": "/home/pulkit/old.log",
-    "destination": "/home/pulkit/archive/old.log",
+    "source": "/home/you/old.log",
+    "destination": "/home/you/archive/old.log",
     "replacesExisting": true
   }],
   "skipped": []
@@ -34,9 +34,9 @@ ed machines files mv <machine> <path>... <directory> [--dry-run] [--replace] [--
 ```
 
 ```
-ed machines files mv tuf /home/pulkit/old.log /home/pulkit/archive
-ed machines files mv tuf /srv/a.conf /srv/b.conf /srv/old
-ed machines files mv tuf /tmp/build /srv/releases --json
+ed machines files mv devbox /home/you/old.log /home/you/archive
+ed machines files mv devbox /srv/a.conf /srv/b.conf /srv/old
+ed machines files mv devbox /tmp/build /srv/releases --json
 ```
 
 The collision policy is identical to `cp`: matching names get a numbered target

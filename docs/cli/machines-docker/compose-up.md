@@ -27,7 +27,7 @@ Human output is one line, `up -d <project>`.
 ```json
 {
   "action": "up -d",
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "project": "noveum-local-db"
 }
 ```
@@ -38,8 +38,8 @@ than `up`.
 ## Examples
 
 ```
-ed machines tuf docker compose up noveum-local-db
-ed machines tuf docker compose up noveum-local-db --json
+ed machines devbox docker compose up noveum-local-db
+ed machines devbox docker compose up noveum-local-db --json
 ```
 
 ## Behaviour notes
@@ -49,15 +49,15 @@ unknown one exits 3 with the projects that do exist as the hint, or with a nudge
 to look again when there are none:
 
 ```
-$ ed machines tuf docker compose up noveum-local-db
-error: no compose project named noveum-local-db on Asus TUF 7
-hint: run `ed machines Asus TUF 7 docker compose ls` to look again
+$ ed machines devbox docker compose up noveum-local-db
+error: no compose project named noveum-local-db on Devbox
+hint: run `ed machines Devbox docker compose ls` to look again
 ```
 
 That is the common failure, and it is usually not a typo: `compose ls` lists
 only running projects, so a project that is fully down cannot be named here.
 Bring it up through the raw form, from the directory that holds its file:
-`ed tuf 'cd /srv/app && docker compose up -d'`.
+`ed devbox 'cd /srv/app && docker compose up -d'`.
 
 The remote command is `docker compose -p <project> up -d`, run from the SSH
 login directory, with no `-f` and no `--project-directory`. Compose has to be

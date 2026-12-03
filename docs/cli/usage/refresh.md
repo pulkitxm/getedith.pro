@@ -48,7 +48,7 @@ last seen, `--no-machines` skips them and merges whatever is already on disk.
   ],
   "seconds": 9.98,
   "summary": {
-    "machines": "Asus TUF 7",
+    "machines": "Devbox",
     "sources": "cli, codex, commandcode, machine:0b481f65-f946-4636-ab36-e4508eb67e6a:cli",
     "spend": "$10876.85 · 378 sessions · 401 KB",
     "window": "2026-07-08 to 2026-08-08 · 27 days · 7 models"
@@ -145,7 +145,7 @@ $ ed usage refresh
   ▸ machines   1 folded in                        0.05s
   ────────────────────────────────────────────────────
   ✓ sources   cli, codex, commandcode, machine:0b481f65-f946-4636-ab36-e4508eb67e6a:cli
-  ✓ machines  Asus TUF 7
+  ✓ machines  Devbox
   ✓ window    2026-07-08 to 2026-08-08 · 27 days · 7 models
   ✓ spend     $10876.85 · 378 sessions · 401 KB
   ✓ done in 9.98s

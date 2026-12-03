@@ -20,7 +20,7 @@ ed machines disconnect <machine> [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines disconnect tuf
+$ ed machines disconnect devbox
 disconnected
 ```
 
@@ -29,15 +29,15 @@ disconnected
 ```json
 {
   "connected": false,
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
 ## Examples
 
 ```
-ed machines disconnect tuf
-ed machines disconnect tuf --json
+ed machines disconnect devbox
+ed machines disconnect devbox --json
 ```
 
 ## Behaviour notes

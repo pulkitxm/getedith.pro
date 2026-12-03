@@ -25,7 +25,7 @@ ed machines docker compose restart [--json] <machine> <project>
 ```json
 {
   "action": "restart",
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "project": "noveum-local-db"
 }
 ```
@@ -33,8 +33,8 @@ ed machines docker compose restart [--json] <machine> <project>
 ## Examples
 
 ```
-ed machines tuf docker compose restart noveum-local-db
-ed machines tuf docker compose restart noveum-local-db --json
+ed machines devbox docker compose restart noveum-local-db
+ed machines devbox docker compose restart noveum-local-db --json
 ```
 
 ## Behaviour notes

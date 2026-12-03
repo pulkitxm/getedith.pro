@@ -29,9 +29,9 @@ prints `{"machine","project","lines"}`.
 ## Examples
 
 ```
-ed machines tuf docker compose logs noveum-local-db
-ed machines tuf docker compose logs noveum-local-db --tail 20
-ed machines tuf docker compose logs noveum-local-db --tail 0 --follow
+ed machines devbox docker compose logs noveum-local-db
+ed machines devbox docker compose logs noveum-local-db --tail 20
+ed machines devbox docker compose logs noveum-local-db --tail 0 --follow
 ```
 
 ## Behaviour notes

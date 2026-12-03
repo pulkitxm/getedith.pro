@@ -23,12 +23,12 @@ The command is also spelled `ed machines power poweroff`.
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines power shutdown tuf
-would shut Asus TUF 7 down
+$ ed machines power shutdown devbox
+would shut Devbox down
 nothing was done; pass --yes to go ahead
 
-$ ed machines power shutdown tuf --yes
-Asus TUF 7 is shutting down
+$ ed machines power shutdown devbox --yes
+Devbox is shutting down
 ```
 
 ## `--json` shape
@@ -41,7 +41,7 @@ line built from `poweroff`:
   "action": "shutdown",
   "applied": false,
   "command": "sudo -n systemctl poweroff 2>&1 || systemctl poweroff 2>&1",
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
@@ -49,17 +49,17 @@ line built from `poweroff`:
 {
   "action": "shutdown",
   "applied": true,
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
 ## Examples
 
 ```
-ed machines power shutdown tuf
-ed machines power shutdown tuf --yes
-ed machines tuf power poweroff --yes
-ed machines power shutdown tuf --json
+ed machines power shutdown devbox
+ed machines power shutdown devbox --yes
+ed machines devbox power poweroff --yes
+ed machines power shutdown devbox --json
 ```
 
 ## Behaviour notes

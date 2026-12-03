@@ -28,7 +28,7 @@ prints:
     "id": "DFB41F1C-26A1-4E03-86F7-83AACFFABC28",
     "index": 1,
     "name": "screenshot.png",
-    "path": "/Users/pulkit/Library/Application Support/Edith/Shelf/screenshot.png",
+    "path": "/Users/you/Library/Application Support/Edith/Shelf/screenshot.png",
     "position": { "x": 120, "y": 60 },
     "sizeBytes": 225070
   },
@@ -38,7 +38,7 @@ prints:
     "id": "6C2B0A55-9F41-4B7C-9D0E-2A1F7E3C8B10",
     "index": 2,
     "name": "notes 2.pdf",
-    "path": "/Users/pulkit/Library/Application Support/Edith/Shelf/notes 2.pdf",
+    "path": "/Users/you/Library/Application Support/Edith/Shelf/notes 2.pdf",
     "position": null,
     "sizeBytes": 48211
   }

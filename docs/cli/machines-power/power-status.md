@@ -2,7 +2,7 @@
 
 Says whether the machine has a live shared connection, what MAC address is
 stored for it, and which of wake and reboot are possible right now. It is the
-default subcommand of `power`, so `ed machines power tuf` runs it.
+default subcommand of `power`, so `ed machines power devbox` runs it.
 
 ```
 ed machines power status <machine> [--json]
@@ -24,9 +24,9 @@ ed machines power status <machine> [--json]
 One row, five columns:
 
 ```
-$ ed machines power status tuf
+$ ed machines power status devbox
 MACHINE     CONNECTED  MAC                WAKE  REBOOT
-Asus TUF 7  yes        04:42:1a:8d:2f:6c  yes   yes
+Devbox  yes        04:42:1a:8d:2f:6c  yes   yes
 ```
 
 `MAC` prints `-` when Edith has never learned one.
@@ -40,7 +40,7 @@ Asus TUF 7  yes        04:42:1a:8d:2f:6c  yes   yes
   "canWake": true,
   "connected": true,
   "macAddress": "04:42:1a:8d:2f:6c",
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
@@ -51,10 +51,10 @@ missing when none is stored, and `canWake` is exactly `macAddress != null`.
 ## Examples
 
 ```
-ed machines power status tuf
-ed machines power tuf
-ed machines tuf power
-ed machines power status tuf --json | jq -r '.canWake'
+ed machines power status devbox
+ed machines power devbox
+ed machines devbox power
+ed machines power status devbox --json | jq -r '.canWake'
 ```
 
 ## Behaviour notes

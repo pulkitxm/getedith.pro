@@ -16,7 +16,7 @@ Options
 
 ```json
 {
-  "directory": "/Users/pulkit/.local/bin",
+  "directory": "/Users/you/.local/bin",
   "removed": [
     "ed",
     "edith"

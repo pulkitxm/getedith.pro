@@ -32,8 +32,8 @@ the order docker returns.
 ## Examples
 
 ```
-ed machines docker top tuf api
-ed machines docker top tuf api --json | jq -r '.[] | [.pid, .command] | @tsv'
+ed machines docker top devbox api
+ed machines docker top devbox api --json | jq -r '.[] | [.pid, .command] | @tsv'
 ```
 
 ## Where to go next

@@ -29,7 +29,7 @@ Options:
   "id": "DFB41F1C-26A1-4E03-86F7-83AACFFABC28",
   "index": 1,
   "name": "screenshot.png",
-  "path": "/Users/pulkit/Library/Application Support/Edith/Shelf/screenshot.png",
+  "path": "/Users/you/Library/Application Support/Edith/Shelf/screenshot.png",
   "position": { "x": 120, "y": 60 },
   "sizeBytes": 225070
 }
@@ -49,7 +49,7 @@ which is what makes it worth substituting into another command:
 
 ```
 $ ed shelf path 1
-/Users/pulkit/Library/Application Support/Edith/Shelf/screenshot.png
+/Users/you/Library/Application Support/Edith/Shelf/screenshot.png
 ```
 
 Behaviour: `path` prints where the copy lives, not where the original came

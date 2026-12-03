@@ -1,20 +1,20 @@
 # `ed agents send`
 
 Types a message into a live agent and presses Return, through
-`herdr agent prompt`. The target is one pane, or every working or every
-stopped agent at once. One pane can wait until the agent finishes, until a
-delay elapses, or until a clock time.
+`herdr agent prompt`. The target is one pane, every agent, or every working or
+every stopped agent at once. A message can wait until the agent finishes, until
+a delay elapses, or until a clock time.
 
 ```
 ed agents send <pane> <message> [--machine <name>] [--session <name>] [--when-finished] [--in <delay>] [--at <time>] [--json]
-ed agents send working|stopped <message> [--machine <name>] [--session <name>] [--json]
+ed agents send all|working|stopped <message> [--machine <name>] [--session <name>] [--when-finished] [--in <delay>] [--at <time>] [--json]
 ```
 
 ## Arguments and options
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `<pane>` | a pane id such as `w3:p1N`, or `working`, or `stopped` | required | One agent, every agent in the middle of a turn, or every idle and finished agent |
+| `<pane>` | a pane id such as `w3:p1N`, or `all`, `working`, or `stopped` | required | One agent, every agent, every agent in the middle of a turn, or every idle and finished agent |
 | `<message>` | text | required | What to type; leading and trailing whitespace is trimmed |
 | `--machine <name>` | machine name, alias, UUID, unique prefix, or `local` | all hosts | Only this Mac, or only one SSH machine |
 | `--session <name>` | Herdr session name | any | Narrow a pane id, or a group, to one session |
@@ -35,7 +35,8 @@ current turn. `submitted` means Herdr typed it, not that the agent acted on it.
 
 ## `--when-finished`, `--in`, and `--at`
 
-Pick at most one. A group (`working` or `stopped`) always sends now.
+Pick at most one. With a group (`all`, `working` or `stopped`), every agent
+in it gets its own waiting message.
 
 The background agent keeps the message. `--when-finished` checks the agent
 with `herdr agent get` every two seconds on this Mac and every ten seconds on

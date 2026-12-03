@@ -33,9 +33,9 @@ Human output is one line, `removed image <image>`.
   "changed": false,
   "forced": false,
   "image": "postgres:16",
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "targets": [
-    "Asus TUF 7:image:postgres:16"
+    "Devbox:image:postgres:16"
   ]
 }
 ```
@@ -46,9 +46,9 @@ Human output is one line, `removed image <image>`.
 ## Examples
 
 ```
-ed machines tuf docker rmi postgres:16
-ed machines tuf docker rmi de3a4eab8fdf --force --yes
-ed machines tuf docker remove-image postgres:16 --json
+ed machines devbox docker rmi postgres:16
+ed machines devbox docker rmi de3a4eab8fdf --force --yes
+ed machines devbox docker remove-image postgres:16 --json
 ```
 
 ## Behaviour notes

@@ -15,15 +15,15 @@ ed machines files mkdir <machine> <path> [--json]
 ```json
 {
   "done": true,
-  "machine": "Asus TUF 7",
-  "path": "/home/pulkit/backup/2026-08"
+  "machine": "Devbox",
+  "path": "/home/you/backup/2026-08"
 }
 ```
 
 ```
-ed machines files mkdir tuf /home/pulkit/backup
-ed machines files mkdir tuf /srv/releases/2026-08/staging
-ed machines files mkdir tuf /tmp/work --json
+ed machines files mkdir devbox /home/you/backup
+ed machines files mkdir devbox /srv/releases/2026-08/staging
+ed machines files mkdir devbox /tmp/work --json
 ```
 
 What runs is `mkdir -p`, so missing parents are created in one go and a

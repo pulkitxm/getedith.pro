@@ -40,8 +40,8 @@ ed machines snippets rm <machine> <index> [--json]
 ## Examples
 
 ```
-ed machines snippets rm tuf 1
-ed machines snippets rm tuf 1 --json
+ed machines snippets rm devbox 1
+ed machines snippets rm devbox 1 --json
 ```
 
 ## Behaviour notes
@@ -55,8 +55,8 @@ other machine also offers, and removing it removes it everywhere. Check
 An index outside the range exits 3:
 
 ```
-$ ed machines snippets rm tuf 1
-error: there is no snippet 1 on Asus TUF 7
+$ ed machines snippets rm devbox 1
+error: there is no snippet 1 on Devbox
 hint: it offers 0, numbered from 1
 ```
 

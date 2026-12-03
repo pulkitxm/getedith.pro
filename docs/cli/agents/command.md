@@ -26,7 +26,7 @@ exits 0.
 The human form is one line, and nothing else:
 
 ```
-ssh -tt tuf-wired -- herdr --session default agent attach w3:p1N
+ssh -tt devbox-wired -- herdr --session default agent attach w3:p1N
 ```
 
 On this Mac the `ssh -tt` prefix is omitted:
@@ -39,7 +39,7 @@ herdr --session default agent attach w3:p1N
 
 ```json
 {
-  "command": "ssh -tt tuf-wired -- herdr --session default agent attach w3:p1N"
+  "command": "ssh -tt devbox-wired -- herdr --session default agent attach w3:p1N"
 }
 ```
 

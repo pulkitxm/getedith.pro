@@ -24,8 +24,8 @@ Human output is one project name per line. With no projects, the message goes to
 stderr and stdout stays empty:
 
 ```
-$ ed machines tuf docker compose ls
-no compose projects on Asus TUF 7
+$ ed machines devbox docker compose ls
+no compose projects on Devbox
 ```
 
 ## `--json` shape
@@ -44,9 +44,9 @@ Only the project name is reported. The status and config file path that
 ## Examples
 
 ```
-ed machines tuf docker compose ls
-ed machines tuf docker compose list --json
-ed machines tuf docker compose ls --json | jq -r '.[]'
+ed machines devbox docker compose ls
+ed machines devbox docker compose list --json
+ed machines devbox docker compose ls --json | jq -r '.[]'
 ```
 
 ## Behaviour notes
@@ -60,8 +60,8 @@ refuses a project this command did not list.
 To see the stopped ones, ask docker directly through the raw form:
 
 ```
-$ ed tuf 'docker compose ls -a --format json'
-[{"Name":"noveum-local-db","Status":"exited(3)","ConfigFiles":"/home/pulkit/Desktop/noveum-app-nextjs/extras/db/docker-compose.local-db.yml"}]
+$ ed devbox 'docker compose ls -a --format json'
+[{"Name":"noveum-local-db","Status":"exited(3)","ConfigFiles":"/home/you/Desktop/noveum-app-nextjs/extras/db/docker-compose.local-db.yml"}]
 ```
 
 A machine whose docker has no compose plugin fails rather than reporting

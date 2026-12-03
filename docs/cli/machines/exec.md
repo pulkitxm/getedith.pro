@@ -27,10 +27,10 @@ else.
 ## Examples
 
 ```
-ed machines exec tuf -- uptime
-ed tuf uptime
-ed machines exec --tty tuf -- top
-ed tuf 'ls -la /srv | head'
+ed machines exec devbox -- uptime
+ed devbox uptime
+ed machines exec --tty devbox -- top
+ed devbox 'ls -la /srv | head'
 ```
 
 ## Behaviour notes
@@ -45,7 +45,7 @@ containing spaces survives. Shell metacharacters do not: to use a pipe, a
 redirection or a glob on the machine, quote the whole line as in the last
 example. A single-word command is sent verbatim, unquoted.
 
-`cd` is special when it is the whole command: `ed tuf cd Desktop` records a
+`cd` is special when it is the whole command: `ed devbox cd Desktop` records a
 working directory for that terminal rather than running anything, and later
 commands are prefixed with it. `cd -` goes back, `cd` with no argument goes
 home, and a path that does not exist exits 1 with the machine's own error and
@@ -56,8 +56,8 @@ is scoped to one terminal and how remote completion follows it, is on
 Naming no command at all exits 1:
 
 ```
-$ ed machines exec tuf
-error: name a command to run, for example `ed tuf uptime`
+$ ed machines exec devbox
+error: name a command to run, for example `ed devbox uptime`
 ```
 
 An unknown machine exits 3, an unreachable one exits 4.

@@ -21,14 +21,14 @@ ed machines show <machine> [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines show tuf
-Asus TUF 7
-  target   tuf · pulkit@192.168.1.12
+$ ed machines show devbox
+Devbox
+  target   devbox · you@192.0.2.12
   auth     SSH agent
   system   Linux 7.0.0-28-generic x86_64
   uptime   22:19:53 up  9:11,  5 users,  load average: 0.19, 0.16, 0.28
-  session  pulkit on seat0 since 2026-08-08 13:08 (login screen)
-  session  pulkit on tty2 since 2026-08-08 13:08 (tty2)
+  session  you on seat0 since 2026-08-08 13:08 (login screen)
+  session  you on tty2 since 2026-08-08 13:08 (tty2)
 ```
 
 ## `--json` shape
@@ -40,21 +40,21 @@ Four keys, always all four:
   "machine": {
     "auth": "SSH agent",
     "connected": true,
-    "controlSocket": "/Users/pulkit/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
+    "controlSocket": "/Users/you/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
     "createdAt": "2026-08-06T12:11:49Z",
-    "host": "192.168.1.12",
+    "host": "192.0.2.12",
     "id": "4303DCF1-52D8-4075-AE9B-C2FD86D3821A",
-    "name": "Asus TUF 7",
+    "name": "Devbox",
     "port": 22,
     "source": "sshConfigAlias",
-    "sshAlias": "tuf",
-    "sshTarget": "tuf",
-    "username": "pulkit",
+    "sshAlias": "devbox",
+    "sshTarget": "devbox",
+    "username": "you",
     "wakeMACAddress": "be:f0:86:8d:58:12"
   },
   "sessions": [
-    "pulkit on seat0 since 2026-08-08 13:08 (login screen)",
-    "pulkit on tty2 since 2026-08-08 13:08 (tty2)"
+    "you on seat0 since 2026-08-08 13:08 (login screen)",
+    "you on tty2 since 2026-08-08 13:08 (tty2)"
   ],
   "uname": "Linux 7.0.0-28-generic x86_64",
   "uptime": "22:18:08 up  9:10,  5 users,  load average: 0.07, 0.13, 0.30"
@@ -69,10 +69,10 @@ than three fields is dropped rather than guessed at.
 ## Examples
 
 ```
-ed machines show tuf
-ed machines tuf
-ed tuf
-ed machines show tuf --json | jq -r .uname
+ed machines show devbox
+ed machines devbox
+ed devbox
+ed machines show devbox --json | jq -r .uname
 ```
 
 ## Behaviour notes

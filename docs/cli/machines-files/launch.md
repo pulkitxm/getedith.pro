@@ -13,7 +13,7 @@ when available. The Files pane uses the same cache and materialization path.
 `remote`.
 
 ```
-ed machines files launch tuf /srv/reports/latest.pdf
+ed machines files launch devbox /srv/reports/latest.pdf
 ```
 
 A download failure exits 1. If macOS cannot open the local file, the command

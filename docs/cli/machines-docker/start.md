@@ -30,7 +30,7 @@ Human output is one line, `start <container>`.
   "containers": [
     "open-webui"
   ],
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
@@ -42,9 +42,9 @@ with `name at least one container`, before the machine is dialled.
 ## Examples
 
 ```
-ed machines tuf docker start open-webui
-ed machines tuf docker start b556d7fef23e --json
-ed machines tuf docker start api postgres redis
+ed machines devbox docker start open-webui
+ed machines devbox docker start b556d7fef23e --json
+ed machines devbox docker start api postgres redis
 ```
 
 ## Behaviour notes
@@ -54,8 +54,8 @@ many containers are named. A docker that refuses exits 1, with docker's own
 stderr as the hint:
 
 ```
-$ ed machines tuf docker start nosuch-container
-error: docker start failed on Asus TUF 7
+$ ed machines devbox docker start nosuch-container
+error: docker start failed on Devbox
 hint: Error response from daemon: No such container: nosuch-container
 failed to start containers: nosuch-container
 ```

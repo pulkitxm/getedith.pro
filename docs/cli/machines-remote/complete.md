@@ -35,11 +35,11 @@ machine. What it asks depends on where the cursor is:
   `COMPREPLY`. When the command has no completion function or produces nothing,
   it falls back to `compgen -o default`, which is filenames.
 
-So `ed tuf docker <TAB>` runs docker's own completion on the machine rather
+So `ed devbox docker <TAB>` runs docker's own completion on the machine rather
 than a list baked into `ed`:
 
 ```
-$ ed __complete --index 3 -- ed tuf docker comp
+$ ed __complete --index 3 -- ed devbox docker comp
 compose
 ```
 
@@ -60,7 +60,7 @@ is completed against rather than run.
 
 Under `ed machines <machine> ...` completion behaves the other way round: the
 words are reordered the way the parser will see them and `ed`'s own tree
-answers, so `ed machines tuf <TAB>` offers `docker`, `files` and the rest of the
+answers, so `ed machines devbox <TAB>` offers `docker`, `files` and the rest of the
 group's verbs rather than remote programs.
 
 ## Where to go next

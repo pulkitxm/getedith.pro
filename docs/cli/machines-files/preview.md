@@ -11,8 +11,8 @@ notice goes to stderr. `--json` returns `machine`, `path`, `text` and
 `truncated`, so redirected output remains one valid document.
 
 ```
-ed machines files preview tuf /etc/os-release
-ed machines files preview tuf '/srv/app/config file' --json
+ed machines files preview devbox /etc/os-release
+ed machines files preview devbox '/srv/app/config file' --json
 ```
 
 The command uses the same byte limit and shell quoting as the Files preview

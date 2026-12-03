@@ -16,9 +16,9 @@ ed machines thermal set <machine> <profile> [--minutes <count>] [--json]
 | `--json` | flag | off | Emit one result object on stdout. |
 
 ```sh
-ed machines thermal set tuf performance
-ed machines tuf thermal set performance --minutes 30
-ed machines thermal set tuf balanced --json
+ed machines thermal set devbox performance
+ed machines devbox thermal set performance --minutes 30
+ed machines thermal set devbox balanced --json
 ```
 
 `--minutes <count>` schedules a reversion to the profile that was active before
@@ -35,7 +35,7 @@ JSON returns `machine`, `profile`, `temporary` and `minutes`:
 
 ```json
 {
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "minutes": 30,
   "profile": "performance",
   "temporary": true

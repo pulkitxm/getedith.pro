@@ -16,7 +16,7 @@ This makes automation safe without pretending that an interactive session ran.
 
 ```
 ed agents attach w3:p1N --machine local
-ed agents attach w3:p1N --machine tuf --json
+ed agents attach w3:p1N --machine devbox --json
 ```
 
 Unknown or ambiguous panes exit 3. An unavailable machine exits 4.

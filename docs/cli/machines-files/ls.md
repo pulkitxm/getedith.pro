@@ -1,7 +1,7 @@
 # `ed machines files ls`
 
 Lists one remote directory. This is the default subcommand, so
-`ed machines files tuf /var/log` works, and it is aliased `list`.
+`ed machines files devbox /var/log` works, and it is aliased `list`.
 
 ```
 ed machines files ls <machine> [path] [--all] [--json]
@@ -23,7 +23,7 @@ ed machines files ls <machine> [path] [--all] [--json]
       "mode": "755",
       "modified": "2026-08-04T18:22:07Z",
       "name": "uploads",
-      "path": "/home/pulkit/uploads",
+      "path": "/home/you/uploads",
       "sizeBytes": 4096
     },
     {
@@ -32,7 +32,7 @@ ed machines files ls <machine> [path] [--all] [--json]
       "mode": "644",
       "modified": "2026-08-06T09:14:52Z",
       "name": "deploy.sh",
-      "path": "/home/pulkit/deploy.sh",
+      "path": "/home/you/deploy.sh",
       "sizeBytes": 1842
     },
     {
@@ -41,19 +41,19 @@ ed machines files ls <machine> [path] [--all] [--json]
       "mode": "777",
       "modified": "2026-07-19T11:03:44Z",
       "name": "current",
-      "path": "/home/pulkit/current",
+      "path": "/home/you/current",
       "sizeBytes": 16
     }
   ],
-  "path": "/home/pulkit"
+  "path": "/home/you"
 }
 ```
 
 ```
-ed machines files ls tuf
-ed machines files ls tuf /var/log --all
-ed machines files ls tuf /etc --json
-ed machines tuf files ls /srv
+ed machines files ls devbox
+ed machines files ls devbox /var/log --all
+ed machines files ls devbox /etc --json
+ed machines devbox files ls /srv
 ```
 
 The default `path` is the literal string `.`, and `ed` turns that into the home
@@ -80,7 +80,7 @@ not epochs. `linkTarget` is `null` for everything that is not a symlink.
 even though the human table leaves that column blank:
 
 ```
-$ ed machines files ls tuf
+$ ed machines files ls devbox
 T  MODE  SIZE    NAME
 d  755           uploads
 -  644   1.8 KB  deploy.sh
@@ -91,13 +91,13 @@ An empty directory prints the header row and exits 0. A path that does not
 exist, or one the account cannot read, exits 1:
 
 ```
-$ ed machines files ls tuf /root
-error: could not read /root on Asus TUF 7
+$ ed machines files ls devbox /root
+error: could not read /root on Devbox
 ```
 
 The hint is meant to carry the machine's own complaint, but both the `find` and
 the fallback are run with their stderr discarded, so it arrives empty and the
-reason is not reported. Ask the machine directly with `ed tuf ls -la /root` when
+reason is not reported. Ask the machine directly with `ed devbox ls -la /root` when
 you need to know which of the two it was.
 
 ## Where to go next

@@ -25,7 +25,7 @@ ed machines docker compose down [--json] <machine> <project>
 ```json
 {
   "action": "down",
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "project": "noveum-local-db"
 }
 ```
@@ -33,8 +33,8 @@ ed machines docker compose down [--json] <machine> <project>
 ## Examples
 
 ```
-ed machines tuf docker compose down noveum-local-db
-ed machines tuf docker compose down noveum-local-db --json
+ed machines devbox docker compose down noveum-local-db
+ed machines devbox docker compose down noveum-local-db --json
 ```
 
 ## Behaviour notes

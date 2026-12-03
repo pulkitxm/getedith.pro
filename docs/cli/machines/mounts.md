@@ -16,8 +16,8 @@ ed machines mounts [--json]
 ```
 $ ed machines mounts
 MACHINE     REMOTE  AT                       MODE  STATE
-Asus TUF 7  /       /Users/pulkit/Edith/tuf  rw    mounted
-pi          /srv    /Users/pulkit/Edith/pi   ro    gone
+Devbox  /       /Users/you/Edith/devbox  rw    mounted
+pi          /srv    /Users/you/Edith/pi   ro    gone
 ```
 
 ## `--json` shape
@@ -25,11 +25,11 @@ pi          /srv    /Users/pulkit/Edith/pi   ro    gone
 ```json
 [
   {
-    "machine": "Asus TUF 7",
-    "mountPoint": "/Users/pulkit/Edith/tuf",
+    "machine": "Devbox",
+    "mountPoint": "/Users/you/Edith/devbox",
     "readOnly": false,
     "remotePath": "/",
-    "source": "tuf:/",
+    "source": "devbox:/",
     "state": "mounted"
   }
 ]

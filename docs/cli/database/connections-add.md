@@ -26,7 +26,7 @@ Plain output prints the saved connection name, ID, detected product, and test la
 
 ```
 ed database connections add local --product postgresql --username postgres --database app
-printf '%s\n' "$DB_PASSWORD" | ed database connections add staging --product postgresql --host 127.0.0.1 --port 55432 --username app --database app --password-stdin --environment testing --environment-label "TUF Windows" --json
+printf '%s\n' "$DB_PASSWORD" | ed database connections add staging --product postgresql --host 127.0.0.1 --port 55432 --username app --database app --password-stdin --environment testing --environment-label "Devbox Windows" --json
 ed database connections add cache --product valkey --host 127.0.0.1 --port 56380
 ed database connections add local-file --product sqlite --path ./data.sqlite
 ```

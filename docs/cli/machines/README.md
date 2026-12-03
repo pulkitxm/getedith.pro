@@ -153,16 +153,16 @@ Nine of these are stored in `machines.json`; four are derived on every read.
 {
   "auth": "SSH agent",
   "connected": true,
-  "controlSocket": "/Users/pulkit/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
+  "controlSocket": "/Users/you/Library/Application Support/Edith/machines/sockets/4303DCF152.sk",
   "createdAt": "2026-08-06T12:11:49Z",
-  "host": "192.168.1.12",
+  "host": "192.0.2.12",
   "id": "4303DCF1-52D8-4075-AE9B-C2FD86D3821A",
-  "name": "Asus TUF 7",
+  "name": "Devbox",
   "port": 22,
   "source": "sshConfigAlias",
-  "sshAlias": "tuf",
-  "sshTarget": "tuf",
-  "username": "pulkit",
+  "sshAlias": "devbox",
+  "sshTarget": "devbox",
+  "username": "you",
   "wakeMACAddress": "be:f0:86:8d:58:12"
 }
 ```
@@ -238,9 +238,9 @@ tabs, and 1 when only some running tabs receive the line.
   `docker`, `ls` or `power` has to be named explicitly with
   `ed machines show docker`, and the error hint lists every subcommand name so
   you can see the collision.
-- The machine name comes first, subject then verb: `ed machines tuf metrics`,
-  `ed machines tuf files ls /etc`. The older order with the machine last,
-  `ed machines metrics tuf`, still parses. `ed <machine> ...` is shorthand for
+- The machine name comes first, subject then verb: `ed machines devbox metrics`,
+  `ed machines devbox files ls /etc`. The older order with the machine last,
+  `ed machines metrics devbox`, still parses. `ed <machine> ...` is shorthand for
   `ed machines <machine> ...`, and `ed <machine>` alone is
   `ed machines show <machine>`.
 - Every mutation posts `com.pulkit.edith.machinesChanged` on the distributed

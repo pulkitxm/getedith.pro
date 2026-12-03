@@ -28,15 +28,15 @@ ed machines docker restart [--json] <machine> <container>...
   "containers": [
     "noveum-local-db-postgres-1"
   ],
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
 ## Examples
 
 ```
-ed machines tuf docker restart noveum-local-db-postgres-1
-ed machines tuf docker restart open-webui --json
+ed machines devbox docker restart noveum-local-db-postgres-1
+ed machines devbox docker restart open-webui --json
 ```
 
 ## Behaviour notes

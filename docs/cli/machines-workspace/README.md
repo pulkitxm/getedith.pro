@@ -43,9 +43,9 @@ pane into that order and pushes the rest along, every close takes one out, and
 splitting to the left of or above pane 1 makes the new pane pane 1.
 
 ```
-Compare, before                     Compare, after `split 1 tuf --side bottom`
-1  Asus TUF 7   overview            1  Asus TUF 7   overview
-2  mini         docker              2  Asus TUF 7   overview
+Compare, before                     Compare, after `split 1 devbox --side bottom`
+1  Devbox   overview            1  Devbox   overview
+2  mini         docker              2  Devbox   overview
                                     3  mini         docker
 ```
 

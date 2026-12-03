@@ -20,7 +20,7 @@ ed machines docker images [--json] <machine>
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines tuf docker images
+$ ed machines devbox docker images
 ID            IMAGE                                                SIZE
 e97bf9531916  ghcr.io/open-webui/open-webui:main                   5.1 GB
 de3a4eab8fdf  postgres:16-alpine                                   294 MB
@@ -70,9 +70,9 @@ A top-level array, one object per image:
 ## Examples
 
 ```
-ed machines tuf docker images
-ed machines tuf docker images --json | jq -r '.[] | select(.dangling) | .shortID'
-ed machines tuf docker images --json | jq 'map(.sizeBytes) | add'
+ed machines devbox docker images
+ed machines devbox docker images --json | jq -r '.[] | select(.dangling) | .shortID'
+ed machines devbox docker images --json | jq 'map(.sizeBytes) | add'
 ```
 
 ## Behaviour notes

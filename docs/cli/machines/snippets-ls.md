@@ -26,12 +26,12 @@ Snippets are numbered from 1 in the order they were saved. Nothing is sorted,
 and shared snippets sit in the same numbering as this machine's own:
 
 ```
-$ ed machines snippets ls tuf
+$ ed machines snippets ls devbox
 #  TITLE  SCOPE    COMMAND
 1  logs   machine  journalctl -xe --no-pager
 ```
 
-A machine with none prints `Asus TUF 7 has no snippets` on stderr and exits 0.
+A machine with none prints `Devbox has no snippets` on stderr and exits 0.
 
 ## `--json` shape
 
@@ -53,9 +53,9 @@ is the `shared` value in the SCOPE column.
 ## Examples
 
 ```
-ed machines snippets ls tuf
-ed machines snippets tuf
-ed machines snippets ls tuf --json | jq -r '.[] | select(.sharedAcrossMachines) | .title'
+ed machines snippets ls devbox
+ed machines snippets devbox
+ed machines snippets ls devbox --json | jq -r '.[] | select(.sharedAcrossMachines) | .title'
 ```
 
 ## Behaviour notes

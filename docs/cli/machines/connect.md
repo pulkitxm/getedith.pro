@@ -20,7 +20,7 @@ ed machines connect <machine> [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines connect tuf
+$ ed machines connect devbox
 connected, 28 ms
 ```
 
@@ -30,7 +30,7 @@ connected, 28 ms
 {
   "connected": true,
   "latencyMillis": 26.595375,
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
@@ -41,8 +41,8 @@ did not come back.
 ## Examples
 
 ```
-ed machines connect tuf
-ed machines connect tuf --json | jq .latencyMillis
+ed machines connect devbox
+ed machines connect devbox --json | jq .latencyMillis
 ```
 
 ## Behaviour notes

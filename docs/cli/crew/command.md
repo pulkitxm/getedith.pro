@@ -26,7 +26,7 @@ exits 0.
 The human form is one line, and nothing else:
 
 ```
-ssh -tt tuf-wired -- '"$HOME/.edith/agents/bin/edith-agents" --session default agent attach w3:p1N --takeover'
+ssh -tt devbox-wired -- '"$HOME/.edith/agents/bin/edith-agents" --session default agent attach w3:p1N --takeover'
 ```
 
 On this Mac the `ssh -tt` prefix is omitted:
@@ -39,7 +39,7 @@ On this Mac the `ssh -tt` prefix is omitted:
 
 ```json
 {
-  "command": "ssh -tt tuf-wired -- '\"$HOME/.edith/agents/bin/edith-agents\" --session default agent attach w3:p1N --takeover'"
+  "command": "ssh -tt devbox-wired -- '\"$HOME/.edith/agents/bin/edith-agents\" --session default agent attach w3:p1N --takeover'"
 }
 ```
 

@@ -18,9 +18,9 @@ ed machines files rm <machine> <path>... [--delete] [--yes] [--json]
 {
   "deleted": false,
   "done": true,
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "paths": [
-    "/home/pulkit/old.log"
+    "/home/you/old.log"
   ]
 }
 ```
@@ -32,16 +32,16 @@ document, with neither `machine` nor `done`:
 {
   "deleted": false,
   "paths": [
-    "/home/pulkit/old.log"
+    "/home/you/old.log"
   ]
 }
 ```
 
 ```
-ed machines files rm tuf /home/pulkit/old.log
-ed machines files rm tuf /tmp/a /tmp/b
-ed machines files rm tuf /tmp/scratch --delete --yes
-ed machines files rm tuf /tmp/scratch --delete --json
+ed machines files rm devbox /home/you/old.log
+ed machines files rm devbox /tmp/a /tmp/b
+ed machines files rm devbox /tmp/scratch --delete --yes
+ed machines files rm devbox /tmp/scratch --delete --json
 ```
 
 Trashing is the default and needs no confirmation, because it is reversible.
@@ -49,7 +49,7 @@ Trashing is the default and needs no confirmation, because it is reversible.
 have done, and still exits 0:
 
 ```
-$ ed machines files rm tuf /tmp/scratch --delete
+$ ed machines files rm devbox /tmp/scratch --delete
 would delete 1 path(s) for good
 nothing was deleted; pass --yes to go ahead
 ```

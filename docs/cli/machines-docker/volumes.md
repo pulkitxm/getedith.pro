@@ -20,7 +20,7 @@ ed machines docker volumes [--json] <machine>
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines tuf docker volumes
+$ ed machines devbox docker volumes
 NAME                                                              DRIVER  MOUNTPOINT
 7a438a4d027cfca045e0fcb4caa787c1e26e70ef7839917dce8b768da5a4fc38  local   /var/lib/docker/volumes/7a438a4d027cfca045e0fcb4caa787c1e26e70ef7839917dce8b768da5a4fc38/_data
 crowdvolt_postgres_data                                           local   /var/lib/docker/volumes/crowdvolt_postgres_data/_data
@@ -55,9 +55,9 @@ document shape does not change between runs. For real volume sizes use
 ## Examples
 
 ```
-ed machines tuf docker volumes
-ed machines tuf docker volumes --json | jq -r '.[].name'
-ed machines tuf docker volumes --json | jq -r '.[] | select(.name | startswith("noveum")) | .mountpoint'
+ed machines devbox docker volumes
+ed machines devbox docker volumes --json | jq -r '.[].name'
+ed machines devbox docker volumes --json | jq -r '.[] | select(.name | startswith("noveum")) | .mountpoint'
 ```
 
 ## Behaviour notes

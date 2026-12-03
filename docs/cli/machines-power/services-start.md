@@ -21,8 +21,8 @@ ed machines services start <machine> <unit> [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines services start tuf nginx.service
-started nginx.service on Asus TUF 7
+$ ed machines services start devbox nginx.service
+started nginx.service on Devbox
 ```
 
 ## `--json` shape
@@ -31,7 +31,7 @@ started nginx.service on Asus TUF 7
 {
   "action": "start",
   "applied": true,
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "unit": "nginx.service"
 }
 ```
@@ -42,9 +42,9 @@ stdout and reports on stderr instead.
 ## Examples
 
 ```
-ed machines services start tuf nginx.service
-ed machines tuf services start docker.service
-ed machines services start tuf nginx.service --json
+ed machines services start devbox nginx.service
+ed machines devbox services start docker.service
+ed machines services start devbox nginx.service --json
 ```
 
 ## Behaviour notes
@@ -75,8 +75,8 @@ A failure exits 1 with the machine's output appended, and adds the sudo hint
 only when the output looks like a privilege problem:
 
 ```
-$ ed machines services start tuf nginx.service
-error: could not start nginx.service on Asus TUF 7: Failed to start nginx.service: Unit nginx.service not found.
+$ ed machines services start devbox nginx.service
+error: could not start nginx.service on Devbox: Failed to start nginx.service: Unit nginx.service not found.
 ```
 
 An unreachable machine exits 4 before the unit is touched. An unknown machine

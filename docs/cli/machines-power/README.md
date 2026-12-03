@@ -55,16 +55,16 @@ below puts the verb first and the machine last, the second puts the machine
 first.
 
 ```
-ed machines power reboot tuf --yes
-ed machines tuf power reboot --yes
-ed machines services restart tuf nginx.service
-ed machines tuf services restart nginx.service
+ed machines power reboot devbox --yes
+ed machines devbox power reboot --yes
+ed machines services restart devbox nginx.service
+ed machines devbox services restart nginx.service
 ```
 
 Both forms parse to the same thing. What does not work is the bare shorthand:
-`ed tuf power reboot` is `ed machines exec tuf -- power reboot`, so it looks for
+`ed devbox power reboot` is `ed machines exec devbox -- power reboot`, so it looks for
 a program called `power` on the far side and fails there. The shorthand always
-means "run this on the machine", so reach for `ed machines tuf ...` when you
+means "run this on the machine", so reach for `ed machines devbox ...` when you
 want Edith's own verb.
 
 A machine resolves by display name, SSH config alias, id, or any unambiguous

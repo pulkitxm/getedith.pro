@@ -28,15 +28,15 @@ ed machines docker stop [--json] <machine> <container>...
   "containers": [
     "open-webui"
   ],
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
 ## Examples
 
 ```
-ed machines tuf docker stop open-webui
-ed machines tuf docker stop open-webui --json
+ed machines devbox docker stop open-webui
+ed machines devbox docker stop open-webui --json
 ```
 
 ## Behaviour notes

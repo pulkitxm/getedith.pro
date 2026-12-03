@@ -1,7 +1,7 @@
 # `ed machines services ls`
 
 Lists the systemd service units on a machine. It is the default subcommand of
-`services`, so `ed machines services tuf` runs it. Also spelled
+`services`, so `ed machines services devbox` runs it. Also spelled
 `ed machines services list`.
 
 ```
@@ -23,7 +23,7 @@ ed machines services ls <machine> [--failed] [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines services tuf
+$ ed machines services devbox
 UNIT                       ACTIVE  SUB      WHAT
 cron.service               active  running  Regular background program processing daemon
 docker.service             active  running  Docker Application Container Engine
@@ -69,10 +69,10 @@ column is headed `WHAT`.
 ## Examples
 
 ```
-ed machines services tuf
-ed machines services ls tuf --failed
-ed machines tuf services ls
-ed machines services ls tuf --json | jq -r '.[] | select(.failed) | .unit'
+ed machines services devbox
+ed machines services ls devbox --failed
+ed machines devbox services ls
+ed machines services ls devbox --json | jq -r '.[] | select(.failed) | .unit'
 ```
 
 ## Behaviour notes

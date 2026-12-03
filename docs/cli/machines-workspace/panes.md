@@ -28,7 +28,7 @@ five of which print the workspace as it stands after they are done:
       "index": 1,
       "tabs": [
         {
-          "machine": "Asus TUF 7",
+          "machine": "Devbox",
           "screen": "overview",
           "selected": true
         }
@@ -78,7 +78,7 @@ only, so a pane with three tabs still gets one line:
 $ ed machines workspace panes
 #           MACHINE          SHOWING
 1           removed machine  overview
-2  focused  Asus TUF 7       overview
+2  focused  Devbox       overview
 ```
 
 Behaviour: `panes` reads two files, the workspaces and the machine list, and

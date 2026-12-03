@@ -27,13 +27,13 @@ A top-level object with `hosts` and `agents`. Host keys are `agentsEngine`, `err
 {
   "agents": [
     {
-      "command": "ssh -tt tuf-wired -- herdr --session default agent attach w3:p1N",
+      "command": "ssh -tt devbox-wired -- herdr --session default agent attach w3:p1N",
       "cwd": "/srv/app",
       "id": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE|default|w3:p1N",
       "kind": "OpenCode",
       "local": false,
       "machine": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
-      "machineName": "Asus TUF 7",
+      "machineName": "Devbox",
       "pane": "w3:p1N",
       "session": "default",
       "status": "working",

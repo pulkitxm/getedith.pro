@@ -29,11 +29,11 @@ when the local host is the recommended candidate.
 Examples:
 
 ```
-$ ed memory deploy "TUF Wired"
-Memory running on TUF Wired, cpu, reached on port 4820
+$ ed memory deploy "Devbox Wired"
+Memory running on Devbox Wired, cpu, reached on port 4820
 
-$ ed memory deploy "TUF Wired" --adopt
-Memory running on TUF Wired, cpu, reached on port 4820
+$ ed memory deploy "Devbox Wired" --adopt
+Memory running on Devbox Wired, cpu, reached on port 4820
 ```
 
 A machine that cannot run it yet is refused with the reason and the fix, so

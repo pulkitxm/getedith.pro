@@ -21,7 +21,7 @@ ed machines forwards off <machine> <index> [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines forwards off tuf 1
+$ ed machines forwards off devbox 1
 closed 127.0.0.1:3000:localhost:3000
 ```
 
@@ -32,8 +32,8 @@ The same object `on` emits, with `"open": false`.
 ## Examples
 
 ```
-ed machines forwards off tuf 1
-ed machines forwards off tuf 1 --json
+ed machines forwards off devbox 1
+ed machines forwards off devbox 1 --json
 ```
 
 ## Behaviour notes

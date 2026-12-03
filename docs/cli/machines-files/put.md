@@ -20,14 +20,14 @@ ed machines files put <machine> <local> <remote> [--dry-run] [--replace] [--yes]
 {
   "operation": "machines.files.upload-file",
   "sourceMachine": "This Mac",
-  "destinationMachine": "Asus TUF 7",
-  "destination": "/home/pulkit/uploads",
+  "destinationMachine": "Devbox",
+  "destination": "/home/you/uploads",
   "dryRun": true,
   "executed": false,
   "requiresConfirmation": false,
   "items": [{
-    "source": "/Users/pulkit/clip.mov",
-    "destination": "/home/pulkit/uploads/clip 2.mov",
+    "source": "/Users/you/clip.mov",
+    "destination": "/home/you/uploads/clip 2.mov",
     "replacesExisting": false
   }],
   "skipped": []
@@ -35,13 +35,13 @@ ed machines files put <machine> <local> <remote> [--dry-run] [--replace] [--yes]
 ```
 
 ```
-ed machines files put tuf ./deploy.sh /tmp/deploy.sh
-ed machines files put tuf ./clip.mov /home/pulkit/uploads/
-ed machines files put tuf ~/notes.md /srv/notes.md --json
+ed machines files put devbox ./deploy.sh /tmp/deploy.sh
+ed machines files put devbox ./clip.mov /home/you/uploads/
+ed machines files put devbox ~/notes.md /srv/notes.md --json
 ```
 
 The local file is checked before the machine is dialled, so a typo there exits 3
-with `no file at /Users/pulkit/deploy.sh` and costs nothing.
+with `no file at /Users/you/deploy.sh` and costs nothing.
 
 The destination takes a directory as well as a file path. A path ending in `/`
 keeps the local filename; so does a path that passes a 20 second remote
@@ -59,15 +59,15 @@ publication restores the backup, and a failed upload removes only its staging
 path:
 
 ```
-$ ed machines files put tuf ./clip.mov /tmp/no-such-dir/clip.mov
-error: Could not read /tmp/no-such-dir on Asus TUF 7.
+$ ed machines files put devbox ./clip.mov /tmp/no-such-dir/clip.mov
+error: Could not read /tmp/no-such-dir on Devbox.
 ```
 
 The JSON `items` plan is identical before and after execution, so automation can
 verify the exact destination before confirming a replacement.
 
 This is a single-file transfer, because a directory has nothing to pipe into
-`cat`. Send a tree with `ed tuf 'tar -xzf - -C /srv'` and a local `tar` on the
+`cat`. Send a tree with `ed devbox 'tar -xzf - -C /srv'` and a local `tar` on the
 other end of the pipe, or copy it within the machine with `cp`.
 
 ## Where to go next

@@ -48,8 +48,8 @@ that id, and an agent that ran on this Mac carries no machine at all.
   {
     "default": true,
     "id": "machine:4303dcf1-52d8-4075-ae9b-c2fd86d3821a:cli",
-    "label": "Claude Code · Asus TUF 7",
-    "machine": "Asus TUF 7",
+    "label": "Claude Code · Devbox",
+    "machine": "Devbox",
     "machineID": "4303DCF1-52D8-4075-AE9B-C2FD86D3821A",
     "tool": "Claude Code"
   },
@@ -109,7 +109,7 @@ ID              LABEL                     TOOL          MACHINE
 cli             Claude Code               Claude Code   this Mac
 codex           Codex                     Codex         this Mac
 commandcode     Command Code              Command Code  this Mac
-machine:4303dcf1-52d8-4075-ae9b-c2fd86d3821a:cli  Claude Code · Asus TUF 7  Claude Code   Asus TUF 7
+machine:4303dcf1-52d8-4075-ae9b-c2fd86d3821a:cli  Claude Code · Devbox  Claude Code   Devbox
 opencode        OpenCode                  OpenCode      this Mac
 cowork          Cowork                    Claude Code   this Mac
 ```

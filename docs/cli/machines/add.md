@@ -35,9 +35,9 @@ Auth is resolved in one order and the first match wins: `--password-stdin` gives
 password and ignores the key.
 
 ```
-$ ed machines add box --host 10.0.0.4 --user pi
+$ ed machines add box --host 198.51.100.4 --user pi
 added box
-  target   pi@10.0.0.4
+  target   pi@198.51.100.4
   auth     SSH agent
 ```
 
@@ -48,11 +48,11 @@ The new machine's record, exactly as `ed machines ls` reports it.
 ## Examples
 
 ```
-ed machines add box --host 10.0.0.4 --user pi
-ed machines add box --host 10.0.0.4 --user pi --key ~/.ssh/id_ed25519
-ed machines add shed --host 10.0.0.9 --mac be:f0:86:8d:58:12 --json
-printf '%s' "$PASS" | ed machines add box --host 10.0.0.4 --user pi --password-stdin
-printf '%s' "$PHRASE" | ed machines add box --host 10.0.0.4 --key ~/.ssh/id_ed25519 --key-passphrase-stdin
+ed machines add box --host 198.51.100.4 --user pi
+ed machines add box --host 198.51.100.4 --user pi --key ~/.ssh/id_ed25519
+ed machines add shed --host 198.51.100.9 --mac be:f0:86:8d:58:12 --json
+printf '%s' "$PASS" | ed machines add box --host 198.51.100.4 --user pi --password-stdin
+printf '%s' "$PHRASE" | ed machines add box --host 198.51.100.4 --key ~/.ssh/id_ed25519 --key-passphrase-stdin
 ```
 
 ## Behaviour notes
@@ -66,7 +66,7 @@ or your shell history. `ed` takes the first line, stripped of its newline; an
 empty line is a failure rather than an empty password:
 
 ```
-$ printf '' | ed machines add box --host 10.0.0.4 --password-stdin
+$ printf '' | ed machines add box --host 198.51.100.4 --password-stdin
 error: no password arrived on stdin
 hint: pipe it, for example: printf '%s' "$PASS" | ed machines add ...
 ```
@@ -75,21 +75,21 @@ Everything is checked before anything is written, so a rejected `add` leaves the
 directory untouched. The refusals, with their codes:
 
 ```
-$ ed machines add "Asus TUF 7" --host 10.0.0.4
-error: a machine called Asus TUF 7 already exists
-hint: pick another name, or edit the existing one with `ed machines edit Asus TUF 7`
+$ ed machines add "Devbox" --host 198.51.100.4
+error: a machine called Devbox already exists
+hint: pick another name, or edit the existing one with `ed machines edit Devbox`
 
-$ ed machines add box --host 10.0.0.4 --port 70000
+$ ed machines add box --host 198.51.100.4 --port 70000
 error: --port must be between 1 and 65535
 
-$ ed machines add box --host 10.0.0.4 --key /tmp/no-such-key
+$ ed machines add box --host 198.51.100.4 --key /tmp/no-such-key
 error: there is no key file at /tmp/no-such-key
 hint: point --key at a private key, or pass --agent to use the SSH agent
 
-$ ed machines add box --host 10.0.0.4 --password-stdin --key-passphrase-stdin
+$ ed machines add box --host 198.51.100.4 --password-stdin --key-passphrase-stdin
 error: a machine has either a password or a key passphrase, not both
 
-$ ed machines add box --host 10.0.0.4 --key-passphrase-stdin
+$ ed machines add box --host 198.51.100.4 --key-passphrase-stdin
 error: --key-passphrase-stdin only means something with --key
 ```
 

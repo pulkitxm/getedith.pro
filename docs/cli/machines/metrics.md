@@ -29,8 +29,8 @@ The first line is the collector's greeting, carrying the machine's own host
 name, its OS string and its core count. Each later line is a sample:
 
 ```
-$ ed machines metrics tuf
-pulkit-tuf  Ubuntu 24.04.4 LTS  20 cores
+$ ed machines metrics devbox
+you-devbox  Ubuntu 24.04.4 LTS  20 cores
 cpu   1.0%   mem 5% of 67.0 GB   load 0.12 0.14 0.30   net down 132 B/s up 1.6 KB/s
 ```
 
@@ -50,7 +50,7 @@ trimmed:
     "arch": "x86_64",
     "cores": 20,
     "cpuModel": "12th Gen Intel(R) Core(TM) i7-12700H",
-    "host": "pulkit-tuf",
+    "host": "you-devbox",
     "kernel": "7.0.0-28-generic",
     "memTotalKB": 65452140,
     "os": "Ubuntu 24.04.4 LTS",
@@ -113,7 +113,7 @@ trimmed:
         "name": "MainThread",
         "pid": 1857,
         "rssKB": 91788,
-        "user": "pulkit"
+        "user": "you"
       }
     ],
     "tasks": {
@@ -152,10 +152,10 @@ What the fields mean:
 ## Examples
 
 ```
-ed machines metrics tuf
-ed machines metrics tuf --json
-ed machines metrics tuf --processes 20
-ed machines metrics tuf --follow --interval 5 --json | jq -c '{cpu: .sample.cpu.totalPercent}'
+ed machines metrics devbox
+ed machines metrics devbox --json
+ed machines metrics devbox --processes 20
+ed machines metrics devbox --follow --interval 5 --json | jq -c '{cpu: .sample.cpu.totalPercent}'
 ```
 
 ## Behaviour notes

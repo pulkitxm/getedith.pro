@@ -40,8 +40,8 @@ ed machines forwards rm <machine> <index> [--json]
 ## Examples
 
 ```
-ed machines forwards rm tuf 1
-ed machines forwards rm tuf 2 --json
+ed machines forwards rm devbox 1
+ed machines forwards rm devbox 2 --json
 ```
 
 ## Behaviour notes
@@ -54,8 +54,8 @@ want it down.
 An index outside the range exits 3 and tells you the range:
 
 ```
-$ ed machines forwards rm tuf 4
-error: there is no forward 4 on Asus TUF 7
+$ ed machines forwards rm devbox 4
+error: there is no forward 4 on Devbox
 hint: it has 1, numbered from 1
 ```
 

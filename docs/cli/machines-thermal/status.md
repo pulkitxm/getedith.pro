@@ -14,9 +14,9 @@ ed machines thermal status <machine> [--json]
 | `--json` | flag | off | Emit one state object on stdout. |
 
 ```sh
-ed machines thermal status tuf
-ed machines tuf thermal status
-ed machines thermal status tuf --json
+ed machines thermal status devbox
+ed machines devbox thermal status
+ed machines thermal status devbox --json
 ```
 
 The human form prints `MACHINE`, `CURRENT` and `AVAILABLE` columns. JSON returns
@@ -30,7 +30,7 @@ one object with `machine`, `current` and `choices` fields:
     "performance"
   ],
   "current": "balanced",
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 

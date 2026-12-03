@@ -20,27 +20,27 @@ ed machines unmount <machine> [--json]
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines unmount tuf
-unmounted /Users/pulkit/Edith/tuf
+$ ed machines unmount devbox
+unmounted /Users/you/Edith/devbox
 ```
 
 ## `--json` shape
 
 ```json
 {
-  "machine": "Asus TUF 7",
-  "mountPoint": "/Users/pulkit/Edith/tuf",
+  "machine": "Devbox",
+  "mountPoint": "/Users/you/Edith/devbox",
   "readOnly": false,
   "remotePath": "/",
-  "source": "tuf:/"
+  "source": "devbox:/"
 }
 ```
 
 ## Examples
 
 ```
-ed machines unmount tuf
-ed machines umount tuf --json
+ed machines unmount devbox
+ed machines umount devbox --json
 ```
 
 ## Behaviour notes
@@ -57,8 +57,8 @@ A machine that is not mounted exits 4 rather than pretending to have done
 something:
 
 ```
-$ ed machines unmount tuf
-error: Asus TUF 7 is not mounted.
+$ ed machines unmount devbox
+error: Devbox is not mounted.
 ```
 
 ## Where to go next

@@ -39,7 +39,7 @@ error.
     "isText": true,
     "kind": "txt",
     "pinned": true,
-    "preview": "ssh pulkit@10.0.0.4",
+    "preview": "ssh you@198.51.100.4",
     "sizeBytes": 19,
     "sourceApp": "Ghostty"
   },
@@ -82,7 +82,7 @@ ed clipboard ls --category link --json
 ```
 $ ed clipboard ls --limit 4
 #  KIND          SIZE       FROM     PREVIEW
-1  txt   pinned  19 bytes   Ghostty  ssh pulkit@10.0.0.4
+1  txt   pinned  19 bytes   Ghostty  ssh you@198.51.100.4
 2  png           1.2 MB     Preview  PNG image
 3  html          8 KB       Safari   Edith keeps a history of everything you copy
 4  txt           142 bytes  Xcode    func render(headers: [String]) -> String

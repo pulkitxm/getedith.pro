@@ -14,16 +14,16 @@ ed machines files duplicate <machine> <path> [--json]
 
 ```json
 {
-  "machine": "Asus TUF 7",
-  "path": "/home/pulkit/report.txt",
-  "to": "/home/pulkit/report copy.txt"
+  "machine": "Devbox",
+  "path": "/home/you/report.txt",
+  "to": "/home/you/report copy.txt"
 }
 ```
 
 ```
-ed machines files duplicate tuf /home/pulkit/report.txt
-ed machines files duplicate tuf /srv/app/config
-ed machines files duplicate tuf /home/pulkit/report.txt --json
+ed machines files duplicate devbox /home/you/report.txt
+ed machines files duplicate devbox /srv/app/config
+ed machines files duplicate devbox /home/you/report.txt --json
 ```
 
 The name is worked out on the machine: the extension is kept, ` copy` is added
@@ -39,8 +39,8 @@ One case differs from the app. A name that is nothing but an extension, such as
 A failure exits 1 and hands back what the machine printed:
 
 ```
-$ ed machines files duplicate tuf /etc/hosts
-error: could not duplicate /etc/hosts on Asus TUF 7
+$ ed machines files duplicate devbox /etc/hosts
+error: could not duplicate /etc/hosts on Devbox
 hint: cp: cannot create regular file '/etc/hosts copy': Permission denied
 ```
 

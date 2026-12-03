@@ -23,8 +23,8 @@ ed machines snippets add [--shared] [--json] <machine> <title> <command...>
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines snippets add tuf logs journalctl -xe --no-pager
-saved logs on Asus TUF 7
+$ ed machines snippets add devbox logs journalctl -xe --no-pager
+saved logs on Devbox
 ```
 
 ## `--json` shape
@@ -45,9 +45,9 @@ the snippets afterwards if you need the number.
 ## Examples
 
 ```
-ed machines snippets add tuf logs journalctl -xe --no-pager
-ed machines snippets add tuf disk df -h
-ed machines snippets add --shared tuf uptime uptime
+ed machines snippets add devbox logs journalctl -xe --no-pager
+ed machines snippets add devbox disk df -h
+ed machines snippets add --shared devbox uptime uptime
 ```
 
 ## Behaviour notes

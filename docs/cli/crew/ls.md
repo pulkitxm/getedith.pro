@@ -27,13 +27,13 @@ A top-level object with `hosts` and `agents`. Host keys are `agentsEngine`, `err
 {
   "agents": [
     {
-      "command": "ssh -tt tuf-wired -- '\"$HOME/.edith/agents/bin/edith-agents\" --session default agent attach w3:p1N --takeover'",
+      "command": "ssh -tt devbox-wired -- '\"$HOME/.edith/agents/bin/edith-agents\" --session default agent attach w3:p1N --takeover'",
       "cwd": "/srv/app",
       "id": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE|default|w3:p1N",
       "kind": "OpenCode",
       "local": false,
       "machine": "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE",
-      "machineName": "Asus TUF 7",
+      "machineName": "Devbox",
       "pane": "w3:p1N",
       "session": "default",
       "status": "working",

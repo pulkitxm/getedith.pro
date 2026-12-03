@@ -14,8 +14,8 @@ always `http://localhost:<localPort>`. This does not turn the forward on, so use
 An unknown index exits 3, and a browser launch failure exits 4.
 
 ```
-ed machines forwards on tuf 1
-ed machines forwards open tuf 1 --json
+ed machines forwards on devbox 1
+ed machines forwards open devbox 1 --json
 ```
 
 ## Where to go next

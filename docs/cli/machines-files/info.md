@@ -14,16 +14,16 @@ ed machines files info <machine> <path> [--json]
 
 ```json
 {
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "path": "/var/log",
   "sizeBytes": 419430400
 }
 ```
 
 ```
-ed machines files info tuf /var/log
-ed machines files info tuf /home/pulkit/uploads --json
-ed machines tuf files info /srv
+ed machines files info devbox /var/log
+ed machines files info devbox /home/you/uploads --json
+ed machines devbox files info /srv
 ```
 
 What runs is `du -sk <path>`, capped at 120 seconds, and the kilobytes are
@@ -35,7 +35,7 @@ The human line is formatted by macOS rather than by Edith's own byte formatter,
 so it reads the way Finder's Get Info reads:
 
 ```
-$ ed machines files info tuf /var/log
+$ ed machines files info devbox /var/log
 419.4 MB  /var/log
 ```
 

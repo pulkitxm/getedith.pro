@@ -32,7 +32,7 @@ Each target maps to exactly one docker command, and the dry run prints it:
 | `system` | `docker system prune -f` | Stopped containers, unused networks, dangling images and build cache. Volumes are not included. |
 
 ```
-$ ed machines tuf docker prune
+$ ed machines devbox docker prune
 would run: docker system prune -f
 pass --yes to do it
 ```
@@ -46,7 +46,7 @@ reports the command it would have run:
 {
   "applied": false,
   "command": "docker image prune -af",
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "target": "images"
 }
 ```
@@ -56,7 +56,7 @@ The applied run reports what docker said instead:
 ```json
 {
   "applied": true,
-  "machine": "Asus TUF 7",
+  "machine": "Devbox",
   "output": "Total reclaimed space: 3.585GB",
   "target": "images"
 }
@@ -70,10 +70,10 @@ Without `--json` that same stdout is printed raw.
 ## Examples
 
 ```
-ed machines tuf docker prune
-ed machines tuf docker prune images --json
-ed machines tuf docker prune builder --yes
-ed machines tuf docker prune volumes --yes
+ed machines devbox docker prune
+ed machines devbox docker prune images --json
+ed machines devbox docker prune builder --yes
+ed machines devbox docker prune volumes --yes
 ```
 
 ## Behaviour notes
@@ -82,7 +82,7 @@ The target is checked before anything else happens, including before the
 connection is opened, so a typo costs nothing and exits 3 with the valid list:
 
 ```
-$ ed machines tuf docker prune everything
+$ ed machines devbox docker prune everything
 error: docker cannot prune everything
 hint: try: images, volumes, networks, builder, system
 ```

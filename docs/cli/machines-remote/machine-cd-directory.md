@@ -17,26 +17,26 @@ ed <machine> cd
 | `<directory>` | a path on the machine, absolute or relative to the current one, or `-` | omitted | Where to move to. Omitted means the home directory; `-` means back to the directory you were in before the last `cd`. |
 
 `cd` is only intercepted when it is the whole command and there are at most two
-words. `ed tuf cd` and `ed tuf cd Desktop` are interceptions;
-`ed tuf cd a b` and the quoted one-shot `ed tuf 'cd /tmp && pwd'` are ordinary
+words. `ed devbox cd` and `ed devbox cd Desktop` are interceptions;
+`ed devbox cd a b` and the quoted one-shot `ed devbox 'cd /tmp && pwd'` are ordinary
 commands that run and change nothing:
 
 ```
-$ ed tuf 'cd /tmp && pwd'
+$ ed devbox 'cd /tmp && pwd'
 /tmp
-$ ed tuf pwd
-/home/pulkit
+$ ed devbox pwd
+/home/you
 ```
 
 ## Examples
 
 ```
-ed tuf pwd                      /home/pulkit
-ed tuf cd Desktop
-ed tuf pwd                      /home/pulkit/Desktop
-ed tuf ls                       lists Desktop
-ed tuf cd -                     back to where you were before
-ed tuf cd                       back to the home directory
+ed devbox pwd                      /home/you
+ed devbox cd Desktop
+ed devbox pwd                      /home/you/Desktop
+ed devbox ls                       lists Desktop
+ed devbox cd -                     back to where you were before
+ed devbox cd                       back to the home directory
 ```
 
 ## Behaviour notes
@@ -62,8 +62,8 @@ A path that does not exist is reported with the machine's own message, exits 1,
 and leaves the stored directory alone:
 
 ```
-$ ed tuf cd nosuchdir
-error: cannot change to nosuchdir on Asus TUF 7
+$ ed devbox cd nosuchdir
+error: cannot change to nosuchdir on Devbox
 hint: bash: line 1: cd: nosuchdir: No such file or directory
 ```
 
@@ -74,13 +74,13 @@ make is under the 60 second command timeout that `ed` puts on ordinary
 commands, unlike the command path, which has none.
 
 `--tty` reads the remembered directory but never sets it. The terminal branch
-runs before the `cd` interception, so `ed machines exec --tty tuf cd Desktop`
+runs before the `cd` interception, so `ed machines exec --tty devbox cd Desktop`
 changes directory inside that one pty session and nothing survives it.
 
 The remembered directory reaches exactly two things: `ed machines exec`,
 including the shorthand and the `--tty` form, and remote path completion.
-Everything else keeps its own defaults, so `ed machines files ls tuf` still
-lists the remote home directory after `ed tuf cd Desktop`, and the app's own
+Everything else keeps its own defaults, so `ed machines files ls devbox` still
+lists the remote home directory after `ed devbox cd Desktop`, and the app's own
 terminal and Finder windows are unaffected.
 
 ## Where to go next

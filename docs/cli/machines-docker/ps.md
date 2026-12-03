@@ -25,10 +25,10 @@ ed machines docker ps [--json] [--all] <machine>
 The table prints its headings even when nothing matches:
 
 ```
-$ ed machines tuf docker ps
+$ ed machines devbox docker ps
 ID  NAME  IMAGE  STATE  CPU  PORTS
 
-$ ed machines tuf docker ps --all
+$ ed machines devbox docker ps --all
 ID            NAME                          IMAGE                               STATE   CPU  PORTS
 b556d7fef23e  lobe-chat                     lobehub/lobe-chat:latest            exited  -
 f8968a8b81e5  open-webui                    ghcr.io/open-webui/open-webui:main  exited  -
@@ -41,7 +41,7 @@ With the same containers running, the `CPU` and `PORTS` columns fill in and the
 stopped rows are gone:
 
 ```
-$ ed machines tuf docker ps
+$ ed machines devbox docker ps
 ID            NAME                          IMAGE                               STATE    CPU    PORTS
 b556d7fef23e  lobe-chat                     lobehub/lobe-chat:latest            running  0.0%
 f8968a8b81e5  open-webui                    ghcr.io/open-webui/open-webui:main  running  0.3%   3000 → 8080/tcp
@@ -115,10 +115,10 @@ What the fields mean:
 ## Examples
 
 ```
-ed machines tuf docker ps
-ed machines tuf docker ps --all --json
-ed machines tuf docker ps --json | jq -r '.[] | select(.health == "unhealthy") | .name'
-ed machines tuf docker ps --json | jq -r '.[] | "\(.name) \(.ports | join(","))"'
+ed machines devbox docker ps
+ed machines devbox docker ps --all --json
+ed machines devbox docker ps --json | jq -r '.[] | select(.health == "unhealthy") | .name'
+ed machines devbox docker ps --json | jq -r '.[] | "\(.name) \(.ports | join(","))"'
 ```
 
 ## Behaviour notes

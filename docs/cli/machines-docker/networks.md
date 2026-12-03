@@ -20,7 +20,7 @@ ed machines docker networks [--json] <machine>
 | `--help`, `-h` | flag | off | Print the help for this command on stdout and exit 0. |
 
 ```
-$ ed machines tuf docker networks
+$ ed machines devbox docker networks
 NAME                     DRIVER  SCOPE
 bridge                   bridge  local
 host                     host    local
@@ -53,8 +53,8 @@ full one: unlike `ps` and `images`, this command does not pass `--no-trunc`.
 ## Examples
 
 ```
-ed machines tuf docker networks
-ed machines tuf docker networks --json | jq -r '.[] | select(.driver == "bridge") | .name'
+ed machines devbox docker networks
+ed machines devbox docker networks --json | jq -r '.[] | select(.driver == "bridge") | .name'
 ```
 
 ## Behaviour notes

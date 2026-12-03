@@ -26,16 +26,16 @@ Without `--yes` it tells you what it would do, changes nothing, and exits 0. The
 line naming the machine goes to stdout and the reminder goes to stderr:
 
 ```
-$ ed machines power reboot tuf
-would restart Asus TUF 7
+$ ed machines power reboot devbox
+would restart Devbox
 nothing was done; pass --yes to go ahead
 ```
 
 With `--yes` it connects, runs the reboot, and reports:
 
 ```
-$ ed machines power reboot tuf --yes
-Asus TUF 7 is restarting
+$ ed machines power reboot devbox --yes
+Devbox is restarting
 ```
 
 ## `--json` shape
@@ -48,7 +48,7 @@ the exact shell line that would have run, so you can read it before you run it:
   "action": "reboot",
   "applied": false,
   "command": "sudo -n systemctl reboot 2>&1 || systemctl reboot 2>&1",
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
@@ -58,7 +58,7 @@ With `--yes`, on success, `command` is not included:
 {
   "action": "reboot",
   "applied": true,
-  "machine": "Asus TUF 7"
+  "machine": "Devbox"
 }
 ```
 
@@ -68,10 +68,10 @@ With `--yes`, on success, `command` is not included:
 ## Examples
 
 ```
-ed machines power reboot tuf
-ed machines power reboot tuf --yes
-ed machines tuf power reboot --yes
-ed machines power restart tuf --yes --json
+ed machines power reboot devbox
+ed machines power reboot devbox --yes
+ed machines devbox power reboot --yes
+ed machines power restart devbox --yes --json
 ```
 
 ## Behaviour notes
@@ -97,16 +97,16 @@ privilege: `password is required`, `interactive authentication required`,
 `access denied`, `not authorized` or `permission denied`.
 
 ```
-$ ed machines power reboot tuf --yes
-error: Asus TUF 7 did not reboot: sudo: a password is required
+$ ed machines power reboot devbox --yes
+error: Devbox did not reboot: sudo: a password is required
 Call to Reboot failed: Interactive authentication required.
-hint: give this account passwordless sudo for systemctl on Asus TUF 7
+hint: give this account passwordless sudo for systemctl on Devbox
 ```
 
 The error text after the colon is the machine's own combined output, trimmed.
 When the machine said nothing at all that half falls back to a second sentence
 of Edith's own, so the whole line reads
-`error: Asus TUF 7 did not reboot: Asus TUF 7 refused to reboot`.
+`error: Devbox did not reboot: Devbox refused to reboot`.
 
 The command waits at most 20 seconds for the remote line to return. Reaching the
 machine happens first and has its own 25 second budget; a machine that cannot be
