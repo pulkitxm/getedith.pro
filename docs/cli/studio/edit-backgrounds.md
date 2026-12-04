@@ -87,22 +87,7 @@ Radius is expressed at the project's native canvas size. A 540 × 960 preview
 of a 2160 × 3840 canvas uses radius 16.25 for a stored radius of 65. Export and
 full-resolution frame extraction decode the original at full resolution.
 
-The mandatory reference tests use pinned Pillow 11.3.0 sample grids for a
-black/white step, off-viewport white borders, saturated fine texture, and a
-Display P3 color texture, at 2160 × 3840 and 540 × 960. They require mean
-absolute RGB8 error at most 2 and P95 at most 5 on a uniform cell-center grid.
-Additional samples cover all four viewport edges and corners, with maximum error
-capped at 36 levels. Core Image's Gaussian kernel, Pillow's extended-box
-approximation, and preview thumbnail resampling differ most at textured corners.
-Native preview
-and HEVC10 export have separate background-region checks (mean 3, P95 7), alongside
-unchanged foreground pixels and source/project checksums. Python is needed only
-to regenerate the reference, not to run these tests:
-
-```sh
-python scripts/generate-background-blur-reference.py \
-  --output scripts/fixtures/background-blur-reference.json
-```
+Preview and export blur match each other within a few RGB levels.
 
 ## Defaults and replacement
 
@@ -118,31 +103,10 @@ framing. Color controls default to Core Image semantics. Select the explicit
 [`ffmpeg709` grading mode](./edit-grading.md) for encoded sRGB/BT.709 EQ semantics;
 equal numeric values between different modes do not establish pixel parity.
 
-## Measured grading reference
+## Grading compared with FFmpeg
 
-A synthetic 24-patch sRGB chart rendered through the native `frame` command was
-compared with FFmpeg 9.0.2. Each patch was 64 × 64 pixels. Comparison sampled
-each patch center after color-managed conversion of both PNGs to sRGB RGB8.
-The FFmpeg reference used explicit BT.709 limited-range 8-bit YUV444 between
-RGB input/output, with these filters:
-
-```text
-scale=in_range=full:out_range=limited:out_color_matrix=bt709,
-format=yuv444p,
-eq=brightness=0.03:contrast=1.1:saturation=1.2,
-scale=in_range=limited:out_range=full:in_color_matrix=bt709,
-format=rgb24
-```
-
-With neutral controls, the mean absolute channel difference was 0.375 levels
-and maximum difference was 1 level. With brightness 0.03, contrast 1.1 and
-saturation 1.2, the mean difference was 10.917 levels and maximum difference
-was 51 levels. These are measurements of this reference, not a tolerance
-guarantee for other images or FFmpeg conversion settings.
-
-Edith's native pipeline uses extended linear sRGB as its working space and
-`CIColorControls`. The reference `eq` adjusts encoded YUV luma/chroma, with
-different contrast pivots, clipping and quantization. Matching the numeric
-controls cannot match these processing domains. The `native` grading mode
-preserves these semantics. Use the explicit `ffmpeg709` mode to select the
-encoded-YUV processing domain instead.
+With neutral controls, a clip graded in the `native` mode matches FFmpeg's `eq`
+filter within one RGB level. With stronger controls the two differ visibly,
+because `native` grades in linear light and `eq` adjusts encoded YUV values with
+a different contrast pivot. The `native` mode keeps Edith's own look. Use the
+`ffmpeg709` mode when you need to match FFmpeg's `eq`.

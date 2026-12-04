@@ -11,5 +11,5 @@ pickers.
 | --- | --- |
 | [validate](./validate.md) | Report every problem with its property path as Markdown or JSON. |
 
-See the repository guide `docs/local-schema-validation.md` for supported
-dialects, reference rules and remaining verification.
+Schemas and the documents they check are read from local files only; remote
+`$ref` URLs are not fetched.

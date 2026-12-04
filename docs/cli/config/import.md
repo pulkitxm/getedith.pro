@@ -70,8 +70,8 @@ skipped: cleanerCategoryDefaults, limitsProvider, micMuted, notARealKey, showDoc
 ```
 
 A document where nothing is usable still exits 0: skipping is a report, not a
-failure. `settingsChanged` is posted once at the end, and only when this was not
-a dry run and at least one setting actually changed. A path that cannot be read
+failure. A running Edith is told once at the end, and only when this was not a dry
+run and at least one setting actually changed. A path that cannot be read
 exits 3, and a document that is not a JSON object exits 1.
 
 Since a setting whose value already matches counts as unchanged rather than

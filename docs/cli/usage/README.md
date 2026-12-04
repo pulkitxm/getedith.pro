@@ -8,14 +8,11 @@ detail to those totals. Reach for it when you want a spend figure in a script,
 a repository breakdown without opening the window, or a gate on how much
 session budget is left.
 
-Both files live in `~/Library/Application Support/Edith/data`. A development
-build can point the whole data root somewhere else with the `EDITH_DATA_ROOT`
-environment variable; there is no setting for it. Every read verb here works whether or not Edith is running. Two
-invocations go further. `ed usage refresh` runs the collection pipeline itself,
-in this process, and rewrites `usage.json` with the app open or closed.
-`ed usage limits --refresh` asks the app to poll the providers first, which
-makes it the one invocation here that needs Edith running and exits 4 when it is
-closed.
+Both files live in `~/Library/Application Support/Edith/data`. You do not need to open Edith first: `ed` starts it in the background when needed. Two
+invocations go further. `ed usage refresh` reads your agents' history again and
+updates the numbers.
+`ed usage limits --refresh` asks the app to poll the providers first. The
+Usage page in Edith shows the same numbers and limits.
 
 ## At a glance
 
@@ -79,7 +76,7 @@ closed.
 | 1 | `usage.json` exists but will not decode: `could not read <path>: <reason>` |
 | 2 | `--limit 0` or a negative limit on `ed usage projects list`, an empty chat identifier, plus the usual parse failures, an unknown flag, a missing value, or `--source` passed to this group |
 | 3 | `--range` is not `today`, `week`, `month` or `all`, a repository cannot be found uniquely, or a `--source` id or `--machine` is unknown |
-| 4 | No `usage.json` at all; no rate limit history at all; a repository link or platform action is unavailable; a usage refresh whose pipeline failed, or `--follow` with nothing running; or Edith not running, or not answering, for `ed usage limits --refresh` |
+| 4 | No `usage.json` at all; no rate limit history at all; a repository link or platform action is unavailable; a usage refresh whose pipeline failed, or `--follow` with nothing running |
 
 ## Notes and gotchas
 

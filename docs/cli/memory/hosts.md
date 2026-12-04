@@ -26,9 +26,9 @@ Examples:
 ```
 $ ed memory hosts
 NAME                  TARGET            STATE                                         DETAIL
-Pulkit's MacBook Pro  this Mac          Apple Container is installed but not running  darwin arm64 · 14 cores · 24 GB
-* Devbox Wired           you@198.51.100.2  ready                                         linux x86_64 · 20 cores · 62 GB · Docker 29.7.1
-the stack is running on Devbox Wired, cpu, reached on port 4820
+Studio MacBook Pro    this Mac          Apple Container is installed but not running  darwin arm64 · 14 cores · 24 GB
+* Build Server        you@198.51.100.2  ready                                         linux x86_64 · 20 cores · 62 GB · Docker 29.7.1
+the stack is running on Build Server, cpu, reached on port 4820
 ```
 
 Each host reports its os, arch, cores, memory, free disk, GPU, which container

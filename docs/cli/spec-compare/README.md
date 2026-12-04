@@ -9,5 +9,4 @@ paths. The Spec compare page offers the same comparison through file pickers.
 | --- | --- |
 | [compare](./compare.md) | Review operations and source locations as Markdown or JSON. |
 
-See the repository guide `docs/api-contract-comparison.md` for analyzer setup,
-scope and remaining verification.
+Both contracts are read from local files only; nothing is uploaded.

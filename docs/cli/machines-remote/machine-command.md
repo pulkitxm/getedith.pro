@@ -1,8 +1,8 @@
 # `ed <machine> <command...>`
 
-Names a machine as the first word of the line and runs the rest there. It is
-pure argument rewriting: `ed` reshapes `argv` before the parser ever sees it,
-then the ordinary `ed machines exec` runs.
+Names a machine as the first word of the line and runs the rest there. `ed`
+rewrites the line before anything else, then the ordinary `ed machines exec`
+runs.
 
 ```
 ed <machine> <command...>
@@ -22,9 +22,9 @@ The rewrite happens in this order, and stops at the first rule that applies:
 
 The match against your machines is by whole name or whole ssh alias,
 case-insensitively. It is deliberately stricter than the resolver `ed machines
-exec` then uses: a prefix or a UUID is not enough to trigger the shorthand, so
-`ed tu uptime` is not rewritten and fails as an unknown command with exit 2,
-while `ed devbox uptime` and `ed 'asus devbox 7' uptime` both run.
+exec` then uses: a prefix or an ID is not enough to trigger the shorthand, so
+`ed dev uptime` is not rewritten and fails as an unknown command with exit 2,
+while `ed devbox uptime` and `ed 'Build Server' uptime` both run.
 
 The reserved list that wins over a machine name is every top level command and
 alias: `guide`, `schema`, `version`, `completions`, `install`, `uninstall`,

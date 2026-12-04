@@ -74,15 +74,10 @@ ed usage refresh && ed usage summary --range today
 
 ## Behaviour
 
-This is the only verb in the group that changes anything. `ed` asks the
-background agent (Edith's background services) to re-collect usage; the agent runs the same
-pipeline EdithKit uses, so the CLI and dashboard stay aligned without the menu
-bar app doing the work in-process.
-
-The dashboard refresh button and this command both call the `usage.refresh`
-agent operation. The background agent acknowledges the request when the collector owns
-its refresh lock or when a very fast run has already completed. Progress streams through
-the same lock, transcript, and completion semantics as before.
+This is the only verb in the group that changes anything. `ed` asks
+Edith's background services to read your agents' history again, the same way
+the dashboard's refresh button does, so the two always agree. Only one refresh
+runs at a time.
 
 Progress goes to stderr and stdout stays clean: one `usage refreshed` line at
 the end, or the JSON object. Each phase is printed as it lands, with a spinner on

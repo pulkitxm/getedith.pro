@@ -71,22 +71,13 @@ $ ed download cancel 2
 cancelled https://youtu.be/dQw4w9WgXcQ
 ```
 
-With Edith closed:
-
-```
-$ ed download cancel
-cancelled 3
-Edith was not running, so queued entries were marked interrupted
-```
-
 Behaviour: with nothing in flight the command writes `nothing is downloading`
 to stderr, changes no file, and exits 0; under `--json` that note is not
-printed and stdout carries `"cancelled": 0` instead. Otherwise, when the main
-Edith app is running, it posts `requestDownloadCancel` with the selected stable
+printed and stdout carries `"cancelled": 0` instead. Otherwise it posts `requestDownloadCancel` with the selected stable
 record ID, which terminates yt-dlp only when that record is in flight. The
 shared operation marks the selected unfinished records as
 `interrupted` and posts `downloadQueueChanged`, so the app and CLI show the same
-retryable history. With Edith closed, only the persisted transition is needed.
+retryable history.
 
 ## Where to go next
 

@@ -1,63 +1,64 @@
 # `ed flags`
 
-`ed flags` shows the feature flags this Mac uses: which extensions, theme
-colors and app features the server has turned on for it, and whether this Mac
-is in the beta. Edith checks a hash of its flags with every license heartbeat
-and fetches the full set only when the hash changes. See
-`docs/feature-flags.md` in the repository for how flags are evaluated and edited.
+`ed flags beta` shows whether this Mac is in the Edith beta, and joins or
+leaves it. A Mac in the beta gets extensions and features that are still being
+tried out. They show a **Beta** badge in Library and can change or stop working
+between releases.
 
-`ed flags` with nothing after it runs `ed flags ls`, and `ed flags list` is the
-same command. Every verb runs in the Edith app.
+```
+ed flags beta [on|off] [--json]
+```
 
-## At a glance
+| Name | Type / values | Default | What it does |
+| --- | --- | --- | --- |
+| `on` | word | | Join the beta on this Mac. |
+| `off` | word | | Leave the beta on this Mac. |
+| `--json` | flag | off | Emit JSON on stdout. |
 
-| Command | What it does |
-| --- | --- |
-| `ed flags ls [--group G] [--json]` | Lists every flag with its value for this Mac. `G` is `extensions`, `themes`, `features` or `access`. |
-| `ed flags get <key> [--json]` | Shows one flag. |
-| `ed flags refresh [--force] [--json]` | Checks the hash now and fetches the flags when it changed, or always with `--force`. |
-| `ed flags beta [on\|off] [--json]` | Shows or changes whether this Mac is in the beta. |
+With no word, the command only reports. Joining and leaving need the Mac to be
+online, and Edith applies the change at once, without a restart. The same switch
+is **Join the beta** in **Settings > General**.
 
-`VALUE` is the value for this Mac's audience: the beta value when the Mac is in
-the beta, the general value otherwise. `DETAIL` shows the stage of an extension
-(`stable`, `beta` or `disabled`) or both audience values of any other flag. A
-flag the app has never received is on.
+Plain output is one line:
 
-`--json` shape of `ls`:
+- `this Mac is in the beta`
+- `this Mac is not in the beta`
+- `this Mac is not in the beta. The beta is not taking new members right now.`
+- `the beta is not running right now`
+
+`--json` shape:
 
 ```json
 {
-  "audience": "general",
-  "source": "server",
-  "hash": "3f1c...",
-  "revision": 42,
-  "fetchedAt": "2026-11-18T09:12:00Z",
-  "checkedAt": "2026-11-18T09:20:00Z",
-  "flags": [
-    { "key": "extension.hinge", "enabled": false, "general": false, "beta": true, "stage": "beta" }
-  ]
+  "availability": "member",
+  "member": true,
+  "program": true,
+  "signups": true
 }
 ```
 
-`source` is `server` once a set was fetched and `defaults` before that.
-Development builds that do not enforce licensing never fetch flags.
+`availability` is `member`, `open` (you can join), `closed` (the beta is not
+taking new members) or `hidden` (the beta is not running). `program` is whether
+the beta is running and `signups` whether it takes new members.
+
+When you leave, beta-only extensions stop on this Mac. They stay in your list of
+enabled extensions, so they start again if you rejoin.
 
 Examples:
 
 ```
-ed flags ls --group extensions
-ed flags get feature.mcp
-ed flags refresh
+ed flags beta
 ed flags beta on
+ed flags beta off --json
 ```
 
 ## Exit codes
 
 | Code | When this group produces it |
 | --- | --- |
-| 0 | The flags printed or the setting changed. |
-| 2 | An unknown verb, flag or group. |
-| 1 | `refresh` could not reach the server, or `get` named a flag the server does not have. |
+| 0 | The beta state printed or the change was applied. |
+| 1 | Joining or leaving failed, for example because the beta is not taking new members or the Mac is offline. |
+| 2 | An unknown word or flag. |
 
 ## Where to go next
 

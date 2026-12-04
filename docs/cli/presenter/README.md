@@ -17,8 +17,8 @@ names whether an active session is manual or automatic. JSON reports `action`,
 `enabled`, `manual`, `autoActive`, `autoReason`, and `active`.
 
 `start` and `stop` act only while the Presenter extension is enabled. They exit
-4 otherwise. `stop` also pauses the automatic detector, matching every existing
-SwiftUI runtime toggle.
+4 otherwise. `stop` also pauses the automatic detector, matching the Presenter toggle in the
+app.
 
 Shell completion offers `status`, `start`, `stop`, `annotation` and `pointer`
 under the group.
@@ -45,11 +45,6 @@ JSON contains `active`, `displays` (the connected display numbers in use), and
 `strokeCount` (completed marks across displays). A display change dismisses the
 overlay so marks never land in stale positions.
 
-A development build started for background testing, and the synthetic worker
-fixture, start a hidden session: the panels and marks exist and `status`,
-`clear` and `dismiss` work, but nothing is drawn over the screen and keyboard
-focus never moves. Check the visible overlay in an interactive session.
-
 ## Pointer
 
 A bare `pointer` reports status. `find` draws a ring around the pointer on the
@@ -62,8 +57,7 @@ both are off.
 
 JSON contains `shake` and `clicks` (the two settings), `visible` (a ring is on
 screen), `mark` (`locate` or `click`, or null) and `display` (the display
-identifier the ring is on, or null). A development build started for background
-testing never draws the ring, so `visible` stays false there.
+identifier the ring is on, or null).
 
 - [`ed extensions`](../extensions/README.md)
 - [`ed config`](../config/README.md)

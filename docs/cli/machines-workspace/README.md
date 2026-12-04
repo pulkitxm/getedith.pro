@@ -104,7 +104,7 @@ instead, and `new` takes none because it is making one.
 | --- | --- |
 | 0 | The listing or the change succeeded. Also `ls` on an empty store, `equalize` on a single-pane workspace, and `--help` on the group or any verb. |
 | 1 | The file could not be written, with the system's own description in the message. Also `close` on the last pane, `rename` to a blank name, `point` with neither a machine nor a `--screen`, and `new` with a machine list the parser let through empty. |
-| 2 | The command line was wrong in ArgumentParser's own terms: an unknown flag, a missing `<workspace>`, `<name>`, `<pane>` or `<machines>`, or a `<pane>` that is not an integer. |
+| 2 | The command line was wrong: an unknown flag, a missing `<workspace>`, `<name>`, `<pane>` or `<machines>`, or a `<pane>` that is not an integer. |
 | 3 | Something you named does not exist: a workspace name or prefix that matches none or several, a pane number below 1 or above the count, a `--screen` or `--side` outside the accepted values, or a machine name that matches none or several. |
 | 4 | No workspaces are saved at all, and the verb needs one. Every verb except `ls` and `new` produces this on an empty store. |
 
@@ -120,8 +120,8 @@ which you fix with `ed machines workspace new` rather than by opening the app.
   `machinesChanged` notification `ed` posts after each write is observed by the
   machine list, not by the workspace model, so a layout built from the CLI
   while the app is open does not appear, and the app's next pane change saves
-  its older copy over yours. Do CLI workspace work while Edith is closed, or
-  quit and reopen it to pick up what you wrote.
+  its older copy over yours. Quit and reopen Edith right after a command-line
+  workspace change to pick up what you wrote.
 - The app's Layout menu lists every saved workspace. Each saved item can be
   selected, renamed or deleted there, and the current item is marked. Choosing
   Compare two machines, Docker everywhere, Terminal grid, Files side by side or

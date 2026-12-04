@@ -44,15 +44,14 @@ made `active` false. `applying` identifies a system change in flight, and
   "lastError": null,
   "remainingSeconds": 1799.5,
   "requestedActive": true,
-  "restoreOnQuit": true,
   "session": "thirtyMinutes"
 }
 ```
 
 With the menu bar app running, this waits up to three seconds for the live
 engine. If it does not answer, the command exits 4. With the app closed, status
-does not fail. It reads the stored extension, active, session, threshold and
-restore values, returns `appRunning: false`, `helperStatus: "unavailable"`,
+does not fail. It reads the stored extension, active, session and threshold
+values, returns `appRunning: false`, `helperStatus: "unavailable"`,
 `applying: false`, `batterySuspended: false`, and no remaining time or last
 error. That closed-app answer is persisted state, not a fresh reading of the
 system sleep setting.

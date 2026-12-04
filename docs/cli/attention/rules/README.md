@@ -13,3 +13,5 @@ Your configuration applies to existing history as well as future activity.
 
 - [`ed attention`](../README.md)
 - [`ed attention categories`](../categories/README.md)
+- [`ed attention focus`](../focus/README.md)
+- [`ed attention breaks`](../breaks/README.md)

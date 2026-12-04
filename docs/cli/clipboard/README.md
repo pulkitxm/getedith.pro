@@ -8,8 +8,7 @@ that landed on the pasteboard.
 
 The history is a file on disk, `index.jsonl` under
 `~/Library/Application Support/Edith/clipboard`, with the bytes behind the
-entries in `blobs/` beside it. Nothing here asks the running app for its
-answer, so every verb works whether or not Edith is running. Mutations post the
+entries in `blobs/` beside it. You do not need to open Edith first: `ed` starts it in the background when needed. Mutations post the
 `clipboardChanged` notification afterwards, which is what makes an open panel
 redraw; when nothing is listening the post is a no-op and the write still
 stands.
@@ -128,9 +127,7 @@ hint: pass 0 or more
   lists are never checked, and HTML is checked as its visible text.
 - **`preview` is a preview.** It is capped at 500 characters, so it is a search
   target and a display string, not the content. Use `get` for the content.
-- **Everything works with the app closed.** Nothing in this group waits on
-  Edith, and none of it can exit 4 for a missing app. The only 4 it produces is
-  the empty history.
+- **Exit 4 means an empty history.** Nothing else in this group produces it.
 
 ## Where to go next
 

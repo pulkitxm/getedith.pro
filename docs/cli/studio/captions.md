@@ -67,6 +67,4 @@ adds allow at most 10000 annotations, projects are bounded to 32 MiB and reports
 MCP tools are `edith_studio_edit_captions_list`, `edith_studio_edit_captions_add`,
 `edith_studio_edit_captions_update`, and `edith_studio_edit_captions_remove`.
 Pass CLI arguments through their `arguments` array. List is read-only; other routes
-are writes. The public native API is `VideoEditorService.listCaptions` and
-`changeCaption(_:in:dryRun:)`, with typed `CaptionChange`, `CaptionBoundary`,
-`CaptionRate`, `VideoCaptionFrameRate`, `VideoCaptionPosition` and `VideoCaptionAnchor`.
+are writes.

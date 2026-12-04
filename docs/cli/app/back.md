@@ -29,7 +29,7 @@ ed app back --json
 
 This reads the history stack and changes the selection in place. It does not
 activate Edith or order a window forward. When there is nothing to go back to,
-the command exits 1. The main window process must be running; without it the
+the command exits 1. Edith must be running; without it the
 command exits 4.
 
 ## Where to go next

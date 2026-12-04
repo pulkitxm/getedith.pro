@@ -13,7 +13,7 @@ ed status [--json]
 
 The JSON document contains `tools`, `completions`, and `fallbackSource`.
 `tools` reports the target directory, linked and missing names, whether the
-directory is on `PATH`, whether this build bundles the tools, and whether the
+directory is on `PATH`, whether this copy of Edith includes the tools, and whether the
 installation is complete. Each completion reports its shell, state, path, and
 optional hint.
 
@@ -39,8 +39,8 @@ optional hint.
 }
 ```
 
-This command only reads the file system and shared defaults. It works while
-Edith is closed and exits 0 even when tools or completion scripts are missing.
+This command only reads the file system and shared defaults. It does not need
+Edith running and exits 0 even when tools or completion scripts are missing.
 
 ## Where to go next
 

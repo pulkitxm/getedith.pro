@@ -26,10 +26,10 @@ ed app open
 ed app open --json
 ```
 
-The running Edith app receives the request and shows its main window. Closing
-the window leaves that app process alive, so this is the counterpart to
-`ed app quit --yes`. The command exits 4 when the matching app is unavailable.
-`ed app relaunch --yes` can start the matching installation from cold.
+Edith shows its main window, starting first if it is not running. Closing
+the window keeps Edith running in the menu bar, so this is the counterpart to
+`ed app quit --yes`. Clicking Edith in the menu bar or opening it from
+Applications does the same.
 
 ## Where to go next
 

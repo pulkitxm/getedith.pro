@@ -5,9 +5,8 @@ recordings, photos, videos and PDFs as append-only episodes in Postgres, keeps
 original files in its vault, and deduplicates sources by their SHA-256 content
 hash.
 
-Run the backend with Docker Compose from `apps/companion`, or let
-[`ed memory deploy`](./deploy.md) install and start it on a registered
-machine. The CLI reaches a remote deployment through a saved `ed machines`
+Let [`ed memory deploy`](./deploy.md) install and start the backend on this
+Mac or a registered machine. The CLI reaches a remote deployment through a saved `ed machines`
 port forward.
 
 The endpoint resolution order is: `--endpoint`, `EDITH_MEMORY_URL`, the URL

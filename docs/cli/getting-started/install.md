@@ -51,25 +51,18 @@ exits 0, because the links were made either way.
 
 `message` is null on success. A missing bundled binary, an occupied unmanaged
 path, or a failed link is reported on stderr and exits 1 before a success
-document is emitted. The Install button in Terminal settings calls the same
-typed operation and shows the same failure.
+document is emitted. The Install button in Terminal settings does the same
+thing and shows the same failure.
 
-The installer finds the binaries to link by walking up from the directory of the
-executable that is running and taking the first directory that holds an
-executable called `ed`, checking `Contents/MacOS` at each step. Run it through a
-link that is already on your `PATH` and that search stops at the link directory
-itself, so `ed` is relinked onto itself and stops working, and the remaining
-names are then reported as skipped because their shared source no longer
-resolves. Run it from the copy inside the app, or from the build product, never
-through the link:
+`ed install` links the names to the `ed` it runs from. Run it through a link
+that is already on your `PATH` and `ed` is relinked onto itself and stops
+working. Run it from the copy inside the app, never through the link:
 
 ```
 /Applications/Edith.app/Contents/MacOS/ed install
-build/Build/Products/Release/ed install --directory $HOME/.local/bin
 ```
 
-That second line is what `make cli` runs. If the self-link has already happened,
-the first line puts everything back.
+If the self-link has already happened, the same line puts everything back.
 
 ## Where to go next
 

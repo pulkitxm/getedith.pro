@@ -98,8 +98,8 @@ error: nope is not a supported shell
 ```
 
 The shell is an option, not a positional, and completion offers the three names
-in the positional slot as well. `ed completions install zsh` is rejected by the
-parser and exits 2; write `--shell zsh`.
+in the positional slot as well. `ed completions install zsh` is rejected and
+exits 2; write `--shell zsh`.
 
 ## Where to go next
 

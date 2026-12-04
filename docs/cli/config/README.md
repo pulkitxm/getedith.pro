@@ -6,10 +6,8 @@ groups, each with a type, a default, a scope and a one-line summary. Reach for
 it when you want to know what a switch in Settings is actually called, flip one
 without opening the window, or move a whole setup to another Mac.
 
-Nothing here needs Edith to be running. A write goes straight into the defaults
-and then posts the same `settingsChanged` notification the app posts to itself,
-so a running Edith picks the change up immediately and a closed one sees it the
-next time it launches.
+Nothing here needs Edith to be running. A running Edith picks a change up
+immediately, and a closed one sees it the next time it opens.
 
 ## At a glance
 
@@ -23,10 +21,9 @@ next time it launches.
 | `ed config export` | Print the settings you have changed as one JSON document |
 | `ed config import` | Apply a JSON document of settings |
 
-The command line and the app settings controls use the same EdithKit executor for
-catalog lookup, type validation, scope selection, persistence, and live change
-notifications. A value accepted in one surface therefore has the same stored shape
-and allowed-value rules in the other.
+The command line and the Settings window check and store values the same way,
+so a value accepted in one is accepted in the other, and a change made in
+either shows up in the other right away.
 
 `ls` is the default subcommand, so a bare `ed config` lists everything, and
 `ed config list` is an accepted spelling of `ls`.
@@ -53,11 +50,11 @@ not here cannot be set, and `import` skips it.
 - **Default** is the value the setting reports when nothing has been stored.
   `none` means it reads as blank in the table and `null` in `--json` until
   something writes it.
-- **Scope** is which defaults domain holds the value. `shared` is the
-  `com.pulkit.edith.shared` suite that the app, its menu bar helper and `ed` all
-  read, so a write there reaches Edith. `standard` is whichever process's own
-  domain is reading, which for `ed` is `ed`, not the app: those 11 keys are the
-  ones to read through their own command instead.
+- **Scope** says whether `ed config` can change the setting for Edith. A
+  `shared` setting is stored in Edith's settings, so a write reaches Edith,
+  even while it is closed. A `standard` setting can only be changed in the app
+  or through its own command: those 11 keys are the ones to read through their
+  own command instead.
 - **read only** marks the 19 keys the app owns and maintains. `ed` reports them
   and refuses to write them, exit 1.
 
@@ -251,7 +248,6 @@ not here cannot be set, and `import` skips it.
 | `keepAwakeEnabled` | bool, read only | `false` | shared | Enable the independent Keep Awake ability. |
 | `preventSleep` | bool | `false` | shared | Keep the Mac awake (Keep Awake). |
 | `lidAwakeEnabled` | bool, read only | `false` | shared | Enable the Lid Awake extension. |
-| `lidAwakeRestoreOnQuit` | bool | `true` | shared | Restore normal lid-close sleep when Edith quits. |
 | `lidAwakeSession` | string: `indefinite`, `fifteenMinutes`, `thirtyMinutes`, `oneHour`, `twoHours`, `untilLidReopens` | `indefinite` | shared | Session used when Lid Awake starts. |
 | `lidAwakeBatteryThreshold` | int | `0` | shared | Battery percentage below which Lid Awake pauses; 0 disables it. |
 | `lidAwakeActive` | bool, read only | `false` | shared | Whether Lid Awake is currently preventing lid-close sleep. |
@@ -464,12 +460,10 @@ Nothing in this group exits 4, because nothing in it needs Edith to be running.
 
 ## Notes and gotchas
 
-**A shared suite, and a per-process one.** A `shared` setting lives in the
-`com.pulkit.edith.shared` defaults suite, which the app, its menu bar helper and
-`ed` all open, so writing one from the command line is the same act as clicking
-the switch. A `standard` setting lives in whatever `UserDefaults.standard` means
-for the process doing the reading, which for `ed` is `ed`'s own domain rather
-than the app's. Those 11 keys are `EdithMainWindowFullScreen`, `tab`,
+**Shared and standard settings.** A `shared` setting is stored in Edith's
+settings, so writing one from the command line is the same act as clicking the
+switch. A `standard` setting belongs to the app alone; `ed config` reads and
+writes its own copy, not the app's. Those 11 keys are `EdithMainWindowFullScreen`, `tab`,
 `SUEnableAutomaticChecks`, `SUScheduledCheckInterval`,
 `SUAutomaticallyUpdate`, `musicLastTrack`, `musicLastPosition`,
 `musicWasPlaying`, `musicVolume`, `musicLooping` and `musicShuffling`. Setting

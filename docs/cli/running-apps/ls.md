@@ -29,11 +29,8 @@ Finder   612    0.4%  198.8 MB  com.apple.finder
 Spotify  18719  0.0%  284.2 MB  com.spotify.client
 ```
 
-The list is `NSWorkspace`'s running applications filtered to the ones whose
-activation policy is regular, which means the ones macOS gives a Dock icon and
-a menu bar to. Background daemons, launch agents and menu bar only apps are not
-in it, and neither is Edith's own menu bar helper, so the `Edith` row above is
-the main window process and never the helper that actually does the quitting.
+The list is the running apps macOS gives a Dock icon and a menu bar to.
+Background daemons, launch agents and menu bar only apps are not in it.
 An app whose windows are all closed but which is still in the Dock is listed,
 despite the command's own one-line summary calling these the apps with a window
 open.
@@ -79,8 +76,7 @@ What the fields mean:
   string.
 - `bundleID` is the bundle identifier, and it is `null` rather than missing when
   the process has none. It is the only nullable field here.
-- `pid` is the process id as an integer, which is what the helper is handed when
-  you quit a single app.
+- `pid` is the process ID as an integer.
 - `active` is true for the frontmost app and false for every other, so exactly
   one entry is true while any app is focused and none is while focus sits with
   something the list does not cover.
@@ -115,8 +111,8 @@ characters, which means a name carrying an invisible mark such as a
 left-to-right override still occupies a column of width the eye does not see,
 and its row can look a character out of line.
 
-`ed running-apps ls` and the app's Running apps card use the same EdithKit discovery and
-resource measurement operations. The card keeps sampling and sorts by CPU
+`ed running-apps ls` and the app's Running apps card use the same discovery and
+resource measurement, so they always agree. The card keeps sampling and sorts by CPU
 descending by default. The command takes one sample and sorts by name. For all
 processes, including those without a Dock icon, use `ed menu-bar-stats stats --processes <n>`.
 

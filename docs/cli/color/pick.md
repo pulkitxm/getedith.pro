@@ -46,7 +46,7 @@ Exit codes:
 | --- | --- |
 | 0 | The sampler request was sent. |
 | 2 | The command line was invalid. |
-| 4 | The Color Picker extension is off, or Edith's menu bar app is not running. |
+| 4 | The Color Picker extension is off. |
 
 When the extension is off, enable it first:
 
@@ -55,9 +55,9 @@ ed extensions enable colorPicker
 ed color pick
 ```
 
-When Edith is closed, start it and retry. The command never starts Edith by
-itself, never changes the extension setting and never writes a synthetic
-swatch. Screen Recording access is still enforced by macOS when the system
+You do not need to open Edith first: `ed` starts it in the background when
+needed. The command never changes the extension setting and never
+writes a synthetic swatch. Screen Recording access is still enforced by macOS when the system
 sampler opens.
 
 ## Where to go next

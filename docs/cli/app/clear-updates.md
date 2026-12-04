@@ -40,7 +40,7 @@ With `--yes` and without `--json` it prints `cleared 42 check(s)`. This is the
 clear button in the update schedule sheet. It counts the file, deletes it, and
 exits 0 whether or not there was anything to delete, reporting `cleared 0
 check(s)` in the empty case. The file is removed outright rather than moved to
-the Trash. Nothing else is touched, and neither process needs to be running.
+the Trash. Nothing else is touched, and Edith does not need to be running.
 
 ## Where to go next
 

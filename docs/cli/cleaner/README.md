@@ -1,6 +1,6 @@
 # `ed cleaner`
 
-Cleaner combines Cleanup, Disk Map and File review. It uses native filesystem APIs and the existing `ed` interface. No separate Rust program or background cleanup daemon is required.
+Cleaner combines Cleanup, Disk Map and File review.
 
 | Command | Purpose |
 | --- | --- |

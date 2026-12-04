@@ -7,12 +7,11 @@ ed app info [--json]
 ```
 
 The plain form prints `name`, `version`, `build`, `bundle id`, and `bundle path`.
-It reads the app beside the shipped CLI or `/Applications/Edith.app`, falling
-back to the current bundle for a development build. It needs no running app.
+It reads the app this `ed` belongs to, or `/Applications/Edith.app`. It needs no
+running app.
 
 `--json` emits one object with `name`, `version`, `build`, `bundleID`,
-`bundlePath`, and `creatorURL`. `bundleID` is `null` when the
-development bundle has none.
+`bundlePath`, and `creatorURL`.
 
 ## Where to go next
 

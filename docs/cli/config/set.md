@@ -48,9 +48,8 @@ ed config set limitsProvider codex
 ed config set cleanerSelectedDrives /,/Volumes/Data
 ```
 
-This is the same validated write path used by the app's persistent settings controls.
-Successful writes notify the running app after the value has reached the setting's
-declared shared or standard defaults suite.
+This checks and stores the value the same way the Settings window does, and a
+running Edith picks the change up at once.
 
 Validation happens before the write, so a rejected value leaves the stored value
 alone and exits 1. The 23 read-only keys are refused the same way, also exit 1,
@@ -65,8 +64,7 @@ $ ed config set micMuted true
 error: micMuted is read only
 ```
 
-A successful write posts `settingsChanged` whether or not Edith is running, so
-`ed config set presenterMode true` blurs the numbers in the open window the same
+So `ed config set presenterMode true` blurs the numbers in the open window the same
 way the menu bar toggle does.
 
 ## Where to go next

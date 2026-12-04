@@ -52,7 +52,7 @@ Exit codes:
 | --- | --- |
 | 0 | The rebuild was requested. |
 | 2 | The command line was invalid. |
-| 4 | The Bifrost extension is off, or Edith's menu bar app is not running. |
+| 4 | The Bifrost extension is off. |
 
 The extension is checked first, before the app:
 

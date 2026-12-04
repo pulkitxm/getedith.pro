@@ -61,8 +61,7 @@ NAME     PANES  MACHINES
 Compare  2      2         current
 ```
 
-Behaviour: `ls` reads the file, writes nothing, posts nothing, and needs neither
-the main app nor the menu bar helper. An empty or missing file is not an error:
+Behaviour: `ls` reads the file, writes nothing, and posts nothing. An empty or missing file is not an error:
 without `--json` it writes `no workspaces are saved` to stderr, leaves stdout
 empty and exits 0, and with `--json` it prints `[]` and exits 0. `ls` and `new`
 are the only verbs in this group that do not need a saved workspace already, so

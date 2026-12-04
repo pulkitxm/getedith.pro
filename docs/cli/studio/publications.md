@@ -44,8 +44,8 @@ Show validates the manifest and prints the following versioned shape:
 {
   "version": 1,
   "items": [
-    {"projectID": "approved-id", "projectPath": "/mock/approved.openscreen", "title": "Approved episode"},
-    {"projectID": "new-id", "projectPath": "/mock/new.openscreen", "title": "New opening episode"}
+    {"projectID": "approved-id", "projectPath": "/Users/you/Movies/approved.openscreen", "title": "Approved episode"},
+    {"projectID": "new-id", "projectPath": "/Users/you/Movies/new.openscreen", "title": "New opening episode"}
   ]
 }
 ```
@@ -77,11 +77,7 @@ entries, so the existing media ledger remains the authority for reuse policy.
 
 ## Contract and safety
 
-- The public Swift types are `VideoPublicationPlan`, `VideoPublicationManifest`,
-  `VideoPublicationOrder`, and `VideoPublicationService.Result`. The service has
-  `create(at:input:dryRun:overwrite:)`, `show(_:)`, and
-  `reorder(_:input:dryRun:overwrite:)`. JSON boundaries use these typed payloads
-  without exposing native project models.
+- JSON input and output are versioned, typed documents.
 - Version 1 only; each array has 1 to 100 entries; each JSON input and manifest
   is at most 1 MiB. Unknown fields, non-string entry values, NULs, empty strings,
   IDs/titles over 1000 UTF-8 bytes, and paths over 4096 UTF-8 bytes are rejected.

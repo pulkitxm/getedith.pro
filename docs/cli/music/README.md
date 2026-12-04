@@ -71,19 +71,13 @@ Music page controls; the CLI players below still target the local library and
 the separate Spotify and Apple Music applications.
 
 There are exactly three players, and they are named `builtin`, `spotify` and
-`apple`. `builtin` is Edith's own library player, which lives in the menu bar
-app and shows up as `Edith` in human output.
+`apple`. `builtin` is Edith's own library player, the one on the Music page,
+and shows up as `Edith` in human output.
 
-Each is reached a different way, which is why some commands need Edith running
-and others do not.
-
-- `spotify` and `apple` are driven straight over AppleScript: `ed` runs the
-  script in process with `NSAppleScript` and waits up to 6 seconds for the send.
-  Edith does not have to be running for this, and never sees the command.
-- `builtin` is driven over the app's own notification bus. Reading its state
-  posts `requestMusicState` and waits up to 2 seconds for a `musicState` reply;
-  changing it posts `musicCommand`. It counts as reachable only when the menu
-  bar app is running and the `tabMusicEnabled` extension is on.
+- `spotify` and `apple` are driven with AppleScript, waiting up to 6 seconds
+  for the player to answer. macOS asks once for Automation access to each one.
+- `builtin` is reachable when the Music extension is on. You do not need to
+  open Edith first: `ed` starts it in the background when needed.
 
 Every AppleScript starts with a `System Events` check for the player's process,
 so a player that is not already open is reported as not running rather than
@@ -186,16 +180,15 @@ reset, cache invalidation and live notification as the Music page picker.
 | 1 | A library operation the filesystem refused: a blank name, a destination that already exists, a Trash that failed, or trashing the library root. Also `shuffle` or `repeat` given a word that is neither on nor off. |
 | 2 | `volume` or `seek` outside 0 to 1, a level or position that is not a number, an unknown flag, a missing argument. |
 | 3 | An unknown `--player` spelling, a track query that matches nothing, a track query that matches more than one track, a library folder selection that does not exist or is not a directory, a folder that does not exist. |
-| 4 | No player is running, or the forced player is not; no music folder is set; `start` or `seek` with the menu bar app closed; Edith's own player unreachable because the app is closed, the Music extension is off, or it did not answer in time; AppleScript refused, timed out, or macOS has not granted this command line Automation access. |
+| 4 | No player is running, or the forced player is not; no music folder is set; `start` or `seek` with the Music extension off; AppleScript refused, timed out, or macOS has not granted Edith Automation access. |
 
 ## Notes and gotchas
 
 `ed music status` with no `--player` probes all three players in the order
 `builtin`, `spotify`, `apple`, one after another. The built-in probe is skipped
-instantly when the app is closed or the extension is off, and the AppleScript
-probes return quickly when the player is not open, so the worst case is a slow
-answer rather than a hang: 2 seconds for the built-in reply and 6 for each
-script. `--player` cuts it to a single probe.
+instantly when the Music extension is off, and the AppleScript probes return
+quickly when the player is not open, so the worst case is a slow answer rather
+than a hang. `--player` cuts it to a single probe.
 
 Automation failures are swallowed on the way in. Reading a player's state drops
 any AppleScript error and treats the player as not running, and every transport

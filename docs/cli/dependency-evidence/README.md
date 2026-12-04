@@ -9,9 +9,9 @@ non-string values. No installation, network request or repository write is
 performed.
 
 ```sh
-ed invoke dependencyEvidence dependencyEvidence.report --timeout 120 --json '{"path":"/tmp/license-fixture"}'
-ed invoke dependencyEvidence dependencyEvidence.markdown --timeout 120 --json '{"path":"/tmp/license-fixture"}' --raw
-ed invoke dependencyEvidence dependencyEvidence.evidence --json '{"path":"/tmp/license-fixture","file":"node_modules/alpha/LICENSE"}' --raw
+ed invoke dependencyEvidence dependencyEvidence.report --timeout 120 --json '{"path":"/Users/you/code/storefront"}'
+ed invoke dependencyEvidence dependencyEvidence.markdown --timeout 120 --json '{"path":"/Users/you/code/storefront"}' --raw
+ed invoke dependencyEvidence dependencyEvidence.evidence --json '{"path":"/Users/you/code/storefront","file":"node_modules/alpha/LICENSE"}' --raw
 ```
 
 | Operation | Payload | Result |
@@ -39,8 +39,7 @@ and unknown licenses remain unknown. Missing optional dependencies and optional
 peers are `notInstalled` and are not reported as issues; a missing required peer
 is `missingPackage`.
 
-Workspace resolution, evidence boundaries, limits and unsupported formats are
-listed in `docs/dependency-evidence.md`. Reports have stable
+Reports have stable
 ordering and no timestamp or absolute repository path. Neither inventory embeds
 license text. A scan that reaches a limit fails with a message naming it. Failed
 and cancelled scans do not return partial success.

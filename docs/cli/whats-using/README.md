@@ -166,6 +166,3 @@ running after five seconds, for example while the app asks to save.
 ```
 
 The startup disk and system volumes are left out.
-
-While Edith runs for background testing, `eject`, `quit` and `forceQuit` change
-nothing and say so in their result.

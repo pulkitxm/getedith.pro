@@ -1,7 +1,6 @@
 # `ed app actions`
 
-Lists the six one-shot actions with the process each one needs and whether
-that process is running.
+Lists Edith's one-shot actions and whether this copy of Edith can run each one.
 
 ```
 ed app actions [--json]
@@ -14,52 +13,28 @@ ed app actions [--json]
 | --- | --- | --- | --- |
 | `--json` | flag | off | Emit JSON on stdout. |
 
-`--json` shape, a top-level array with one object per action:
+`--json` is a top-level array with one object per action, in the order of the
+table below. The first two entries:
 
 ```json
 [
   {
     "action": "test-notification",
     "available": true,
-    "needs": "menuBar",
+    "needs": "app",
     "summary": "Send a test notification."
   },
   {
     "action": "open",
     "available": true,
-    "needs": "menuBar",
+    "needs": "app",
     "summary": "Open the Edith panel."
-  },
-  {
-    "action": "quit",
-    "available": false,
-    "needs": "mainApp",
-    "summary": "Quit the Edith main window."
-  },
-  {
-    "action": "check-updates",
-    "available": false,
-    "needs": "mainApp",
-    "summary": "Ask Sparkle to check for an update now."
-  },
-  {
-    "action": "reveal",
-    "available": false,
-    "needs": "mainApp",
-    "summary": "Show a section of the main window."
-  },
-  {
-    "action": "snapshot",
-    "available": false,
-    "needs": "mainApp",
-    "summary": "Capture the open windows as PNG files."
   }
 ]
 ```
 
-`needs` is `menuBar` or `mainApp`, never anything else. `available` is the live
-answer for that one process, so the four `mainApp` rows can be false while the
-two `menuBar` rows are true.
+`needs` is always `app`. `available` is `false` for an action this copy of Edith
+does not provide; running that action exits 4.
 
 Examples:
 
@@ -69,24 +44,22 @@ ed app ls --json
 ed app
 ```
 
-This command reads the process table and nothing else: it changes nothing, needs
-neither process, and reports a closed app as `available: false` rather than
-failing, so it always exits 0. It is the cheap way to find out whether the next
-verb will work.
-
 ```
 $ ed app actions
-ACTION             NEEDS     STATE  WHAT
-test-notification  menu bar  ready  Send a test notification.
-open               menu bar  ready  Open the Edith panel.
-quit               main app  ready  Quit the Edith main window.
-check-updates      main app  ready  Ask Sparkle to check for an update now.
-reveal             main app  ready  Show a section of the main window.
-snapshot           main app  ready  Capture the open windows as PNG files.
+ACTION             NEEDS  STATE  WHAT
+test-notification  app    ready  Send a test notification.
+open               app    ready  Open the Edith panel.
+quit               app    ready  Close Edith windows.
+check-updates      app    ready  Check for an Edith update.
+rollback           app    ready  Go back to the previous Edith version.
+reveal             app    ready  Reveal an Edith section.
+snapshot           app    ready  Capture Edith windows as images.
+notch              app    ready  Show, open or close the notch.
+desktop            app    ready  Place, move and remove desktop widgets.
 ```
 
-The human table writes `needs` as `menu bar` or `main app`, and `STATE` as
-`ready` or `app not running`.
+The human table writes `STATE` as `ready` or `unavailable`. The command changes
+nothing.
 
 ## Where to go next
 

@@ -7,8 +7,7 @@ It never writes text.
 
 Edith calls Jev only while a TypeSafe API key is saved, either in Jev settings
 (the Settings button on Jev in the Library) or with `ed jev key set`. Without a key every Jev feature is off and each
-feature keeps its own rules. The key lives in the background agent's Keychain
-item, and every request goes through the agent, so the app, the menu bar helper
+feature keeps its own rules. The key lives in Edith's Keychain item, and the app
 and `ed` share one cache and one rate limit.
 
 ## At a glance

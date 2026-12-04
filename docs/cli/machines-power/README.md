@@ -98,16 +98,11 @@ candidates in the hint, and never guesses.
 not others is the case it exists to handle. That failure becomes a `-1` row and
 folds into the overall exit 1.
 
-None of these codes ever comes from Edith not running. Nothing on this page
-talks to the app.
-
 ## Notes and gotchas
 
-- Nothing here needs the Edith app or the menu bar helper. `status` reads the
-  machine file under `~/Library/Application Support/Edith` and the control
-  socket; `wake` opens a UDP socket; everything else is `/usr/bin/ssh`. No macOS
-  permission is involved either, so exit 4 on this page always means the machine
-  is unreachable or unknown to wake-on-LAN, never that Edith is closed.
+- `wake` sends a wake-on-LAN packet and everything else runs over SSH. No macOS
+  permission is involved, so exit 4 on this page means the machine is
+  unreachable or unknown to wake-on-LAN.
 - The privilege fallback runs in different orders in the two families. `reboot`
   and `shutdown` try `sudo -n systemctl ...` first and fall back to plain
   `systemctl`. The unit verbs try plain `systemctl ...` first and fall back to

@@ -20,11 +20,9 @@ Aliases are `list`/`ls` and `remove`/`rm`.
 Removing or clearing references preserves originals, generated outputs and saved
 video projects. Recent history is separate from projects. Use
 [`ed studio edit trash <project>`](./edit.md#move-a-project-to-trash) to remove a
-project document reversibly. Development builds use their bundled CLI and isolated
-preferences, media list and notification namespace.
+project document reversibly.
 
-The running Studio model observes library notifications and preference-file changes.
-Its next add or remove reads the current saved list, so a stale window cannot
-reintroduce references that a CLI command cleared.
+An open Studio window picks up library changes made with `ed`, so it never brings
+back references that a command cleared.
 
 [All `ed` commands](../README.md)

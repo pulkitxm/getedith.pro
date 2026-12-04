@@ -1,7 +1,7 @@
 # `ed running-apps quit`
 
 Plans or applies a request to quit one running app, or every unprotected app.
-Finder, Edith, and Edith's menu bar helper are always protected.
+Finder and Edith are always protected.
 
 ```
 ed running-apps quit <app> [--force] [--yes] [--json]
@@ -59,19 +59,11 @@ $ ed running-apps quit --all
 would quit 3 apps: Music, Safari, Spotify; pass --yes to apply
 ```
 
-Previews work while Edith is closed. Applying needs the menu bar helper because
-confirmed execution stays in Edith's app-owned operation path:
+Pass `--yes` to quit them:
 
 ```
 $ ed running-apps quit Spotify --yes
 Edith accepted quit for 1 of 1 apps
-```
-
-If the helper is closed, only the confirmed form exits 4:
-
-```
-error: quitting apps needs the Edith menu bar app to be running
-hint: start Edith, then retry
 ```
 
 ## `--json` shape
@@ -123,15 +115,13 @@ With `--yes`, the same plan becomes:
 
 ## Behaviour notes
 
-The CLI and Running Apps page use the same EdithKit operation center for discovery,
-resolution, protected-app filtering, exact target planning, and execution. The
-Running Apps page's confirmation dialogs supply the confirmation that `--yes`
-supplies on the command line.
+The CLI and Running Apps page share the same plan and protections. The Running
+Apps page's confirmation dialogs supply the confirmation that `--yes` supplies
+on the command line.
 
-Confirmed CLI execution sends the exact planned PIDs, force mode and a unique
-request id. The helper validates protected bundle ids again, calls `terminate()`
-or `forceTerminate()`, and replies with the matching request id and accepted
-count. A missing reply exits 4 instead of claiming success.
+`--yes` quits exactly the apps the preview listed. Edith checks protected apps
+again before quitting, and a missing confirmation from Edith exits 4 instead of
+claiming success.
 
 An app with unsaved changes may show a save dialog and remain open after macOS
 accepts the termination request. Check the list again when a script needs to

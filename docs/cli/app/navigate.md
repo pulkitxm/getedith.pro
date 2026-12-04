@@ -31,7 +31,7 @@ ed app navigate docs --json
 This reads the route you pass and changes the selection in place. It does not
 activate Edith or order a window forward. An empty route, or one with an empty
 segment, is a usage error, exit 2. A route the window cannot apply exits 1.
-The main window process must be running; without it the command exits 4.
+Edith must be running; without it the command exits 4.
 
 ## Where to go next
 

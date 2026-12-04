@@ -52,3 +52,4 @@ still appears in the notch and on the Focus card.
 
 - [`ed attention`](../README.md)
 - [`ed attention focus`](../focus/README.md)
+- [`ed attention rules`](../rules/README.md)

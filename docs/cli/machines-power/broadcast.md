@@ -63,7 +63,7 @@ A top-level array, one object per machine, in the order they were tried:
   },
   {
     "machine": "Pi 4",
-    "output": "The operation couldn’t be completed. (EdithCLI.CLIFailure error 1.)",
+    "output": "The operation couldn’t be completed.",
     "status": -1
   }
 ]
@@ -71,7 +71,7 @@ A top-level array, one object per machine, in the order they were tried:
 
 `status` is the remote exit code, or `-1` when the machine could not be reached
 or the connection broke mid-command. `output` is stdout and stderr concatenated
-and trimmed, and for a `-1` row it is Foundation's generic description of the
+and trimmed, and for a `-1` row it is a generic description of the
 error rather than the reachability message you would get from
 `ed machines connect`, so treat a `-1` as "could not run", not as text worth
 parsing.

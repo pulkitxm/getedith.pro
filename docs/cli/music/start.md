@@ -36,11 +36,10 @@ ed music start "night drive"
 ed music start --folder Chill
 ```
 
-The check for the menu bar app comes first, before the track is even looked up,
-so with Edith closed every form of this exits 4 with `playing from the library
-needs the Edith menu bar app to be running`. There is no matching check on the
-Music extension: with the extension off the request is posted into the void and
-the command still exits 0.
+The check for Edith's player comes first, before the track is even looked up,
+so with the Music extension off every form of this exits 4 with `the Music
+extension is off`. Turn Music on in Library, or run
+`ed extensions enable music`.
 
 The request is fire and forget. `ed` posts it and reports success without
 waiting for the player to confirm, so a zero exit means the message was sent,

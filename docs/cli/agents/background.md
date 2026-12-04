@@ -1,9 +1,8 @@
 # `ed agents background`
 
-Keeps the Herdr sessions Edith starts running after Edith quits. Edith stops
-every process an extension starts when the extension stops, so a Herdr server
-that Edith launched used to end with Edith, and its agents with it. With
-background sessions on, Edith hands each session it starts to launchd instead.
+Keeps the Herdr sessions Edith starts running after Edith quits. Without
+background sessions, a Herdr server that Edith launched ends when Edith quits,
+and its agents with it. With background sessions on, Edith hands each session it starts to launchd instead.
 The Background section of the Agents settings page edits the same setting.
 
 ```
@@ -39,10 +38,9 @@ launchd.
 
 ## How a session runs
 
-Each session gets one LaunchAgent in `~/Library/LaunchAgents`, labelled
-`com.pulkit.edith.agents.default` for the default session and
-`com.pulkit.edith.agents.session-<name>` for a named one (a name with other
-characters becomes a short hash). The job:
+Each session gets its own login item. `ed agents background status` lists the
+sessions running in the background, and `ed agents background off` removes
+them. Each one:
 
 - runs `herdr [--session <name>] server`, so the server is the job's own
   process and its parent is launchd, not Edith
@@ -57,7 +55,7 @@ characters becomes a short hash). The job:
 CPU and memory used by the server and its agents are billed to Herdr, not to
 Edith.
 
-Background sessions are on by default in Edith and off in development builds.
+Background sessions are on by default.
 If macOS refuses the job, usually because Edith is switched off in Login
 Items, `status` reports the error and Edith falls back to starting the server
 itself, which stops with Edith.

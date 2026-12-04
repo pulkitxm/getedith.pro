@@ -59,9 +59,8 @@ reaches the apps that are using Edith Camera straight away.
 
 ## Installing Edith Camera
 
-The Virtual Camera package contains a small carrier app,
-`com.pulkit.edith.cameraCarrier`, that holds the Edith Camera system extension,
-`com.pulkit.edith.camera`. Both ship inside the package, so no other software is
+The Virtual Camera package contains a small carrier app that holds the Edith
+Camera system extension. Both ship inside the package, so no other software is
 needed.
 
 Open **Output** on the Virtual Camera page and choose **Install Edith Camera**,
@@ -76,9 +75,6 @@ System Settings under General, Login Items & Extensions, Camera Extensions;
 `ed camera status` reports `extension: installed` once apps can see it. Pick
 **Edith Camera** in Zoom, Meet, FaceTime or any other app. **Remove** on the
 Output tab, or `ed camera extension remove --yes`, deactivates it again.
-Development builds carry their own extension identity,
-`com.pulkit.edith.dev.<slot>.camera`, and appear in apps as
-`Edith Camera (<slot>)`.
 
 ## Framing
 
@@ -159,8 +155,8 @@ Plain `status` prints one line per fact. `--json` reports `enabled`,
 `framing`, `look`, `background`, `systemBackgroundActive` and `message`. Every changing command prints
 what it did, or the same JSON with `message` set.
 
-Commands that change the camera need the Edith menu bar app. They exit 4 when it
-is not running, when Virtual Camera is off, or when camera access is missing,
+Commands that change the camera exit 4 when Virtual Camera is off or camera
+access is missing,
 and 1 when a value is out of range or a scene or camera does not exist.
 
 - [`ed extensions`](../extensions/README.md)

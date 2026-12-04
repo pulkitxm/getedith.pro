@@ -17,8 +17,7 @@ The extension identifier is `bifrost`; its displayed name is Bifrost.
 | [`ed bifrost gestures`](./gestures.md) | Assigns extra mouse buttons and drags to launcher actions |
 
 All commands accept `--json`. `ed bifrost` defaults to `ls`; `list` is an alias
-for `ls`. Commands are served by the installed extension through Edith's CLI.
-Use a development slot's bundled `ed` when checking a local package.
+for `ls`. Commands are served by the installed Bifrost extension.
 
 The application index scans the standard application folders without Spotlight.
 It is cached under the extension's data root and refreshed on first use or when
@@ -62,8 +61,8 @@ Window actions and automatic snippet insertion require Accessibility. Without it
 a snippet copies to the clipboard. Safari bookmarks may require Full Disk Access.
 The Clipboard and Machines integrations require their respective providers.
 
-Give one a keyword and it becomes a prefix: type `gh edith` and the bar runs the
-quicklink keyed `gh` with `edith` as `{query}`, skipping every other result. A
+Give one a keyword and it becomes a prefix: type `gh storefront` and the bar runs the
+quicklink keyed `gh` with `storefront` as `{query}`, skipping every other result. A
 keyword on its own is just a search. Values going into a web URL are
 percent-encoded, and snippets and file quicklinks get them as typed. Shell
 commands never see the text itself: each placeholder becomes a quoted reference
@@ -85,8 +84,5 @@ interpolated as executable input.
 Command-K on a result offers favorites, exact aliases, copy and applicable file
 actions. Ranking learns successful selections and decays over time. Read-only
 `search` does not teach ranking, open links or copy values.
-
-See `docs/bifrost.md` for examples,
-provider requirements and the current coverage limits.
 
 [All terminal commands](../README.md)

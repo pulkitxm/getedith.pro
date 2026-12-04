@@ -38,33 +38,24 @@ able to start.
 
 ## Where tools go
 
-Direct downloads land in Edith's own tools folder, `Tools/bin` inside Edith's
-Application Support folder (`~/Library/Application Support/Edith/Tools/bin` for
-the release app; development builds use their own slot). Edith gives every
-extension that folder as `EDITH_TOOLS_DIRECTORY` and searches it first, so a
-tool installed once is found by every extension, by readiness checks and by
-`ed tools ls`.
+Direct downloads land in Edith's own tools folder,
+`~/Library/Application Support/Edith/Tools/bin`. Edith searches that folder
+first, so a tool installed once is found by every extension, by readiness
+checks and by `ed tools ls`.
 
-A download is verified before it is used. Edith reads the release from the
-GitHub API, requires the asset's published SHA-256 digest or the release's
-checksum file (and both must agree when both exist), hashes the file while it
-streams into `Tools/.staging`, unpacks zip archives in process and tar.gz
-archives with the system `tar`, then renames the binary into `Tools/bin`. A
-mismatch, a cancelled install or a failure removes the staged files. Installer
-packages must carry a valid Apple Developer ID Installer signature from the
-publisher's pinned team (Homebrew `927JGANW46`, FUSE-T and sshfs `6DY7Z4SVDZ`)
-and be notarized by Apple, even when the release publishes no digest.
+A download is checked before it is used. Edith compares it with the checksum
+its publisher provides and refuses it on a mismatch. Installer packages must be
+signed by their publisher, or Edith refuses them. A failed or cancelled install
+leaves nothing behind.
 
-Homebrew installs run with `NONINTERACTIVE=1` and `HOMEBREW_NO_AUTO_UPDATE=1`.
+Homebrew installs run without prompts and without updating Homebrew first.
 When a tool only comes from Homebrew and Homebrew is missing, Edith installs
 Homebrew first through its signed package and continues once Installer
 finishes.
 
 What Edith installed is recorded in `Tools/installed.json` (id, version, method,
 paths, source and date). Only those tools can be removed or updated through
-Edith. Tools you installed yourself are listed and used, never touched. The
-host also writes each tool's state to `ExtensionState/Tools/status.json`, which
-extensions read to show install progress.
+Edith. Tools you installed yourself are listed and used, never touched.
 
 ## Search order
 

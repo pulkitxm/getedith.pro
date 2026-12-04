@@ -160,9 +160,8 @@ The remembered episodes, observations, beliefs and conversations remain on
 the deployed backend. A reasoning key set through `ed memory reason` lives
 in the backend `settings` table, and the server returns only a masked hint.
 
-Two footnotes about the container stack. Redis is present and health-checked
-but nothing uses it yet; it is capacity for future queues, not a load-bearing
-part. And there is no SQLite and no scattering of state across files: one
+Two footnotes about the container stack. Redis is part of the stack but holds no
+memory data. And there is no SQLite and no scattering of state across files: one
 server owns all of it, which is what lets the app, the CLI and remote
 machines all see the same memory through one HTTP API.
 

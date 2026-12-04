@@ -56,8 +56,7 @@ asks for confirmation and one that types into the app in front, because nobody
 is at the bar to answer or to pick the app; run those from the bar.
 
 Only running extensions are asked, each for at most 1.5 seconds, and an
-extension hidden by privacy mode is skipped. `docs/extension-actions.md` in the
-source explains how extensions publish actions.
+extension hidden by privacy mode is skipped.
 
 Exit codes:
 
@@ -65,7 +64,7 @@ Exit codes:
 | --- | --- |
 | 0 | The listing printed, including an empty one, or the action ran. |
 | 2 | `--limit` was negative, the query was too long, or `--run` was combined with a query or `--refresh`. |
-| 4 | The Bifrost extension is off, Edith is not running, the action is unknown, refused or failed. |
+| 4 | The Bifrost extension is off, the action is unknown, refused or failed. |
 
 ## Where to go next
 

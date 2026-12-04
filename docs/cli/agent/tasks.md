@@ -1,6 +1,6 @@
 # `ed agent tasks`
 
-Submits and inspects work owned by the daemon. Closing the submitting app or CLI
+Submits and inspects work owned by Edith's background agent. Closing the submitting app or CLI
 does not discard accepted work. `ed agent tasks` defaults to `ed agent tasks ls`.
 
 ```text
@@ -21,8 +21,8 @@ snapshot when detached, or the completed command result when waiting.
 Inspect again to distinguish stopping from final cancellation. Queued work can
 be cancelled before it starts, and running commands stop their owned process group.
 
-The daemon bounds queue concurrency and retained output. Active work interrupted
-by daemon restart remains inspectable as interrupted, while completed results stay
+The background agent limits queue concurrency and retained output. Active work interrupted
+by a restart remains inspectable as interrupted, while completed results stay
 available. Cancellation does not roll back a command's earlier external effects.
 
 ```sh

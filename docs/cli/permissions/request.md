@@ -52,10 +52,10 @@ see:
 1. the id is looked up, and an unknown one exits 3 listing all ten,
 2. `applicationAudio`, `bluetooth` and `automation` are refused, because they
    have no prompt to raise, and exit 4,
-3. the menu bar app must be running, and exit 4 says so when it is not.
+3. Edith raises the prompt. You do not need to open Edith first: `ed` starts it
+   in the background when needed.
 
-Because the refusal is checked before the app is, asking for `bluetooth` with
-Edith closed still tells you the useful thing:
+Refusals and unknown names say what to do instead:
 
 ```
 $ ed permissions request bluetooth

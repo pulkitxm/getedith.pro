@@ -38,7 +38,7 @@ A top-level object with `hosts` and `agents`. Host keys are `agentsEngine`, `err
       "session": "default",
       "status": "working",
       "title": "Build the board",
-      "workspace": "edith"
+      "workspace": "storefront"
     }
   ],
   "hosts": [

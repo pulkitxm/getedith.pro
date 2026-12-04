@@ -39,10 +39,9 @@ under launchd.
 
 ## How a session runs
 
-Each session gets one LaunchAgent in `~/Library/LaunchAgents`, labelled
-`com.pulkit.edith.agents-engine.default` for the default session and
-`com.pulkit.edith.agents-engine.session-<name>` for a named one (a name with
-other characters becomes a short hash). The job:
+Each session gets its own login item. `ed crew background status` lists the
+sessions running in the background, and `ed crew background off` removes them.
+Each one:
 
 - runs `~/.edith/agents/bin/edith-agents [--session <name>] server`, so the
   engine is the job's own process and its parent is launchd, not Edith
@@ -50,8 +49,8 @@ other characters becomes a short hash). The job:
   `edith-agents server stop`
 - exits at once without doing anything when that session's engine is already
   running
-- carries only `PATH`, `SHELL`, `LANG` and `EDITH_AGENTS_HOME`. Pane shells are
-  login shells, so agents see your full environment
+- carries only `PATH`, `SHELL`, `LANG` and the engine's home folder. Pane
+  shells are login shells, so agents see your full environment
 - shows under Edith in System Settings > General > Login Items
 
 When the engine restarts, for example after a reboot, it reopens every
@@ -65,7 +64,7 @@ Linux machine, run `edith-agents service install` there, which writes a systemd
 user unit (`--linger` also asks logind to keep it running while you are logged
 out).
 
-Background sessions are on by default in Edith and off in development builds.
+Background sessions are on by default.
 If macOS refuses the job, usually because Edith is switched off in Login
 Items, `status` reports the error and Edith falls back to starting the engine
 detached. That engine also keeps running after Edith quits, but it does not start

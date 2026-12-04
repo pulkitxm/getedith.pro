@@ -142,8 +142,6 @@ These four return the same result. With `"dryRun": true` nothing changes and
   the last 20 changes are kept. `status` reports `interrupted` when Edith
   stopped in the middle of a change, which `undo` can still reverse. A type
   that had no default app before cannot be reset to none, so `undo` leaves it.
-- While Edith runs for background testing, nothing is changed and outcomes are
-  `skipped`.
 
 ## `export` and `import`
 

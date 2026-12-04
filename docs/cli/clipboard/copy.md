@@ -27,7 +27,7 @@ entry; on an image or a file it is quietly ignored and the real type is written.
 
 Two side effects come with it. The entry's `lastCopiedAt` is bumped, so it moves
 to the top of the list and everything that was above it shifts down by one. And
-the pasteboard is stamped with a private `com.pulkit.edith.clipboard.own` type,
+the pasteboard is stamped with a private Edith marker,
 which is how the app's watcher knows this came from Edith and does not file it
 as a fresh entry.
 

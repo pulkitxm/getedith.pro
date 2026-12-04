@@ -3,8 +3,8 @@
 [All command pages](../README.md)
 
 Project checklist reads and edits a plain-text checklist that stays editable in
-any other app. Enable `projectChecklist` and run these actions through the
-running app's bundled CLI.
+any other app. Enable `projectChecklist` and run these actions with
+`ed invoke`.
 
 ```sh
 ed invoke projectChecklist projectChecklist.read --json '{"path":"/tmp/plan.taskpaper"}'

@@ -12,9 +12,7 @@ ed app relaunch [--yes] [--json]
 | `--yes` | flag | off | Quit and relaunch Edith; otherwise print a preview. |
 | `--json` | flag | off | Emit JSON on stdout. |
 
-The matching CLI performs the restart. A development app's bundled CLI reaches
-that worktree's app. Use its full path when another Edith installation is also
-running.
+`ed` performs the restart for the Edith it belongs to.
 
 ```
 ed app relaunch

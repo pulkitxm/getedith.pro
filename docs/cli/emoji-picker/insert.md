@@ -69,11 +69,10 @@ Exit codes:
 | 0 | The character was resolved, the helper posted its key events, and the use was recorded. |
 | 2 | The command line was invalid, including no argument at all. |
 | 3 | Nothing in the catalog matches the argument. |
-| 4 | The Emoji Picker extension is off, Edith's menu bar app is not running or answering, or Accessibility prevented insertion. |
+| 4 | The Emoji Picker extension is off, or Accessibility prevented insertion. |
 
-The checks happen in that order: extension, then resolution, then the app. So a
-nonsense argument is a 3 even with Edith closed, and a good argument with Edith
-closed is a 4 that records nothing:
+The checks happen in that order: extension, then resolution. A nonsense
+argument is a 3 and records nothing:
 
 ```
 $ ed emoji-picker insert xyzzy
@@ -81,8 +80,8 @@ error: no emoji matches xyzzy
 hint: run `ed emoji-picker ls` to see what this Mac can render
 ```
 
-Behaviour: the command hands the character to the running app and waits for the
-matching acknowledgement. The app posts a key down and a key up carrying the
+Behaviour: the command hands the character to Edith and waits for the
+matching acknowledgement. Edith posts a key down and a key up carrying the
 Unicode string to the session event tap about fifty milliseconds later, records
 the use once, and then answers. The emoji therefore lands in the app that has
 focus at that moment, not necessarily the one that had focus when you pressed

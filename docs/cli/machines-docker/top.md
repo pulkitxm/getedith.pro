@@ -1,7 +1,7 @@
 # `ed machines docker top`
 
-Reads the processes running inside one container, using the same command and
-parser as the app's Processes tab.
+Reads the processes running inside one container, the same way the app's Processes tab
+does.
 
 ```
 ed machines docker top <machine> <container> [--json]

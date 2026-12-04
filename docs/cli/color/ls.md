@@ -95,8 +95,7 @@ error: no colour format named SwiftUI
 hint: formats: hex, rgb, hsl, swiftUI, nsColor
 ```
 
-Behaviour: `ls` only reads and writes nothing back, needs neither the main app
-nor the menu bar helper, and never fails because Edith is closed. With an empty history
+Behaviour: `ls` only reads and writes nothing back. With an empty history
 and no `--format` it writes `no colours picked yet` to stderr, leaves stdout
 empty and exits 0. With `--format` and an empty history it prints nothing at
 all, not even that note, so a caller can treat empty output as "no colours"

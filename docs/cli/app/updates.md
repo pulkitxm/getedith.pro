@@ -34,7 +34,7 @@ ed app updates [--limit <n>] [--json]
 
 `kind` is `automatic` for a background check, which is both the scheduled ones
 and every `ed app check-updates`, because the app answers that request with
-Sparkle's background check. `manual` is the app's own Check for Updates button
+the same check. `manual` is the app's own Check for Updates button
 and nothing `ed` can produce. `outcome` is `upToDate`, `updateFound` or
 `failed`. `version` is filled in only on `updateFound`, `detail` only on
 `failed`, and both are present as `null` otherwise so the shape does not change

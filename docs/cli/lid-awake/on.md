@@ -38,11 +38,9 @@ Without `--yes`, the command prints the selected session, the heat and power
 warning, and `pass --yes to apply`. It exits 0 without requiring the menu bar
 app, enabling the extension, or posting a runtime request. With `--json`, that
 preview has stable `operation`, `performed`, `requiresConfirmation`, `summary`,
-`warning`, `session`, and `restoreOnQuit` fields. The last field is `null` for
-this operation.
+`warning`, and `session` fields.
 
-With `--yes`, the menu bar app must be running, otherwise this exits 4 before
-posting a request. Starting enables the `lidAwake` extension when needed, waits
+With `--yes`, starting enables the `lidAwake` extension when needed, waits
 as long as 120 seconds for the engine, and exits 0 only after the privileged
 helper has applied the change. The human answer is the selected session, for
 example `lid awake on: 30 minutes`. JSON is the full state object documented by

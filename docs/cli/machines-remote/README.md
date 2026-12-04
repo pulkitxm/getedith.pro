@@ -24,14 +24,12 @@ request to the app.
 | `ed <machine>` | A bare machine name with nothing runnable after it is `ed machines show <machine>`. |
 | `ed <machine> cd [<directory>]` | Sets the working directory the later commands on that machine run in, per terminal. |
 | `ed machines <machine> <command...>` | The machine-first spelling: a word after `machines` that is not a subcommand is moved to wherever that subcommand wants it. |
-| `ed __complete` | Hidden. Emits completion candidates, and hands over to the machine for anything after a machine name. |
 
 ## Commands
 
 - [`ed machines exec`](./exec.md)
 - [`ed <machine> <command...>`](./machine-command.md)
 - [`ed <machine> cd [<directory>]`](./machine-cd-directory.md)
-- [`ed __complete`](./complete.md)
 
 ## Exit codes
 
@@ -82,8 +80,7 @@ tell you which side produced one. When a script needs to know, look at stderr:
   your `~/.ssh/known_hosts` consulted as well and `StrictHostKeyChecking` set to
   `accept-new`. Do not shell out to `ssh` directly for a configured machine; you
   lose the shared connection and the pinning.
-- Neither the Edith app nor the menu bar helper has to be running for anything
-  on this page, and no macOS permission is involved.
+- The Edith app does not have to be running for anything on this page, and no macOS permission is involved.
 - `ed machines exec` takes no `--json`, and neither does the shorthand. If you
   want structured output, run something on the machine that produces it and pipe
   the result into `jq` yourself.

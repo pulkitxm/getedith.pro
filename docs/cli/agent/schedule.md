@@ -1,6 +1,6 @@
 # `ed agent schedule`
 
-Runs commands on a schedule inside the daemon, so recurring work keeps going with
+Runs commands on a schedule inside Edith's background agent, so recurring work keeps going with
 no window open and no terminal attached. `ed agent schedule` defaults to
 `ed agent schedule ls`.
 
@@ -13,8 +13,8 @@ ed agent schedule disable <name> [--json]
 ed agent schedule run <name> [--json]
 ```
 
-A schedule is a name, a timing rule and a command. The daemon saves it in its
-store, so it survives restarts, updates and reboots. When a run is due, the daemon
+A schedule is a name, a timing rule and a command. The background agent saves it in its
+store, so it survives restarts, updates and reboots. When a run is due, the background agent
 submits the command to its bounded task queue, the same queue behind
 [`ed agent tasks exec`](./tasks.md). Every run is an ordinary task: follow it with
 `ed agent tasks ls` and `ed agent tasks inspect <id>`, cancel it with
@@ -36,17 +36,17 @@ Each field accepts `*`, a number, a range (`1-5`), a list (`1,15`), and steps
 fires when either matches, as in classic cron. Names such as `mon` or `jan` are
 not supported. An expression that can never fire, like `0 0 31 2 *`, is refused.
 
-## What the daemon guarantees
+## What the background agent guarantees
 
-- A run missed while the daemon was stopped, or the Mac was asleep for the whole
-  window, is skipped. The next run is planned from the moment the daemon starts.
+- A run missed while the background agent was stopped, or the Mac was asleep for the whole
+  window, is skipped. The next run is planned from the moment the background agent starts.
 - A run is skipped when the previous run of the same schedule is still queued or
   running, so a slow command never piles up.
 - Each run is bounded by `--timeout`, up to 7200 seconds, and its output is capped.
   A command that overruns has its whole process group stopped.
 - A run starts in `--cwd`, which defaults to the directory where you ran `add`, with
-  the login shell environment the daemon captured. The environment is not stored.
-- The daemon keeps at most 64 schedules. Retained task results follow the normal
+  the login shell environment the background agent captured. The environment is not stored.
+- The background agent keeps at most 64 schedules. Retained task results follow the normal
   task limits, so a very frequent schedule does not grow the store.
 - `ed agent schedule run` queues one run immediately and does not move the next
   planned run. It is refused while the previous run is still going.
@@ -54,7 +54,7 @@ not supported. An expression that can never fire, like `0 0 31 2 *`, is refused.
   the schedule the same way.
 
 Schedules are for commands you trust: they run as you, unattended. The command line
-is stored in the daemon's database without encryption, so keep secrets out of the
+is stored in the background agent's database without encryption, so keep secrets out of the
 arguments and let the command read them from the Keychain or a file.
 
 ```sh

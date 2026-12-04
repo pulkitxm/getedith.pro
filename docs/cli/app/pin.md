@@ -34,7 +34,7 @@ Pinning a page that is already pinned succeeds with `"changed": false`. An id
 without a page exits 1. A pinned extension that is off keeps its place and its
 row comes back when it is turned on again. Until you change the pins, the
 sidebar shows the starter pages of your profile; the first pin or unpin saves
-that list as your own. The main window process must be running; without it the
+that list as your own. Edith must be running; without it the
 command exits 4.
 
 ## Where to go next

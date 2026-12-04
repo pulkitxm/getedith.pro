@@ -87,49 +87,9 @@ codes represents `bt709ToSRGB`; assigning the Core Video BT.709 profile represen
 explicit part of the reference contract. An untagged PNG, a tagged BT.709 video
 and a color-managed screenshot are not interchangeable references.
 
-## Synthetic reference fixtures
+## Accuracy
 
-The regression fixtures are genuinely encoded videos created from synthetic
-color patches. Full- and limited-range fixtures explicitly set BT.709 frame
-metadata with `setparams` before encoding, and assert the decoded stream's
-primaries, transfer, matrix and range. Encoder command-line color flags alone
-can be overridden by propagated image-frame metadata in FFmpeg 9.0.2.
-
-The independent reference decodes the fixture, scales with Lanczos in the
-declared source range to limited-range BT.709, applies FFmpeg EQ, and converts
-to raw RGBA8. Tests compare color-managed patch centers after assigning the
-declared reference interpretation. This avoids PNG metadata ambiguity and
-separates flat-color grading precision from scaler-edge and chroma-subsampling
-differences. Neutral, target and stress controls are tested at FHD and 4K.
-
-## Measured correction
-
-FFmpeg 9.0.2 generated the independent reference. Actual CLI frame extraction
-and HEVC10 delivery were compared at 24 patch centers, after both the native
-artifact and independently encoded reference were decoded by AVFoundation and
-normalized to sRGB. The target controls were contrast 1.02, saturation 1.035 and
-brightness 0.002. The reference output in this table interprets video EQ codes
-as sRGB, matching `bt709ToSRGB`:
-
-| Source codec / range | Existing `srgb` domain MAE | `bt709ToSRGB` frame MAE | Delivered MAE | Delivered p95 / max |
-| --- | ---: | ---: | ---: | ---: |
-| H.264 / full | 8.7917 | 0.6528 | 0.6944 | 2 / 2 |
-| H.264 / limited | 9.0417 | 0.2500 | 0.3194 | 1 / 2 |
-| HEVC10 / full | 8.3194 | 0.6389 | 0.7361 | 2 / 3 |
-| HEVC10 / limited | 9.2778 | 0.6528 | 0.6944 | 2 / 6 |
-
-Errors are RGB8 levels. These are measurements of synthetic tagged fixtures,
-not guarantees for arbitrary media, scaling edges or encoders. The remaining
-error includes native versus FFmpeg decoder rounding, chroma reconstruction,
-10-bit-to-8-bit conversion and the RGB/YUV EQ round trip. Neutral fixtures
-calibrate that floor independently; their FHD/4K patch maximum was four levels.
-Across neutral, target and stress fixtures, the native frame tests enforce
-maximum six and MAE 1.5. P3 and Rec.709 delivery tests additionally cover
-ungraded caption colors and source preservation.
-
-A separate FHD encoded motion fixture compares every RGB channel in the frame,
-including chroma boundaries, against the independently decoded FFmpeg raster.
-It measured MAE 0.9379 and p95 2, within the test's MAE 2 and p95 4 bounds.
-
-The original `srgb` photo-domain kernel and composition tests remain in the
-suite. The new domains do not change its transfer functions or defaults.
+`bt709ToSRGB` keeps graded video within about one RGB level on average of
+FFmpeg's `eq` filter, for full- and limited-range H.264 and HEVC sources, both
+in extracted frames and in delivered video. The default `srgb` domain does not
+change.

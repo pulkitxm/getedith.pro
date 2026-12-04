@@ -19,7 +19,7 @@ ed app open-link extension-doc:usage:guide
 ```
 
 An unknown id exits 3 and points back to `ed app links`. A macOS open failure
-exits 4. No Edith process is required.
+exits 4.
 
 ## Where to go next
 

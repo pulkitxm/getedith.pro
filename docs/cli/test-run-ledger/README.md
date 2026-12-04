@@ -110,5 +110,4 @@ and a run folder where neither file can be read is removed.
 
 Snapshots and derived data stay in the extension's `test-run-ledger` data
 folder. No upload or automatic sharing occurs. CLI output includes local paths
-and report messages; review it before sharing. See `docs/test-run-ledger.md` for
-scope and the Mac acceptance flow.
+and report messages; review it before sharing.

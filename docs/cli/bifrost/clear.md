@@ -37,9 +37,7 @@ history and learned query associations. Favorites and aliases remain intact.
 To forget one item, use Reset learned ranking in its Command-K Actions menu.
 The reported count includes ranking records, not just distinct applications.
 
-The command posts `settingsChanged`, so an open bar drops what it was showing
-for an empty query straight away. The post is fire and forget, so the command
-does not fail when nothing is listening.
+An open bar drops what it was showing for an empty query straight away.
 
 Exit codes:
 

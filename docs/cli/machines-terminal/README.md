@@ -23,8 +23,7 @@ machine cannot send the line to a different machine.
 Requests and replies carry a unique request id. A concurrent app operation
 cannot be mistaken for this command's result.
 
-This group exits 4 when the Edith main app is not running or does not answer in
-time. It exits 3 when the machine is unknown, has no open terminal tabs or has
+This group exits 4 when Edith does not answer in time. It exits 3 when the machine is unknown, has no open terminal tabs or has
 no running terminal tabs. A partial delivery exits 1 and reports exact sent and
 unavailable counts.
 

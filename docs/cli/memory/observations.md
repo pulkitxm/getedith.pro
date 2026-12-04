@@ -26,7 +26,7 @@ Options:
     "kind": "commit",
     "observedAt": "2026-08-09T09:12:44Z",
     "source": "github",
-    "summary": "pulkitxm/edith 72d2aeb Route audio files through ed memory ingest"
+    "summary": "acme/storefront 3f9e1c2 Fix the signup form on Safari"
   }
 ]
 ```
@@ -42,7 +42,7 @@ Examples:
 ```
 $ ed memory observations --kind commit --limit 3
 #  KIND    SUMMARY                                       OBSERVED
-1  commit  pulkitxm/edith 72d2aeb Route audio files ...  2026-08-09T09:12:44Z
+1  commit  acme/storefront 3f9e1c2 Fix the signup form ...  2026-08-09T09:12:44Z
 ```
 
 Behaviour: read-only; an empty record prints `no observations yet`.

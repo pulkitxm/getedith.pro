@@ -31,7 +31,7 @@ ed app unpin music --json
 ```
 
 Unpinning a page that is not pinned succeeds with `"changed": false`. An id
-without a page exits 1. The main window process must be running; without it the
+without a page exits 1. Edith must be running; without it the
 command exits 4.
 
 ## Where to go next

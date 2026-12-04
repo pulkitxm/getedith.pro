@@ -167,7 +167,7 @@ ed menu-bar-stats stats --follow --interval 5 --json | jq -c '{at: .sample.at, c
 ## Behaviour notes
 
 Nothing is mutated and nothing is written: the command samples and prints.
-Neither the Edith app nor the menu bar helper has to be running, and no macOS
+The Edith app does not have to be running, and no macOS
 permission is involved, so this never exits 4.
 
 The first sample costs about half a second. `ed` takes a throwaway sample,

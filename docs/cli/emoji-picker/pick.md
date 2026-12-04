@@ -56,19 +56,19 @@ Exit codes:
 | --- | --- |
 | 0 | The picker request was sent. |
 | 2 | The command line was invalid. |
-| 4 | The Emoji Picker extension is off, or Edith's menu bar app is not running. |
+| 4 | The Emoji Picker extension is off. |
 
-The extension is checked first, before the app, so an off extension is reported
-as an off extension even when Edith is closed:
+With the extension off, turn it on in Library, or from the terminal:
 
 ```
 ed extensions enable emojiPicker
 ed emoji-picker pick
 ```
 
-When Edith is closed, start it and retry. The command never starts Edith by
-itself, never changes the extension setting and never touches the frequency
-ledger: nothing is recorded until an emoji is actually chosen.
+You do not need to open Edith first: `ed` starts it in the background when
+needed. The command never changes the extension setting and never
+touches the frequency ledger: nothing is recorded until an emoji is actually
+chosen.
 
 ## Where to go next
 

@@ -53,11 +53,10 @@ two seconds; anything later is marked as incomplete capture.
 
 A result has `id`, `label`, `startedAt`, `duration` in seconds, `exitCode`
 (`null` while running), `signal`, `captureFailed` and `notification`. These
-commands work while Edith is closed.
+commands do not need Edith running.
 
 Results live in the Terminal data folder of the Edith copy that owns the `ed`
-you ran: `~/Library/Application Support/Edith/Data/terminal/run-inbox` for the
-installed app, and the slot's folder for development builds. Each run has its
+you ran: `~/Library/Application Support/Edith/Data/terminal/run-inbox`. Each run has its
 own private folder with `result.json`, `stdout` and `stderr`. The command line
 and environment are not saved, but the output can contain secrets, so remove
 results you no longer need. Edith keeps the newest 200 finished results for up
@@ -90,6 +89,3 @@ ed invoke terminal terminal.runInbox.notify --json '{"id":"<run id>"}'
 `open` shows the Run inbox and returns `{"opened":true}`. `diagnose` and `notify`
 return `{"status":"..."}`; `notify` accepts only a finished run saved in this
 copy of Edith.
-
-`EDITH_RUN_INBOX_DIRECTORY` points the helper at another result folder, for
-tests with synthetic data.

@@ -163,36 +163,10 @@ MCP uses the same CLI arguments through `edith_studio_edit_captions_add`,
 `edith_studio_edit_apply`. Frame and marker snapshot timing remains unchanged
 through later speed changes, clip reordering and marker edits.
 
-## Reference verification
+## Fonts and glyphs
 
-Synthetic one-line, two-line and kerning-sensitive masks at 104 and 112 pixels
-are generated independently by `scripts/generate-caption-reference.py`, using
-Pillow BASIC and the installed Arial Bold Italic font. The fixture manifest
-records the Pillow/FreeType versions and font digest. Native comparisons require
-each thresholded ink bound to agree within one reference-canvas pixel and at
-least 99.99% of foreground pixels in both masks to have a counterpart within two
-pixels. Every foreground pixel must have a counterpart within three pixels;
-the extra pixel allows isolated rasterized curve-corner differences.
-This allows the measured FreeType/Core Text edge-hinting difference, rather than
-claiming byte-identical antialiasing. A typographic-placement negative control
-must fail the position tolerance. Fonts with unavailable glyphs fail with
-`unsupported_caption_glyph` instead of substituting another font.
-
-Independent Pillow source-over fixtures cover every 8-bit alpha value over
-opaque and translucent backgrounds, with a one-level channel tolerance. Full
-styled frames cover white, midgray and colored backgrounds, including a colored
-gradient. Samples outside glyphs agree within one sRGB level for native frames;
-H.264 exports are compared against a caption-free export of the independent
-Pillow reference PNG through identical codec settings. This controls lossy codec
-quantization without deriving expected pixels from native caption output.
-After ICC normalization, export samples allow two levels for colored/midgray
-and one level for white. Font-edge rasterization retains the mask tolerance above.
-
-Static styled caption rasters are cached per composition and output size through
-a thread-safe cache limited to two images and 64 MiB. Rebuilding
-the preview after text, style or canvas edits creates a fresh cache. Legacy
-time-dependent word highlighting remains uncached. Cached images and project
-content remain in memory only.
+Captions keep the font you chose. A caption with characters the font cannot draw
+fails with `unsupported_caption_glyph` instead of substituting another font.
 
 Native caption text, timing, typography and JSON drafts survive closing the
 inspector and block CLI project handoff while changed. Invalid text and numeric

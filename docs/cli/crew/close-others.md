@@ -1,6 +1,6 @@
 # `ed crew close-others`
 
-Closes every Agents tab except one, after a preview.
+Closes every Crew tab except one, after a preview.
 
 [`ed crew`](./README.md)
 

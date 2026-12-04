@@ -125,10 +125,8 @@ the host error instead of describing the tool as missing.
   `ssh -tt <target> -- '"$HOME/.edith/agents/bin/edith-agents" --session <session> agent attach <pane> --takeover'`.
   Run `edith-agents` with no arguments on any machine to pick an agent from a
   list. `ctrl+]` detaches; the agent keeps running.
-- Development builds keep their engine in `~/.edith/agents-dev/<slot>` on this
-  Mac and on every machine, so they never touch the engine of the installed app.
-- The extension switch is `tabAgentsEnabled`. Prefer
-  `ed extensions enable agents` so the sidebar item appears.
+- Turn Crew on in Library, or with `ed extensions enable crew`, so the sidebar
+  item appears.
 
 ## Where to go next
 

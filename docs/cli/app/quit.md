@@ -8,12 +8,12 @@ ed app quit [--completely] [--yes] [--json]
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `--completely` | flag | off | Quit the app process, menu bar, core services, and extension engines. |
+| `--completely` | flag | off | Quit Edith completely, including the menu bar and background work. |
 | `--yes` | flag | off | Apply the action; otherwise print a preview. |
 | `--json` | flag | off | Emit JSON on stdout. |
 
-Without `--completely`, the menu bar and enabled background work stay in the
-same app process after its windows close. `ed app open` shows the window again.
+Without `--completely`, the menu bar and enabled background work keep running
+after the windows close. `ed app open` shows the window again.
 The menu bar's Quit Edith item quits the whole application.
 
 Examples:

@@ -69,10 +69,9 @@ Exit codes:
 | --- | --- |
 | 0 | The request was sent. |
 | 2 | The command line or query was invalid. |
-| 4 | Bifrost is off or hidden by privacy mode, or Edith's menu bar app is not running. |
+| 4 | Bifrost is off or hidden by privacy mode. |
 
-The extension is checked first, before the app, so an off extension is reported
-as an off extension even when Edith is closed:
+With Bifrost off, turn it on in Library, or from the terminal:
 
 ```
 ed extensions enable bifrost

@@ -37,8 +37,7 @@ are lowercased, every non-letter or non-number run becomes one hyphen, and an
 empty title becomes `window.png`. Files from an older capture whose names are
 not reused are left in the directory.
 Without `--json` it prints one file path per line. Exits 1 when no visible
-window rendered or the destination directory could not be created, and 4 when
-the main window process is not running. A write failure for one window is
+window rendered or the destination directory could not be created. A write failure for one window is
 skipped; the command still succeeds if at least one other window was written.
 `ed app reveal` is the way to put the right screen up first.
 

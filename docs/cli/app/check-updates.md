@@ -1,6 +1,6 @@
 # `ed app check-updates`
 
-Asks the running app to run a Sparkle check now, waits for the answer, and
+Asks the running app to check for an update now, waits for the answer, and
 reports it.
 
 ```
@@ -25,7 +25,7 @@ ed app check-updates [--json] [--no-wait]
 ```
 
 `outcome` is `upToDate`, `updateFound` or `failed`, and falls back to `unknown`
-if the app answers without one. `version` carries the version Sparkle found and
+if the app answers without one. `version` carries the version the updater found and
 is `null` on the other outcomes; `detail` carries the failure text and is `null`
 unless the check failed.
 
@@ -52,8 +52,7 @@ version, `updateFound 0.0.28`, and with `--no-wait` and no answer it prints
 `update check requested`.
 
 The updater belongs to the running Edith app and remains available when its
-window is closed. The command is unavailable in development installations that
-do not provide a production updater. A waiting request checks for a recorded
+window is closed. A waiting request checks for a recorded
 result for up to 60 seconds and fails if no result arrives.
 
 `--no-wait` requests the check and returns `"finished": false` immediately. Use

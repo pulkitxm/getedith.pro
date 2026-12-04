@@ -100,7 +100,7 @@ front matter date at all, and the mtime fallback takes over.
 The server extracts the text layer from the PDF and stores that as the
 episode body. A PDF that yields no text, which in practice means a scanned
 document that is only images, is rejected with a clear error: there is no
-OCR yet, and silently storing an empty body would create a memory that can
+OCR, and silently storing an empty body would create a memory that can
 never be found. Page structure is not preserved; the body is the flowed text.
 
 ### Voice

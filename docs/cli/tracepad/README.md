@@ -3,7 +3,7 @@
 [All command pages](../README.md)
 
 Tracepad has no `ed tracepad` command group. Enable `tracepad`, then use
-[ed invoke](../invoke/README.md) with the running app's bundled CLI. Every
+[ed invoke](../invoke/README.md). Every
 payload is a JSON object of at most 16 KiB.
 
 ```sh

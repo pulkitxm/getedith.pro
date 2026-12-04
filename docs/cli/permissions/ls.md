@@ -1,9 +1,6 @@
 # `ed permissions ls`
 
-Print the permission table as Edith last observed it. Reads the states out of
-the shared defaults suite, and asks the app for nothing beyond whether its
-process is up, which only `--json` needs, so it works whether or not Edith is
-running.
+Print the permission table as Edith last observed it.
 
 ```
 ed permissions ls [--attention] [--json]
@@ -72,7 +69,7 @@ the fixed order of the table above. Trimmed here to three of the ten rows:
 }
 ```
 
-`appRunning` reports whether the menu bar helper is up, which is how you tell a
+`appRunning` reports whether Edith is running, which is how you tell a
 live mirror from one that has not been touched since the app was last closed.
 `requiredBy` and `optionalFor` list every extension that declares the
 permission, enabled or not; `usedByEnabledExtension` and

@@ -5,7 +5,7 @@ your `PATH` the first time the app runs, and reaches everything the UI reaches:
 settings, extensions, permissions, agent usage, this Mac's metrics, playback,
 your clipboard, your calendar, and the machines Edith can talk to over SSH.
 
-`edith` is the same binary under its full name. Every example in these pages
+`edith` is the same command under its full name. Every example in these pages
 works with either name.
 
 The built-in manual is `ed guide`, which is written for agents and humans alike
@@ -15,13 +15,12 @@ key.
 
 ## Agent discovery
 
-Start with `ed guide`, use `ed guide --json` for the complete parser catalog,
+Start with `ed guide`, use `ed guide --json` for the complete command catalog,
 then use `ed <group> --help` and the reference page for the selected command.
 Prefer `--json` when a command offers it, read only stdout
 as the result document, and treat stderr and the exit code as diagnostics. Shell
-completion walks the same command tree used by parity checks, including nested
-routes and typed values, so it is also a reliable discovery surface outside the
-app.
+completion knows every command, option and value, so Tab is a quick way to
+explore.
 
 Use `ed status --json` to inspect the command-line links and shell completion
 installation without opening Settings. `ed completions source` prints the
@@ -52,7 +51,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed jev`](./jev/README.md) | The TypeSafe Jev key, its status, and raw typed decisions |
 | [`ed docs`](./docs/README.md) | This reference in the app and on the command line, and asking which command handles a request |
 | [`ed extensions`](./extensions/README.md) | Installing, updating, enabling and removing extensions, checking readiness, planning setup, and recovering failures |
-| [`ed invoke`](./invoke/README.md) | Sending JSON to an enabled extension worker |
+| [`ed invoke`](./invoke/README.md) | Sending JSON to an enabled extension |
 | [Keystroke Highlight](./keystroke-highlight/README.md) | Showing key presses on screen for demos and recordings |
 | [Dock Peek](./dock-peek/README.md) | Window previews for the Dock: listing, showing and arranging an app's windows through `ed invoke` |
 | [Screen Ink](./screen-ink/README.md) | Zoom, drawing, spotlight and break timer for talks through `ed invoke` |
@@ -72,7 +71,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed agents`](./agents/README.md) | Live Herdr sessions on this Mac and your SSH machines |
 | [`ed crew`](./crew/README.md) | Beta: agents on Edith's own engine, here and on your SSH machines |
 | [`ed code-review`](./code-review/README.md) | Discover, inspect and launch Quinjet review workspaces locally or on a configured machine |
-| [`ed database`](./database/README.md) | Saved database connections and capability reports through the authenticated local broker |
+| [`ed database`](./database/README.md) | Saved database connections and what each one can do |
 | [`ed clipboard`](./clipboard/README.md) | Clipboard history: read, copy, pin and prune |
 | [`ed attention`](./attention/README.md) | Application, website, music, focus and distraction insight |
 | [`ed color`](./color/README.md) | Launching the colour picker and reading its swatch history |
@@ -90,7 +89,7 @@ report still exits 0, so read `verified`, `state.phase`, `state.runtimePhase`,
 | [`ed keyboard`](./keyboard/README.md) | Locking the keyboard so you can clean the keys |
 | [`ed longhand`](./longhand/README.md) | Expanding Bifrost snippet keywords as you type, and importing Espanso matches |
 | [`ed tools`](./tools/README.md) | The command line tools Edith can install for you |
-| [`ed flags`](./flags/README.md) | The feature flags this Mac uses and the beta toggle |
+| [`ed flags`](./flags/README.md) | Join or leave the Edith beta |
 | [`ed shelf`](./shelf/README.md) | Files parked on the Shelf |
 | [`ed cleaner`](./cleaner/README.md) | Scanning and reclaiming disk space |
 | [`ed brew`](./brew/README.md) | Searching and managing Homebrew formulae and casks |

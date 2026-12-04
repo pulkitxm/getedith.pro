@@ -2,14 +2,14 @@
 
 [CLI reference](../README.md) | [Extensions](./README.md)
 
-Check the signed catalog and install the current compatible release.
+Check the catalog and install the current compatible release.
 
 ```sh
 ed extensions update <id> [--json]
 ed extensions update --all [--json]
 ```
 
-The extension must already be installed. A disabled extension remains disabled. An enabled extension switches workers using the same prepare, stop, verify, and rollback rules as the marketplace UI. A failed update retains the selected working version.
+The extension must already be installed. A disabled extension remains disabled. An enabled extension switches to the new version the same way Library does, and keeps the old version if the new one fails its checks. A failed update retains the selected working version.
 
 When the running version has already loaded a native library that the update replaces, the library cannot be swapped inside the running app. The update is downloaded and kept, the current version keeps running, and the result reports `restartRequired: true` with `pendingVersion`. The new version starts the next time Edith launches.
 

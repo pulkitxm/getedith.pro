@@ -1,6 +1,6 @@
 # `ed crew layout even`
 
-Gives every pane in a tab the same share of the window.
+Gives every pane in a Crew tab the same share of the window.
 
 [`ed crew`](./README.md)
 

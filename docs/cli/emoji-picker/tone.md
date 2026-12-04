@@ -66,11 +66,9 @@ Exit codes:
 | 2 | The command line was invalid, including no argument at all. |
 | 3 | The argument is not one of the six tokens. |
 
-There is no 4 here. `tone` checks neither the Emoji Picker extension nor the
-running app, because all it does is write an integer to the
-`com.pulkit.edith.shared` defaults suite and post the same `settingsChanged`
-notification `ed config set` sends. A running picker adopts the new tone on that
-notification and repaints; a closed Edith picks it up when it next starts.
+There is no 4 here. `tone` does not check the Emoji Picker extension, because
+all it does is store the tone in Edith's settings, the same way
+`ed config set` does. A running picker adopts the new tone at once and repaints; a closed Edith picks it up when it next starts.
 
 The command is `ed config set emojiSkinTone <0-5>` with names instead of
 numbers, and the two are interchangeable. The setting's own range check is what

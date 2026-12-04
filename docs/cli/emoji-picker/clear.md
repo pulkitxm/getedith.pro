@@ -43,14 +43,11 @@ $ ed emoji-picker clear
 cleared 3 frequently used emoji
 ```
 
-Behaviour: this writes an empty ledger back to the `emojiUsage` key of the
-`com.pulkit.edith.shared` defaults suite, so the key stays present and simply
-holds no entries; it is not removed the way `ed color clear` removes its
-history. It then posts the same `settingsChanged` notification `ed config set`
-sends. A running picker re-reads the ledger on that notification, so an open
-panel loses its frequently used row straight away rather than at the next
-restart. The post is fire and forget, so the command needs nothing running and
-exits 0 either way.
+Behaviour: this stores an empty ledger under `emojiUsage` in Edith's settings,
+so the key stays present and simply holds no entries; it is not removed the way
+`ed color clear` removes its history. A running picker picks the change up at
+once, so an open panel loses its frequently used row straight away rather than
+at the next restart. The command exits 0 either way.
 
 Clearing an already empty ledger is reported as `cleared 0 frequently used
 emoji` rather than as an error. Nothing else is touched: the catalog is bundled

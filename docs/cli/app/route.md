@@ -28,8 +28,8 @@ ed app route --json
 ```
 
 This reads the selection and does not change it. It does not activate Edith
-or order a window forward. The main window process must be running; without
-it the command exits 4. If that process has not registered a route yet, the
+or order a window forward. Edith must be running; without
+it the command exits 4. If the window has not reported a route yet, the
 command exits 1.
 
 ## Where to go next

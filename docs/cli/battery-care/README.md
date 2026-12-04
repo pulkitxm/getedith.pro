@@ -104,9 +104,7 @@ wattage comes from the adapter details macOS reports.
 
 ## Normal charging always comes back
 
-Pausing charging writes to the Mac's power controller (SMC keys `CHTE` or
-`CH0C`, and `CH0I` or `CHIE` for discharge) through Edith's privileged helper,
-the same helper Lid Awake uses. Normal charging comes back when:
+Pausing charging goes through Edith's helper, the same one Lid Awake uses. Normal charging comes back when:
 
 - you turn the limit off, unplug, or the policy no longer needs a pause;
 - you turn Battery Care off or remove it;

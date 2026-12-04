@@ -32,7 +32,7 @@ here too, so one registration covers both surfaces.
 The easiest way is Settings > Tools in the Edith window. It lists Claude Code,
 Codex, Cursor and VS Code, says whether each one is installed on this Mac and
 whether it is Connected, Not connected, Points at another Edith (the entry runs a
-different `ed`, such as a moved app or a development build) or Settings file
+different `ed`, such as a moved or older copy of Edith) or Settings file
 unreadable (the file is not plain JSON, so Edith leaves it alone). Connect,
 Connect all and Disconnect run the same code as the commands below, and no agent
 command has to be installed. Open it

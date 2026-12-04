@@ -8,7 +8,7 @@ source must remain available with the same sample rate and frame count. Audio
 bytes are never written by these actions.
 
 ```sh
-ed studio audio-markers create fixture.wav session.edithaudio
+ed studio audio-markers create interview.wav session.edithaudio
 ed studio audio-markers show session.edithaudio
 ed studio audio-markers set session.edithaudio --revision <revision> --label Intro --start 0 --end 2
 ed studio audio-markers set session.edithaudio --revision <revision> --label Outro --start 28 --end 30

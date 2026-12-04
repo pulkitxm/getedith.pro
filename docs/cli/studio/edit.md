@@ -59,16 +59,13 @@ rewrite or package media. Media availability is checked when opening or validati
 Registering the same path or a symlink alias again is idempotent. The same project
 identity registered at a different path returns `project_id_conflict`.
 
-The reference index lives in the app's scoped support directory under
-`video-projects/.registry`. Development builds use their own data root and IPC
-namespace. Registration also refreshes the running Studio library.
+Registration also refreshes the running Studio library.
 
 ### Inspect the library
 
 `ed studio edit library [--json]` takes no directory argument. It lists native
 library files and external registered references, deduplicating canonical paths.
-The production app also includes its legacy OpenScreen library; development and
-isolated runs do not. Use `ed studio edit list <directory>` to scan a specific
+It also includes projects from the older OpenScreen library. Use `ed studio edit list <directory>` to scan a specific
 directory instead.
 
 JSON results are an array with `path`, `projectID`, `title` and `registered` for
@@ -110,7 +107,7 @@ The receipt contains `version`, `path`, `projectID`, `revision`, `trashedPath` a
 
 `ed studio edit open <project> [--timeout <seconds>] [--json]` requires this CLI's
 matching Edith app to already be running. It does not launch the app or register
-the project. Use the development app's bundled `ed` for a development slot.
+the project.
 Registration, library inspection and removal work without an open window.
 
 `--timeout` defaults to **30 seconds** and accepts finite values from **1 through

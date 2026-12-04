@@ -61,8 +61,7 @@ Behaviour: `retry` rewrites `downloads.json` when something changed, and posts
 `downloadQueueChanged` either way, so a running Edith picks the work up at once
 rather than waiting for its next look at the file. Retrying
 by number resolves the selected persisted record ID, so identical URLs remain
-independent. The "Edith is not running" note applies here too, on the human
-path only.
+independent.
 
 ## Where to go next
 

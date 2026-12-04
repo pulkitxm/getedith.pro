@@ -1,13 +1,12 @@
 # `ed agent logs`
 
-Prints recent agent lines from the unified log.
+Prints recent lines from the log of Edith's background services.
 
 ```
 ed agent logs [--last 1h] [--json]
 ```
 
-The agent logs to the `com.pulkit.edith.agent` subsystem. `--last` takes any
-window the `log` tool accepts, such as `10m`, `2h` or `1d`. JSON is an array of
+`--last` takes any window the `log` tool accepts, such as `10m`, `2h` or `1d`. JSON is an array of
 lines.
 
 This reads the system log rather than the agent, so it works even when the

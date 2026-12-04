@@ -6,8 +6,8 @@ reaches everything the UI reaches: settings, extensions, permissions, agent
 usage, this Mac's metrics, playback, your calendar, and the machines Edith can
 talk to over SSH.
 
-`ed` and `edith` are one command line under two names. The app ships one `ed`
-executable, while the installer links both names directly to it. Every example
+`ed` and `edith` are one command line under two names, both linked to the copy
+inside Edith.app. Every example
 on this page and everywhere else works with either of them. Pick whichever name
 your shell leaves free.
 
@@ -26,7 +26,7 @@ be running.
 | `ed help <command>` | Show the same detailed help reached through `<command> --help` |
 | `ed guide` | Print the built-in manual, written for agents and humans alike |
 | `ed guide agent` | Print repository instructions that make an automation agent `ed`-aware |
-| `ed guide --json` | Print the complete parser command catalog as JSON |
+| `ed guide --json` | Print the complete command catalog as JSON |
 | `ed schema` | Print the JSON Schema for the configuration document |
 | `ed version` | Print the CLI version, and with `--json` whether the app is running |
 | `ed completions` | The completion group; with no subcommand it runs `install` |
@@ -35,34 +35,27 @@ be running.
 | `ed completions zsh` | Print the zsh completion script on stdout |
 | `ed completions bash` | Print the bash completion script on stdout |
 | `ed completions fish` | Print the fish completion script on stdout |
-| `ed __complete` | Hidden: the candidate generator every completion script calls |
 
 ## Installing and linking
 
-Installing Edith installs the CLI. On launch the menu bar app links `ed` and
-`edith` into `/usr/local/bin` when that directory is writable, and into
-`~/.local/bin` otherwise, and it only redoes the work when the links do not
-already point at the copies inside the bundle.
+Installing Edith installs the CLI. When Edith opens, it links `ed` and `edith`
+into `/usr/local/bin` when that directory is writable, and into `~/.local/bin`
+otherwise. It only redoes the work when the links do not already point at the
+copy inside the app.
 
 The directory rule is the same wherever it is applied: `/usr/local/bin` if the
 current user can write to it, `~/.local/bin` if not. `ed install --directory`
 overrides it and creates the directory when it is missing. `ed uninstall` does
 not take the flag at all, and only ever looks in the default one.
 
-Both installed links point at the bundled `ed` executable. Homebrew creates the
-same pair of aliases without packaging another executable.
-
-Building from source without the app bundle:
+Both links point at the `ed` inside Edith.app. A Homebrew install of Edith
+creates the same two links. To relink by hand, run the copy inside the app:
 
 ```
-make cli
+/Applications/Edith.app/Contents/MacOS/ed install
 ```
 
-That builds `ed` in release configuration, runs
-`.build/release/ed install --directory $HOME/.local/bin`, and then
-`.build/release/ed completions install`. It is the supported way to get a
-working `ed` out of a checkout, and running `install` from the build product
-rather than from a link is the part that matters, for the reason in
+Run it from the app's copy rather than through a link, for the reason in
 [`ed install`](./install.md).
 
 ## Commands
@@ -79,18 +72,17 @@ rather than from a link is the part that matters, for the reason in
 - [`ed completions zsh`](./completions-zsh.md)
 - [`ed completions bash`](./completions-bash.md)
 - [`ed completions fish`](./completions-fish.md)
-- [`ed __complete`](./complete.md)
 
 ## How completion is wired
 
 Completion is dynamic rather than a static word list. Each shell script is a
 thin shim: it hands the words and the cursor position to `ed __complete` and
-prints back whatever comes out, so the candidates are computed by the same
-binary you are running and cannot drift out of date with it.
+prints back whatever comes out, so the candidates always match the `ed` you
+are running.
 
 The path to `ed` is baked into the script when it is generated. The generator
 uses the installed copy in the preferred directory when that is executable,
-otherwise the copy inside the app bundle, otherwise the bare word `ed`, and the
+otherwise the copy inside the app, otherwise the bare word `ed`, and the
 script falls back to `ed` on `PATH` at runtime if the baked path is not
 executable. That is what keeps completion working when the app moves.
 
@@ -103,14 +95,14 @@ What `__complete` offers, in the order it decides:
   subcommand, plus inherited `-h`, `--help` and `--version`.
 - Otherwise the candidates are the subcommand names and aliases at that point, plus every
   configured machine name at the top level, plus the values for whichever
-  positional slot the cursor is in.
+  argument the cursor is in.
 
-The typed slots are what make it useful: machine names where a machine goes,
+The typed arguments are what make it useful: machine names where a machine goes,
 setting keys where a key goes, that setting's allowed values where its value
 goes (`ed config set limitsProvider <TAB>` gives `claude codex cursor grok`, and a boolean
 setting gives `true false`), extension ids, permission ids, shell names, config
 groups, usage ranges, app action names, cleaner category ids, colour formats and
-docker prune targets in their own slots, and `#files` where a local path goes.
+docker prune targets in their own places, and `#files` where a local path goes.
 Matching is a case-sensitive prefix, and duplicates are dropped while the order
 is kept.
 
@@ -138,11 +130,8 @@ $ echo $?
 0
 ```
 
-One caveat worth knowing: the tree `__complete` walks is a hand-maintained
-mirror of the command surface rather than something derived from the parser. A
-new flag completes only once it has been added there too. Tests compare every
-parser command, alias, long and short option, default-subcommand option and typed
-value with the tree in both directions.
+If completion does not offer an option you expect, `ed <command> --help` always
+lists every option.
 
 ## The machine shorthand
 
@@ -155,9 +144,8 @@ ed devbox systemctl status nginx
 ed devbox 'ls -la /srv | head'
 ```
 
-This happens before the parser sees anything. The raw arguments are rewritten
-against the machine list loaded from Edith's own machines file, and the rules
-are short:
+`ed` checks the first word against your machines before anything else, and the
+rules are short:
 
 - A first word starting with `-` is left alone, so `ed --help` and `ed
   --version` behave normally.
@@ -173,8 +161,8 @@ are short:
   it becomes `ed machines show <machine>`.
 
 `ed machines <machine> <subcommand...>` is reshuffled the same way, so the
-machine can come second and read naturally. The rewriter consumes subcommand
-names from the machines subtree until it hits a flag or a word that is not a
+machine can come second and read naturally. `ed` reads subcommand
+names of `ed machines` until it hits a flag or a word that is not a
 subcommand, then puts the machine after them:
 
 | What you type | What actually runs |
@@ -194,9 +182,7 @@ that is a subcommand of `machines` is read as that subcommand. A machine name
 with spaces needs quoting, and quoting is enough: `ed "Devbox" uptime`
 works.
 
-The reserved list comes from the same hand-maintained tree that drives
-completion, not from the parser, so it is the tree that decides which names a
-machine can never take.
+Edith's own command names are reserved, so a machine can never take them.
 
 ## Exit codes
 
@@ -215,26 +201,26 @@ anything that does.
 
 ## Notes and gotchas
 
-- Every command here works with Edith closed. `ed version --json` reports
-  `appRunning` as a fact rather than failing on it, and the rest do not care.
+- None of these commands needs Edith running. `ed version --json` reports
+  `appRunning` as a fact rather than failing on it.
 - Diagnostics go to stderr as `error:` and `hint:` lines, and notes such as
   `note: <directory> is not on PATH` go there too, so stdout stays exactly one
   document you can pipe.
 - Object keys in every JSON document are sorted, indentation is two spaces, and
   a field with no value is present as `null` rather than dropped. `ed install
   --json` always has a `message` key even when nothing went wrong.
-- Run `ed install` from the app's own copy or from a fresh build, never through
-  a link already on your `PATH`, or you will relink `ed` onto itself and break
-  all three names. `make cli` gets this right.
+- Run `ed install` from the app's own copy
+  (`/Applications/Edith.app/Contents/MacOS/ed install`), never through a link
+  already on your `PATH`, or you will relink `ed` onto itself and break both
+  names.
 - `ed uninstall` looks only in the default directory. Links placed with
   `ed install --directory` survive it.
 - `ed install` replaces any symlink at those names, and `ed uninstall` removes
   any symlink at those names, in both cases without asking where it points. A
   regular file with one of those names is never touched.
-- The menu bar app relinks the CLI on launch when the links are wrong, and
-  rewrites the completion scripts when `completionsAutoRefresh` is set and the
-  script it wrote is stale. It does both on a background queue, and neither ever
-  overwrites a regular file: relinking only ever replaces a symlink, and the
+- Edith relinks the CLI when it opens and the links are wrong, and rewrites the
+  completion scripts when `completionsAutoRefresh` is set and the script it
+  wrote is stale. Neither ever overwrites a regular file: relinking only ever replaces a symlink, and the
   refresh only rewrites a script that already contains `__complete`.
 - `ed completions install` edits `~/.zshrc` and `~/.bashrc`, inside a marked
   block it can find again. Removing the block by hand is enough to undo it.

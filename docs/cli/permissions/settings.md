@@ -22,9 +22,8 @@ destination and exits 4 with its first-use explanation.
 }
 ```
 
-The command exits 0 only after macOS accepts the Settings URL. It does not need
-the Edith menu bar helper because opening a settings pane belongs to the local
-Mac where `ed` is running.
+The command exits 0 only after macOS accepts the Settings URL. The same panes
+open from **Settings > Permissions** in Edith.
 
 ## Examples
 

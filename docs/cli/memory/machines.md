@@ -43,8 +43,8 @@ The tiers:
 | `apple-metal` | macOS on Apple silicon | Containers cannot reach the GPU, so model services run on the host and containers reach them over the host address. |
 | `cpu-only` | anything else | Slow, and it boots. Degraded loudly rather than refused. |
 
-`cpu-only` working is the point rather than an afterthought: it is what most people
-trying this repo will land on, and a stack that needs a GPU to start gets one run.
+`cpu-only` working is the point rather than an afterthought: it is what most Macs
+and servers without a GPU will land on, and a stack that needs a GPU to start gets one run.
 
 `ed memory machines plan` proposes the placement before anything is touched: one
 machine holds the core, the machine with the most VRAM holds the models, workers run

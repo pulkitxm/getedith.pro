@@ -30,8 +30,7 @@ privileged helper and clears the DNS cache when Clear the DNS cache after
 writing is on. The helper needs a one-time approval in System Settings >
 General > Login Items & Extensions; `approve` starts it. The line that maps
 `localhost` to `127.0.0.1` and the other entries macOS needs can never be
-turned off, changed or deleted. Nothing is written while Edith runs for
-background testing.
+turned off, changed or deleted.
 
 Environment writes change only the block between
 `# >>> Edith managed environment >>>` and `# <<< Edith managed environment <<<`
@@ -45,8 +44,8 @@ keep a backup of the previous file.
   (`id`, `line`, `enabled`, `address`, `family`, `hosts`, `comment`, `group`,
   `profile`, `system`), `groups` (`id`, `title`, `profile`, `entries`,
   `enabled`), `profiles` (`id`, `name`, `entries`, `present`, `active`),
-  `unknownLines`, `warnings`, `writer` (`ready`, `needsApproval` or
-  `unavailable`) and `backgroundTesting`.
+  `unknownLines`, `warnings`, and `writer` (`ready`, `needsApproval` or
+  `unavailable`).
 - `toggle` takes `entry` (an id from `list`) or `host` (a host name on one
   line) and an optional `enabled`; without `enabled` the entry flips. Turning
   an entry off comments it out.

@@ -1,6 +1,6 @@
 # `ed crew close-right`
 
-Closes Agents tabs to the right of one tab, after a preview.
+Closes Crew tabs to the right of one tab, after a preview.
 
 [`ed crew`](./README.md)
 

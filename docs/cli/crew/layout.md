@@ -1,6 +1,6 @@
 # `ed crew layout`
 
-Lists the tabs, saved layouts, and agent terminals in the open Edith window.
+Lists the Crew tabs, saved layouts, and agent terminals in the open Edith window.
 
 [`ed crew`](./README.md)
 

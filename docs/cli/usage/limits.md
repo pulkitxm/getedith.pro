@@ -10,7 +10,7 @@ ed usage limits [--refresh] [--json]
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `--refresh` | flag | off | Ask the background agent to poll providers again and wait up to 20 seconds before reading the file. Fails when Edith's background services is not running |
+| `--refresh` | flag | off | Ask the background agent to poll providers again and wait up to 20 seconds before reading the file. Fails when Edith's background services do not answer |
 | `--json` | flag | off | Emit JSON on stdout |
 
 ## `--json` shape

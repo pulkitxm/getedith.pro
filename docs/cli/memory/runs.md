@@ -46,13 +46,10 @@ $ ed memory runs --limit 1
 ```
 
 Behaviour: read-only. Memory runs the pipeline once a night at
-`COMPANION_REFLECT_AT` (02:00 by default) in the backend's local time, or
-continuously every `COMPANION_SCHEDULE_EVERY_SECONDS` when that testing
-override is at least 30 seconds. Missing connector tokens and a missing
+`COMPANION_REFLECT_AT` (02:00 by default) in the backend's local time. Missing connector tokens and a missing
 reasoning provider are successful skipped steps. Other failed steps set the
-run's `ok` false and gain a `!` suffix in human output. The backend stores step
-details, but this CLI command intentionally emits only each step's `name` and
-`ok`. `POST /v1/nightly/run` triggers one manually.
+run's `ok` false and gain a `!` suffix in human output. Each step reports its
+`name` and `ok`. To start a run now, use [`ed memory nightly`](./nightly.md).
 
 ## Where to go next
 

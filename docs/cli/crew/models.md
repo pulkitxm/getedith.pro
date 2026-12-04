@@ -1,6 +1,6 @@
 # `ed crew models`
 
-Lists the models, effort levels and fast mode each agent kind offers when Edith
+Lists the models, effort levels and fast mode each agent kind offers when Crew
 starts it.
 
 ```

@@ -68,7 +68,7 @@ Exit codes:
 | 0 | The state printed or the change was saved. |
 | 2 | The command line was wrong: a button outside 3 to 32, an unknown modifier, motion or action, a duplicate input, binding options outside `set`, or `remove` with no id. |
 | 3 | `remove` named a binding that does not exist. |
-| 4 | The Bifrost extension is off or Edith is not running. |
+| 4 | The Bifrost extension is off. |
 
 ## Where to go next
 

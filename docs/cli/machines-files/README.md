@@ -6,15 +6,14 @@ copy, move, rename, trash, search and duplicate operations the app's Files pane
 runs. Reach for it when you want to look at or rearrange something on another
 box without opening a shell there, and when you want the result in JSON.
 
-Directory listing and creation use the same EdithKit execution layer as the
-Files pane. The CLI and app therefore resolve home directories, parse entries,
-filter hidden files, create parents, and report transport failures from one
-operation contract.
+Listing and creating folders behave exactly as they do in the Files pane: home
+directories, hidden files, missing parents and connection failures are handled
+the same way in both.
 
 Everything here except `undo` is a native remote command sent over the SSH
 connection Edith already holds. macOS and Linux use POSIX tools, while Windows
 uses encoded PowerShell commands and Windows paths such as
-`C:\Users\Pulkit\Documents`. Nothing is installed on the machine and Edith does
+`C:\Users\alex\Documents`. Nothing is installed on the machine and Edith does
 not have to be running. Undo is the exception because the history it reverses
 lives in the running app.
 
@@ -105,15 +104,13 @@ to `ed machines exec`.
 | 1 | The machine ran the command and it failed: a `cp`, `mv`, `mkdir` or `rm` the account is not allowed to make, a `rename` onto a name already taken, a `duplicate` that could not be written, a `get` or `put` that failed its checks, an `ls` that could read nothing. Also the local refusals: fewer than two paths for `cp` or `mv`, no path for `rm`, a slash in a `rename` name. |
 | 2 | `--limit` of zero or less on `search`. Also any parse failure: an unknown flag, a missing positional, a `--limit` that is not a number. |
 | 3 | No machine matches the name, more than one does, or no machines are configured at all. Also `put` when there is no local file at the path given. |
-| 4 | The machine could not be reached, or the SSH transport failed part way through a command. Also all three ways `undo` gives up: Edith's main window closed, no pane with anything to undo, or no reply in 20 seconds. |
+| 4 | The machine could not be reached, or the SSH transport failed part way through a command. Also `undo` when no open Files window for the machine has anything to undo. |
 
 ## Notes and gotchas
 
-Nothing in this group needs Edith running except `undo`, which wants the main
-window rather than the menu bar helper and refuses when it is closed, because
-the history it reverses died with it. The rest go straight down the ControlMaster
-socket the app and `ed` share, so they work with Edith closed and they reuse an
-open connection when it is there.
+`undo` needs an open Files window for the machine, because the history it
+reverses lives there. The rest use the SSH connection the app and `ed` share,
+and reuse an open connection when it is there.
 
 Nothing here tells a running Edith what changed. A Files pane showing the
 directory you just rearranged from the command line keeps showing the old

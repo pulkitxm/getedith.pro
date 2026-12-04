@@ -13,11 +13,9 @@ load, against Apple Color Emoji on this Mac, so what `ed emoji-picker ls` prints
 never the whole file and is not the same on every macOS version. See the notes
 below for why that matters.
 
-`ed emoji-picker pick` and `ed emoji-picker insert` ask the running menu bar app to do
+`ed emoji-picker pick` and `ed emoji-picker insert` ask the running app to do
 something on the desktop, so both need the Emoji Picker extension on and Edith
-running. `ls`, `tone` and `clear` are pure reads and writes against the shared
-defaults suite (`com.pulkit.edith.shared`) and work with Edith closed and the
-extension off. `ed emoji-picker` with nothing after it is `ed emoji-picker ls`.
+running. `ls`, `tone` and `clear` only read and write Edith's settings. `ed emoji-picker` with nothing after it is `ed emoji-picker ls`.
 
 ## At a glance
 
@@ -48,7 +46,7 @@ extension off. `ed emoji-picker` with nothing after it is `ed emoji-picker ls`.
 | 0 | The picker request was sent, the listing printed, the helper acknowledged an emoji insertion, the tone was written, or the ledger was cleared. Also an empty listing, and help. |
 | 2 | `--limit` was negative (`--limit cannot be negative`), or the command line was wrong in ArgumentParser's own terms: an unknown flag, `--search`, `--group` or `--limit` with no value, a `--limit` value that is not an integer, or `insert` and `tone` with no argument at all. |
 | 3 | Nothing in the catalog matches the argument to `insert`, `tone` was given something other than the six tone tokens, or `--group` named a category that does not exist. |
-| 4 | `pick` or `insert` found the Emoji Picker extension off, Edith's menu bar app closed, the helper did not answer, or Accessibility prevented insertion. |
+| 4 | `pick` or `insert` found the Emoji Picker extension off, the helper did not answer, or Accessibility prevented insertion. |
 
 Nothing in this group exits 1. The two commands that reach the desktop are the
 only ones that can exit 4, and the three that only touch defaults never do:
@@ -95,11 +93,9 @@ hint: categories: smileys-emotion, people-body, animals-nature, food-drink, trav
   have the five toned variants. If any one of those five does not render, the
   emoji keeps its place in the list but loses all five, and its `skinTones`
   array in `--json` comes back empty. An emoji with no tone support at all is
-  unaffected by the default tone: `character(tone:)` falls back to the base
-  character, so setting a dark default tone changes 👋 and leaves 🚀 alone.
-- **The frequency ledger is a stored value, not a setting.** It lives at the
-  `emojiUsage` key of the `com.pulkit.edith.shared` defaults suite as a
-  JSON-encoded list of `{character, count, lastUsedAt}`. So
+  unaffected by the default tone: it keeps its base character, so setting a dark default tone changes 👋 and leaves 🚀 alone.
+- **The frequency ledger is a stored value, not a setting.** It is stored in
+  Edith's settings under `emojiUsage` as a JSON-encoded list of `{character, count, lastUsedAt}`. So
   `ed config ls --group emojiPicker` lists the seven `emojiPicker` settings and never the
   ledger, `ed config unset` has nothing to unset here, and neither
   `ed config export` nor Edith's settings backup carries your habits to another
@@ -147,11 +143,10 @@ hint: categories: smileys-emotion, people-body, animals-nature, food-drink, trav
   is `ed config set emojiSkinTone 5` with a name in front of the number, and the
   setting is an integer 0 through 5, so `ed config set emojiSkinTone 9` is
   rejected by the config catalog's own range check.
-- **Both writes post `settingsChanged`.** A running picker re-reads its ledger
-  and its tone on that notification, so `ed emoji-picker clear` empties the frequently
-  used row of an open panel straight away, and `ed emoji-picker tone medium` repaints
-  it. The post is fire and forget, so neither command fails when nothing is
-  listening.
+- **Both writes reach a running picker at once.** `ed emoji-picker clear`
+  empties the frequently used row of an open panel straight away, and
+  `ed emoji-picker tone medium` repaints it. Neither command fails when Edith
+  is closed.
 - **Typing is synthetic key events.** `insert` hands the character to the app,
   which posts a key down and a key up carrying the Unicode string to the session
   event tap. That means Edith wants Accessibility. If the grant is missing,

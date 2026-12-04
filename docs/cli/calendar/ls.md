@@ -96,26 +96,8 @@ Nothing is written. `ls` sends a typed date window to the app, which reads
 EventKit for that request. The UI and CLI share the same 120-day bound, sorting
 and deduplication. A CLI read does not widen or replace the UI's current page.
 
-The app must be running. `ed` checks for the menu bar helper before it posts
-anything, so a closed app fails immediately rather than after a timeout:
-
-```
-$ ed calendar ls
-error: reading the calendar needs the Edith menu bar app to be running
-hint: start Edith, then retry
-```
-
-With the app running, `ed` posts `requestCalendarEvents` on the app's own
-notification bus and waits up to 4 seconds for `calendarEvents` to come back.
-After one second of waiting it prints `waiting for Edith to answer...` on
-stderr, once. Silence past the deadline is diagnosed rather than reported as a
-bare timeout, in this order: the app stopped running, the Calendar extension is
-off, macOS has not granted calendar access, and only then "Edith did not answer
-for the calendar in time" with a hint that the running app may predate this
-command. Every one of those exits 4.
-
-The app can also answer with a refusal instead of events, and those get their
-own wording:
+You do not need to open Edith first: `ed` starts it in the background when
+needed. Edith answers with the events, or with a refusal that says what to fix:
 
 ```
 $ ed calendar ls
@@ -128,7 +110,9 @@ hint: run `ed permissions request calendar`
 ```
 
 Both exit 4. The second one is what you get when the grant is missing, denied,
-or write-only: the app answers only when EventKit reports full access.
+or write-only: Edith answers only with full calendar access. If macOS refuses
+the read itself, the error is `macOS did not let Edith read the calendar`; run
+the command again, and reopen Edith if it keeps failing.
 
 `--days` is checked before anything is posted, so a bad value costs no round
 trip. You have to write `--days=-1` to reach the negative-value check because

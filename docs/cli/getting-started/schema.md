@@ -6,8 +6,7 @@ Prints the JSON Schema for the whole configuration document.
 ed schema
 ```
 
-It declares no options of its own. `--help` and `--version` come from the
-argument parser. There is no `--json` flag because the output is already a JSON
+It declares no options of its own. `--help` and `--version` work as on every command. There is no `--json` flag because the output is already a JSON
 document, always pretty printed with two-space indentation and sorted object
 keys.
 

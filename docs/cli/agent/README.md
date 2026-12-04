@@ -1,12 +1,9 @@
 # `ed agent`
 
-`ed agent` inspects Edith's app-owned background services and job queue. They
-run in the same process as the window, menu bar, and downloaded extension
-engines. Jobs and subscriptions belong to this Edith installation.
+`ed agent` inspects Edith's background services and job queue.
 
 Closing the window keeps enabled background work running. Quitting the whole
-app stops it. The production app's Login Item controls whether Edith starts at
-login; there is no separate background-agent LaunchAgent to register.
+app stops it. Edith's Login Item controls whether Edith starts at login.
 
 Every job declares a trigger, an ambient cadence that runs with no window open,
 a live cadence that applies while something is subscribed to its topic, and a

@@ -45,7 +45,7 @@ Three properties worth noticing:
   slightly worse at boundary-straddling thoughts.
 - **Characters, not tokens.** 1600 characters is roughly 250 to 400 English
   words. A rough token estimate (characters divided by 4) is stored per
-  chunk but nothing uses it yet.
+  chunk for reference.
 
 ## Step two: what an embedding is
 

@@ -5,9 +5,8 @@ this Mac right now, and a way to quit any of it, one app at a time or
 everything at once. Reach for it when you want the list without opening a
 window, or when a script needs a quiet desktop before something noisy runs.
 
-Listing and quit planning read the process table directly and need nothing.
-Applying a quit needs `--yes` and the Edith menu bar helper because confirmed
-execution stays in the same app-owned path as the Running Apps page.
+Applying a quit needs `--yes`. Edith does the quitting, the same way the
+**Running Apps** page does.
 
 ## At a glance
 
@@ -29,7 +28,7 @@ execution stays in the same app-owned path as the Running Apps page.
 | 1 | `ed running-apps quit` was given neither an app name nor `--all`, was given both, or named a protected app. |
 | 2 | The command line was wrong in the ordinary way: an unknown flag, a second positional argument, or a value the parser could not read. |
 | 3 | The named app is not running, or the name is a prefix that matches more than one running app. |
-| 4 | A confirmed `ed running-apps quit --yes` could not reach the Edith menu bar app or the app did not acknowledge it. Previews do not need Edith. |
+| 4 | Edith did not acknowledge a confirmed `ed running-apps quit --yes`. |
 
 `ed running-apps ls` only ever exits 0 or 2. Code 1 is otherwise the catch-all for an
 unexpected error escaping either command, and nothing on the listing path throws
@@ -51,13 +50,11 @@ one.
 - The two argument errors on `quit` exit 1 rather than 2 even though they read
   like usage errors. Gate on 1 as well as 2 if you are distinguishing a bad
   command line from a real failure.
-- Name resolution and exact target planning happen before the helper check.
-  Missing and ambiguous targets remain diagnosable while Edith is closed.
 - Every quit without `--yes` is a free preview. It names the exact targets,
-  changes nothing, and works while Edith is closed.
-- The confirmed command sends the exact PIDs in the plan. The helper does not
-  recompute `--all`, so an app launched after planning cannot be included.
-- Confirmed commands wait for a correlated helper reply. Exit 0 means Edith
+  and changes nothing.
+- The confirmed command quits exactly the apps in the plan. `--all` is not
+  worked out again, so an app launched after planning cannot be included.
+- Confirmed commands wait for Edith to confirm. Exit 0 means Edith
   received the exact plan and reports how many termination requests macOS
   accepted. It does not mean each process has finished closing.
 - An empty app name matches every app rather than none, because the empty string
@@ -70,11 +67,9 @@ one.
   cleanly. Array order is insertion order, which for `ls` is the name order the
   table shows.
 - Both commands see only apps with a Dock presence. Menu bar agents, helpers and
-  daemons are invisible to `ls` and unreachable by `quit`, which is also why
-  `ed running-apps quit --all` never touches the menu bar helper it is talking to.
-- The UI path and CLI path funnel through the same running-app operation center,
-  including resource sampling, protected targets and quit execution. The UI
-  quits from the main window process and `ed` asks the menu bar helper.
+  daemons are invisible to `ls` and unreachable by `quit`.
+- The Running Apps page and `ed` share the same list, resource sampling,
+  protected apps and quitting.
 - The UI asks before it acts, with a confirmation dialog naming the app or the
   count. `--yes` is the command line equivalent for both named and all-app
   quits.

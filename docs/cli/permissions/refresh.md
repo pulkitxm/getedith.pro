@@ -1,7 +1,7 @@
 # `ed permissions refresh`
 
-Ask the running app to re-read the real TCC state, then print the refreshed
-mirror. Run it when you suspect what `ls` showed you is stale.
+Ask the running app to check every permission again, then print what it
+found. Run it when you suspect what `ls` showed you is stale.
 
 ```
 ed permissions refresh [--json]
@@ -60,7 +60,7 @@ ed permissions refresh --json | jq -r '.[] | select(.blocksEnabledExtension) | .
 
 ## Behaviour
 
-It requires the menu bar app, posts one refresh notification, sleeps 1200 ms,
+It posts one refresh notification, sleeps 1200 ms,
 and prints what the mirror says then. The sleep is fixed rather than a reply it
 waits on, so a machine under load can print a mirror the app is still mid-way
 through updating; running it twice costs nothing.
@@ -85,15 +85,7 @@ bluetooth        no
 automation       no
 ```
 
-With Edith closed:
-
-```
-$ ed permissions refresh
-error: refreshing permissions needs the Edith menu bar app to be running
-hint: start Edith, then retry
-```
-
-Refreshing makes the menu bar helper rewrite any of its six mirror settings the
+Refreshing makes Edith rewrite any of its six permission settings the
 real state has moved under, `calendar` excepted for the reason given above, so
 it is the one command here that leaves stored state changed, and what it changes
 is only Edith's record of what macOS had already decided.

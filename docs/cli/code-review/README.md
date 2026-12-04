@@ -40,7 +40,7 @@ launch.
 ```sh
 ed code-review projects --json
 ed code-review projects --machine build --json
-ed code-review worktrees /srv/edith --machine build --json
+ed code-review worktrees /srv/storefront --machine build --json
 ```
 
 A machine that is asleep or unreachable exits 4 before discovery. An unknown
@@ -62,11 +62,11 @@ output. `--cmux` asks cmux to create a workspace instead. It does not create or
 control a tab in Edith's native Code Review page.
 
 ```sh
-ed code-review open ~/code/edith
-ed code-review open ~/code/edith --theme tokyo-night --appearance light
-ed code-review launch ~/code/edith
-ed code-review launch ~/code/edith --cmux
-ed code-review launch /srv/edith --machine build --theme gruvbox
+ed code-review open ~/code/storefront
+ed code-review open ~/code/storefront --theme tokyo-night --appearance light
+ed code-review launch ~/code/storefront
+ed code-review launch ~/code/storefront --cmux
+ed code-review launch /srv/storefront --machine build --theme gruvbox
 ```
 
 Both commands accept these options:
@@ -92,8 +92,7 @@ and prints the cmux-targeted Quinjet command without asking cmux to run it.
 
 ## Native sessions
 
-Native session commands use bounded request and reply IPC with the running main
-app. The Code Review extension must be enabled and its page must be open. Run
+These commands need the Code Review extension enabled and its page open. Run
 `ed app reveal codeReview` before using them. A silent or older app exits 4 instead
 of waiting indefinitely.
 
@@ -107,7 +106,7 @@ ed code-review status
 ed code-review new
 ed code-review focus 2
 ed code-review restart 2
-ed code-review switch 2 ~/code/edith-native-sessions
+ed code-review switch 2 ~/code/storefront-checkout
 ed code-review close 2
 ed code-review close 2 --yes
 ```

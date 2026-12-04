@@ -1,6 +1,6 @@
 # `ed crew layout apply`
 
-Applies a built-in arrangement or a saved layout to one tab.
+Applies a built-in arrangement or a saved layout to one Crew tab.
 
 [`ed crew`](./README.md)
 

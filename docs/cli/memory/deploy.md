@@ -29,21 +29,19 @@ when the local host is the recommended candidate.
 Examples:
 
 ```
-$ ed memory deploy "Devbox Wired"
-Memory running on Devbox Wired, cpu, reached on port 4820
+$ ed memory deploy "Build Server"
+Memory running on Build Server, cpu, reached on port 4820
 
-$ ed memory deploy "Devbox Wired" --adopt
-Memory running on Devbox Wired, cpu, reached on port 4820
+$ ed memory deploy "Build Server" --adopt
+Memory running on Build Server, cpu, reached on port 4820
 ```
 
 A machine that cannot run it yet is refused with the reason and the fix, so
 nothing half-starts. The tier is derived from the Mac processor: Apple silicon
 uses the Apple Metal overlay and Intel uses CPU.
 
-Deploying creates the directory and streams the Memory source tarball that
-ships inside the Memory package into it on every deploy. A build without that
-tarball keeps an existing destination that already contains `Cargo.toml`, and
-otherwise fails before Compose starts. Compose runs through the runtime detected
+Deploying creates the directory and copies the Memory stack into it on every
+deploy. Compose runs through the runtime detected
 on the host: `podman compose` on Podman, `docker compose` on Docker and Colima.
 
 The CLI then overwrites its carried Compose files and Dockerfile, writes `.env`

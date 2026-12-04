@@ -63,7 +63,7 @@ prompt") tells the model who it is: a thoughtful confidant who knows one
 person through their own notes, voice memos and records, replying in plain
 prose. And the last 12 messages of the current conversation are included, so
 "what about the week before?" makes sense as a follow-up. Older messages
-simply fall off; there is no summarising of long conversations yet.
+simply fall off; long conversations are not summarised.
 
 ## Step three: ask versus chat
 

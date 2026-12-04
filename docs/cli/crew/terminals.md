@@ -1,6 +1,6 @@
-# Terminals in agent tabs
+# Terminals in Crew tabs
 
-Every tab on the Agents page can carry its own terminals. They open in a panel
+Every tab on the Crew page can carry its own terminals. They open in a panel
 that floats over the bottom of the tab, so the agents underneath keep their
 size and never reflow, and the panel can be dragged up to cover the whole tab.
 

@@ -59,7 +59,6 @@ set. A folder that never changes keeps waiting.
 ```json
 {
   "actsAt": "2027-01-15T08:30:00Z",
-  "backgroundTesting": false,
   "detail": "At 08:30, in 30 min",
   "holdingAwake": false,
   "keepAwakeBlocks": false,
@@ -130,6 +129,3 @@ changes stops it, the timer ends as `failed` and `message` says why.
 
 `query` matches part of the name or the exact process ID. At most 500 are
 listed.
-
-While Edith runs for background testing, timers count down and warn as usual,
-but the action is never run and the timer ends as `skipped`.

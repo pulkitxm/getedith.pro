@@ -132,9 +132,8 @@ changing its mind.
 ## The nightly run itself
 
 A scheduler starts with the server and fires once a day at
-`COMPANION_REFLECT_AT`, default 02:00 in the server's local timezone (a
-seconds-based interval override exists for testing, and the schedule is read
-once at boot, so changing it needs a restart). The steps run in dependency
+`COMPANION_REFLECT_AT`, default 02:00 in the server's local timezone (the schedule is read once at
+boot, so changing it needs a restart). The steps run in dependency
 order: sync GitHub, sync Notion, index, rescore baselines, extract claims,
 resolve entities, extract temporal facts, corroborate, track commitments,
 score calibration, reflect, resolve due predictions, form hypotheses, rewrite

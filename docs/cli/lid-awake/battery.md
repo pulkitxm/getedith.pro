@@ -1,6 +1,8 @@
 # `ed lid-awake battery`
 
-Sets the low-battery percentage below which an active Lid Awake session pauses.
+Sets the battery floor: the percentage below which an active Lid Awake session
+pauses while the Mac runs on battery. The floor is always on. It defaults to 20
+percent and cannot go below 10 percent.
 
 ```
 ed lid-awake battery <threshold> [--json]
@@ -8,20 +10,18 @@ ed lid-awake battery <threshold> [--json]
 
 | Name | Type / values | Default | What it does |
 | --- | --- | --- | --- |
-| `<threshold>` | integer `1` through `100`, or `off`, `none`, `disabled` | required | Set the pause threshold, or store 0 to disable the policy. |
+| `<threshold>` | integer `10` through `100` | required | Set the battery floor. |
 | `--json` | flag | off | Emit the stored threshold as JSON. |
 
-The off spellings are case-insensitive. A number outside 1 through 100, a
-fraction or other text exits 1 without changing the stored value.
+A number outside 10 through 100, a fraction or other text exits 1 without
+changing the stored value.
 
 ```
 ed lid-awake battery 20
-ed lid-awake battery off
-ed lid-awake battery disabled --json
+ed lid-awake battery 30 --json
 ```
 
-Human output is `battery auto-pause = 20%` or `battery auto-pause = off`. JSON
-contains only the stored integer:
+Human output is `battery floor = 20%`. JSON contains only the stored integer:
 
 ```json
 {
@@ -29,12 +29,11 @@ contains only the stored integer:
 }
 ```
 
-This is a preference write, so it works with Edith closed and posts
-`settingsChanged` for a running app. It does not start or stop Lid Awake by
+This is a preference write, and a running Edith picks it up at once. It does not start or stop Lid Awake by
 itself. While running on battery, the engine pauses below the threshold and
 retains `requestedActive: true`; after AC power is connected and the battery is
-at least five percentage points above the threshold, it resumes. Setting the
-threshold to off resumes a session that is currently battery-paused.
+at least five percentage points above the threshold, it resumes. Starting Lid
+Awake on battery below the floor is refused until the Mac is plugged in.
 
 ## Where to go next
 

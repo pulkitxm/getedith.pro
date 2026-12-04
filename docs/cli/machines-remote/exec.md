@@ -1,4 +1,4 @@
-# `ed machines exec`
+# Run commands on remote machines with `ed machines exec`
 
 Runs one command on one machine and gets out of the way. Both output streams
 stay separate, the remote exit code becomes yours, and the only byte `ed` adds

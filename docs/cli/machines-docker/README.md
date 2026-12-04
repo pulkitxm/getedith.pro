@@ -8,8 +8,7 @@ operations the app's Docker window performs. Pause and unpause share one
 execution path across both interfaces, including target validation and timeout.
 
 Nothing is installed on the far side and nothing is proxied through the Edith
-app: this is `/usr/bin/ssh` over the ControlMaster socket the app shares, so
-these commands work with Edith closed. What they need is docker on the machine
+app: this is `/usr/bin/ssh` over the connection the app shares. What they need is docker on the machine
 and a user who can reach its socket.
 
 The same commands work on Windows when Docker Desktop or Docker Engine is

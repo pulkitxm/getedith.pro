@@ -1,11 +1,8 @@
 # `ed permissions`
 
-macOS hands privacy grants to an application bundle, not to a process, so the
-ten permissions Edith uses belong to the Edith app and never to `ed`. A command
-line process cannot read another bundle's TCC state, and it must not try. `ed`
-therefore reports the mirror the app writes into the shared defaults suite every
-time it re-reads the real state, and hands anything that needs a live system
-prompt back to the app.
+macOS grants privacy permissions to the Edith app, not to `ed`, so `ed` reports
+what Edith last saw. `ed permissions refresh` asks Edith to check again, and
+anything that needs a macOS prompt is handed to the app.
 
 Reach for this group when an extension is on but doing nothing:
 `ed permissions ls --attention` names the grant that is holding it up, in one
@@ -17,7 +14,7 @@ line, without you opening System Settings to find out.
 | --- | --- |
 | `ed permissions ls` | Print every permission with its mirrored state, whether it blocks an enabled extension, and which enabled extensions use it |
 | `ed permissions request <permission>` | Ask the running app to raise the macOS prompt for one permission, wait, then report whether the grant landed |
-| `ed permissions refresh` | Ask the running app to re-read the real TCC state, then print the refreshed mirror |
+| `ed permissions refresh` | Ask the running app to check every permission again, then print the result |
 | `ed permissions settings <permission>` | Open the matching System Settings pane without requesting or relaunching anything |
 
 `ls` is the default subcommand, so a bare `ed permissions` prints the table.
@@ -49,28 +46,29 @@ describe those grants differently. `applicationAudio`, `bluetooth` and
 `automation` are the exception: the pane prefers their first-use explanation,
 which is the same sentence `request` prints as its hint when it refuses them.
 
-How each one is observed, and what asking for it actually does:
+What each permission is stored as, and what asking for it does:
 
-| Id | Mirror setting | How the app observes the real state | What `request` makes the app do |
-| --- | --- | --- | --- |
-| `calendar` | `permCalendarGranted` | the event store's own authorisation status | ask `EKEventStore` for full access to events, and open the Calendars pane |
-| `notifications` | `permNotificationsGranted` | `UNUserNotificationCenter`, counting authorised and provisional as granted | request alert and sound authorisation, and open the Notifications pane |
-| `accessibility` | `permAccessibilityGranted` | `AXIsProcessTrusted()` | raise the trusted-process prompt, and open the Accessibility pane |
-| `inputMonitoring` | `permInputMonitoringGranted` | `CGPreflightListenEventAccess()` | `CGRequestListenEventAccess()`, and open the Input Monitoring pane |
-| `fullDisk` | `permFullDiskGranted` | try to open `~/Library/Application Support/com.apple.TCC/TCC.db` for reading | open the Full Disk Access pane, because macOS offers no prompt for it |
-| `screenRecording` | `permScreenRecordingGranted` | `CGPreflightScreenCaptureAccess()` | `CGRequestScreenCaptureAccess()`, and open the Screen Recording pane |
-| `applicationAudio` | none | not observed | refused, exit 4; `settings` opens the Screen & System Audio Recording pane |
-| `camera` | `permCameraGranted` | `AVCaptureDevice` video authorisation | ask `AVCaptureDevice` when the state is undetermined, open the Camera pane otherwise |
-| `bluetooth` | none | not observed | refused, exit 4; `settings` can still open its privacy pane |
-| `automation` | none | not observed | refused, exit 4 |
+| Id | Setting | What `request` does |
+| --- | --- | --- |
+| `calendar` | `permCalendarGranted` | asks for full access to events, and opens the Calendars pane |
+| `notifications` | `permNotificationsGranted` | asks to show alerts and play sounds, and opens the Notifications pane |
+| `accessibility` | `permAccessibilityGranted` | shows the Accessibility prompt, and opens the Accessibility pane |
+| `inputMonitoring` | `permInputMonitoringGranted` | shows the Input Monitoring prompt, and opens its pane |
+| `fullDisk` | `permFullDiskGranted` | opens the Full Disk Access pane, because macOS offers no prompt for it |
+| `screenRecording` | `permScreenRecordingGranted` | shows the Screen Recording prompt, and opens its pane |
+| `applicationAudio` | none | refused, exit 4; `settings` opens the Screen & System Audio Recording pane |
+| `camera` | `permCameraGranted` | asks for the camera when you have not answered yet, and opens the Camera pane otherwise |
+| `bluetooth` | none | refused, exit 4; `settings` can still open its privacy pane |
+| `automation` | none | refused, exit 4 |
 
-`calendar` is the odd one out in that table. Its mirror is written by the main
-Edith window rather than by the menu bar helper, and the helper is what answers
-`request` and `refresh`, so with only the menu bar running the calendar row
-keeps whatever the window last stored. The prompt still comes up; the mirror
-catches up the next time the window is open. The other six move under a refresh.
+Notifications count as granted when they are allowed or delivered quietly.
 
-`applicationAudio`, `bluetooth` and `automation` have no mirror setting because
+`calendar` is the odd one out in that table. Its row is updated by the Edith
+window, so with only the menu bar running it keeps whatever the window last
+stored. The prompt still comes up; the row catches up the next time the window
+is open. The other six move under a refresh.
+
+`applicationAudio`, `bluetooth` and `automation` have no setting because
 macOS grants them the first time the code that needs them runs, and there is no
 ahead-of-time prompt to raise. They therefore report `granted` as `false` for as
 long as they exist, which is a statement about what Edith knows rather than
@@ -100,17 +98,20 @@ Permissions pane opens with, and is writable.
 | 0 | Any successful run, including a `request` whose grant did not land inside the wait |
 | 2 | An unknown flag, or `ed permissions request` with no permission named |
 | 3 | `ed permissions request <permission>` where the id is not one of the ten, with the full list as the hint |
-| 4 | `ed permissions request applicationAudio`, `bluetooth` or `automation`; `permissions settings automation`; `request` or `refresh` while the Edith menu bar app is closed |
+| 4 | `ed permissions request applicationAudio`, `bluetooth` or `automation`; `permissions settings automation` |
 
 `ed permissions ls` has no failure path and always exits 0.
 
 ## Notes and gotchas
 
-- Nothing in this group reads the real TCC database. `ls` reads the mirror,
-  `refresh` asks the app to update the mirror, `request` asks the app to raise a
-  prompt. The grants belong to the Edith bundle, and a mirror is the only honest
-  thing a separate process can report.
-- On a Mac where Edith has never run, every mirror key is missing and therefore
+- `ls` reads what Edith last saw, `refresh` asks Edith to check again, and
+  `request` asks Edith to show a prompt. The permissions belong to the Edith
+  app, so this is the most `ed` can honestly report.
+- If a permission stays off after you allow it, quit Edith completely, reset the
+  permission in Terminal and allow it again when Edith asks. For Screen
+  Recording, run `tccutil reset ScreenCapture com.pulkit.edith`, then
+  `ed app relaunch --yes`.
+- On a Mac where Edith has never run, every setting is missing and therefore
   reads false, so `ls` reports nothing as granted. `appRunning: false` in the
   same document is what distinguishes that from a real answer.
 - `--attention` looks at `requiredBy` only. A missing permission that is merely

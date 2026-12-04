@@ -15,3 +15,5 @@ A bare `ed attention focus` runs `status`.
 
 - [`ed attention`](../README.md)
 - [`ed attention summary`](../summary.md)
+- [`ed attention breaks`](../breaks/README.md)
+- [`ed attention rules`](../rules/README.md)

@@ -6,12 +6,11 @@ representations you ask for. Reach for it when you want to start a pick from
 the terminal, copy a stored swatch, or move the latest result into a script or
 stylesheet.
 
-The history is one key in Edith's shared defaults suite
-(`com.pulkit.edith.shared`), so its list, copy, and clear operations work whether
+The history is stored in Edith's settings, so its list, copy, and clear operations work whether
 or not the app is running. `colour` is an accepted spelling of the group, and
 `ed color` with nothing after it is `ed color ls`.
 
-`ed color pick` asks the running menu bar app to open the same `NSColorSampler`
+`ed color pick` asks the running app to open the same colour sampler
 as the eyedropper and hotkey (`⌃⌥⌘C` unless you have rebound it). The command
 returns once the request is sent, while the pick finishes on the desktop.
 
@@ -42,16 +41,15 @@ is the same command as `ed color ls`.
 | 0 | The sampler request was sent, the listing printed, a swatch was copied, or the history was cleared. Also an empty listing, and help. |
 | 2 | `--limit` was negative (`--limit cannot be negative`), or the command line was wrong in ArgumentParser's own terms: an unknown flag, `--format` or `--limit` with no value, or a `--limit` value that is not an integer. |
 | 3 | `--format` named something that is not `hex`, `rgb`, `hsl`, `swiftUI` or `nsColor`, or `copy` named an index outside the history. |
-| 4 | `ed color pick` found the extension off or the menu bar app closed, `copy` found an empty history, or the pasteboard refused the value. |
+| 4 | `ed color pick` found the extension off, `copy` found an empty history, or the pasteboard refused the value. |
 
 Nothing in this group exits 1. Listing, copying, and clearing need no app, while
 picking is an app request and uses exit 4 when it cannot be delivered.
 
 ## Notes and gotchas
 
-- The history lives at the `colorPickerHistory` key of the
-  `com.pulkit.edith.shared` defaults suite, as a JSON-encoded array of
-  swatches. It is not a setting, so `ed config ls colorPicker` lists the
+- The history is stored in Edith's settings under `colorPickerHistory`, as a
+  JSON-encoded array of swatches. It is not a setting, so `ed config ls colorPicker` lists the
   picker's seven preferences and never the history itself, `ed config unset`
   has nothing to unset here, and neither `ed config export` nor Edith's own
   settings backup carries the swatches to another Mac.

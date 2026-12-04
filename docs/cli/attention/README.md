@@ -5,11 +5,10 @@ uses the same identity and category rules as the UI, and emits bounded JSON suit
 for scripts and agents. Initial tracking and browser permissions are configured in
 the guided Attention screen in Edith.
 
-The background agent owns both native application collection and the browser
-listener. Closing the dashboard or quitting the menu bar app leaves Attention
-tracking active while Edith's background services is enabled. Turn off Attention tracking in its
-settings to stop collection. Window titles require Accessibility permission for
-the collecting process; application duration does not.
+Closing the dashboard leaves Attention tracking active while Edith's background
+services are enabled. Turn off Attention tracking in its
+settings to stop collection. Window titles require Accessibility permission;
+application duration does not.
 
 ## Commands
 
@@ -30,11 +29,10 @@ the collecting process; application duration does not.
 - [`ed attention backup`](./backup.md)
 - [`ed attention restore`](./restore.md)
 
-A bare `ed attention` runs `status`. Events live in the background agent's
-`~/Library/Application Support/Edith/edith.sqlite` database. Settings, focus sessions,
-screen break state, and pending delivery files live in its `attention` directory. These paths follow
-the app's data directory in test or development environments. CLI event queries
-report agent failures instead of returning an empty summary.
+A bare `ed attention` runs `status`. Events, settings, focus sessions and
+screen break state are stored in Edith's data folder,
+`~/Library/Application Support/Edith`. Event queries report a failure instead of
+returning an empty summary.
 
 Summaries resolve overlap before totaling time. A browser heartbeat replaces the
 enclosing browser application for that interval, so Chrome and the active site are

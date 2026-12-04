@@ -21,11 +21,9 @@ Commands print readable tables and short lines, on a terminal and through a
 pipe alike. Add `--json` to get the engine's reply as one JSON line:
 `{"id": "cli:<method>", "result": {...}}`. Scripts and agents that parse the
 output should always pass `--json`. `api snapshot` and `api call` always print
-JSON. `status` prints `key: value` lines unless you pass `--json`. Edith reads
-the replies of `workspace list`, `workspace create`, `tab create`, `pane get`,
-`pane split`, `pane process-info`, `agent list` and `agent get` without
-`--json`, so until Edith passes the flag those eight print the JSON line
-whenever stdout is not a terminal. `ls` is the readable agent table in every
+JSON. `status` prints `key: value` lines unless you pass `--json`. `workspace list`, `workspace create`, `tab create`, `pane get`, `pane split`,
+`pane process-info`, `agent list` and `agent get` print the JSON line whenever
+stdout is not a terminal. `ls` is the readable agent table in every
 case.
 
 Every command has its own help: `edith-agents pane split --help`. A command
@@ -45,7 +43,7 @@ Global options go before the command:
 | Option | What it does |
 | --- | --- |
 | `--session NAME` | Use a named engine session (`[A-Za-z0-9._-]`, at most 64 characters) |
-| `--home PATH` | Use this engine home instead of `EDITH_AGENTS_HOME` |
+| `--home PATH` | Use this engine home folder instead of the default `~/.edith/agents` |
 | `--remote SSH_TARGET` | Open the terminal client against an engine reached with `ssh SSH_TARGET edith-agents bridge` |
 | `--remote-keybindings local\|server` | Whose keybindings apply in a remote client |
 | `--machine NAME` | Run an engine command on a saved SSH machine (see [Saved machines](#saved-machines)) |
@@ -409,7 +407,7 @@ edith-agents --machine build agent list --json
 | `service status\|restart\|uninstall` | Service state with its log path, linger, enabled state, version drift and a repair hint; on Linux also memory protection and the OOM score |
 | `service protect [--undo] [--yes]` | On Linux with systemd, reserve memory for the engine and lower its OOM score through systemd drop-ins, optionally for sshd and tailscaled too. Asks for sudo; run it as yourself |
 | `session list\|stop\|delete\|attach` | Named sessions |
-| `service env [list] [--names]`, `service env set KEY=VALUE...`, `service env unset KEY...` | Edit `service.env`, the environment the engine and its panes start with. Values are literal; `PATH` and `EDITH_AGENTS*` are refused. Run `service restart` after a change |
+| `service env [list] [--names]`, `service env set KEY=VALUE...`, `service env unset KEY...` | Edit `service.env`, the environment the engine and its panes start with. Values are literal; `PATH` and the engine's own variables are refused. Run `service restart` after a change |
 | `doctor [--fix\|--dry-run]` | The threads database size and the space it can reclaim; asks before reclaiming on a terminal, `--fix` reclaims without asking |
 | `up [--yes] [--no-service] [--no-integrations]` | Set up this machine: install or update the login service, start the engine and offer the missing agent integrations |
 | `update --from PATH\|URL [--sha256 HEX] [--handoff]` | Install a new `edith-agents` into `~/.edith/agents/bin` after checking it runs; `--handoff` moves the running engine's panes to it |

@@ -97,8 +97,7 @@ $ ed download ls
 3  queued       audio  https://youtu.be/dQw4w9WgXcQ
 ```
 
-Behaviour: `ls` reads one file and writes nothing, needs neither the main
-window nor the menu bar app, and never fails because Edith is closed. An empty
+Behaviour: `ls` reads one file and writes nothing. An empty
 queue writes `the download queue is empty` to stderr, or `nothing is
 downloading` with `--active`, leaves stdout empty and exits 0. A list cut short
 by `--limit` says so on stderr: `showing 25 of 41; pass --limit 0 for all of

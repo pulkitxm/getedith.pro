@@ -1,7 +1,7 @@
 # `ed crew defaults`
 
-The model, effort and fast mode Edith passes whenever it starts an agent of a
-given kind. The Agent Launch Settings sheet on the Agents page edits the same
+The model, effort and fast mode Crew passes whenever it starts an agent of a
+given kind. The Agent Launch Settings sheet on the Crew page edits the same
 values.
 
 ```

@@ -1,6 +1,6 @@
 # `ed crew select`
 
-Shows one Agents tab in the Edith window, the same way Command-number does.
+Shows one Crew tab in the Edith window, the same way Command-number does.
 
 [`ed crew`](./README.md)
 

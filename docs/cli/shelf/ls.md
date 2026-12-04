@@ -73,8 +73,7 @@ $ ed shelf ls
 2  notes 2.pdf     48.2 KB  2026-08-01T09:12:44Z
 ```
 
-Behaviour: `ls` reads the index and stats each file, writes nothing, and needs
-neither the main app nor the menu bar helper. An empty shelf is not an error:
+Behaviour: `ls` reads the index and stats each file, and writes nothing. An empty shelf is not an error:
 without `--json` it writes `the shelf is empty` to stderr, leaves stdout empty
 and exits 0, and with `--json` it prints `[]` and exits 0. An unreadable or
 absent index decodes to an empty shelf, so a corrupted index looks exactly like

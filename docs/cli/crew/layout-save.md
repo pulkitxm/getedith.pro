@@ -1,6 +1,6 @@
 # `ed crew layout save`
 
-Saves the pane geometry of a split tab under a name.
+Saves the pane geometry of a split Crew tab under a name.
 
 [`ed crew`](./README.md)
 

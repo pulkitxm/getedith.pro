@@ -32,7 +32,7 @@ Each target maps to exactly one docker command, and the dry run prints it:
 | `system` | `docker system prune -f` | Stopped containers, unused networks, dangling images and build cache. Volumes are not included. |
 
 ```
-$ ed machines devbox docker prune
+$ ed machines docker prune devbox
 would run: docker system prune -f
 pass --yes to do it
 ```
@@ -70,10 +70,10 @@ Without `--json` that same stdout is printed raw.
 ## Examples
 
 ```
-ed machines devbox docker prune
-ed machines devbox docker prune images --json
-ed machines devbox docker prune builder --yes
-ed machines devbox docker prune volumes --yes
+ed machines docker prune devbox
+ed machines docker prune devbox images --json
+ed machines docker prune devbox builder --yes
+ed machines docker prune devbox volumes --yes
 ```
 
 ## Behaviour notes
@@ -82,7 +82,7 @@ The target is checked before anything else happens, including before the
 connection is opened, so a typo costs nothing and exits 3 with the valid list:
 
 ```
-$ ed machines devbox docker prune everything
+$ ed machines docker prune devbox everything
 error: docker cannot prune everything
 hint: try: images, volumes, networks, builder, system
 ```

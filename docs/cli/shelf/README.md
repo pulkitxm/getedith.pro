@@ -7,9 +7,8 @@ path of something you already dropped there without opening the shelf at all.
 
 The shelf is a plain folder with an index beside it: the files sit flat in
 `~/Library/Application Support/Edith/Shelf`, and `.index.json` in that same
-folder records each one's id, name, canvas position and when it landed. File,
-text, position and removal mutations work without Edith running. `share` asks
-the running Shelf to send the selected items with AirDrop.
+folder records each one's id, name, canvas position and when it landed. `share` asks
+Shelf to send the selected items with AirDrop.
 
 Items are numbered from 1, newest first by the time they were added. That
 number is what `path`, `update`, `rm`, `open`, `reveal`, `share`, `copy-path`,
@@ -78,11 +77,11 @@ nothing after it runs `ls`, including its flags: `ed shelf --json` is
 | 1 | A file or index mutation failed. The hint is the system's own description. |
 | 2 | The command line was wrong in ArgumentParser's own terms: an unknown flag, a missing `<index>` or `<file>`, an `<index>` that is not an integer, or an extra positional argument. |
 | 3 | `add` was given a path with nothing at it, or an item command was given a number below 1 or above the number of items. |
-| 4 | An item command was run on an empty shelf, or `share` could not reach an enabled running Shelf. |
+| 4 | An item command was run on an empty shelf, or `share` could not reach an enabled Shelf. |
 
 For local index operations, exit 4 means the shelf is empty. For `share`, it
-means the menu bar helper is not running, the Shelf extension is off, the
-items disappeared before the helper handled them, or no shelf panel could
+means the Shelf extension is off, the
+items disappeared before Edith handled them, or no shelf panel could
 present the picker. `ls` treats an empty shelf as success, so use it when
 probing state.
 
@@ -93,8 +92,8 @@ probing state.
   in that same folder, hidden by its leading dot. Because names are made
   unique against the folder, adding a file called `.index.json` lands as
   `.index 2.json` rather than clobbering the index.
-- The CLI and notch helper use one mutation executor and broadcast each saved
-  snapshot. Changes made by `ed` appear in a running shelf, and the next UI
+- `ed` and the Shelf in the notch change the shelf the same way. Changes made
+  by `ed` appear in a running shelf, and the next UI
   action starts from the same index instead of restoring a stale in-memory list.
 - `ls` sorts newest first every time, but the index file is written in whatever
   order the writer used. `add` appends, the way the app does. A confirmed `rm`

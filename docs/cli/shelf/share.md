@@ -8,9 +8,9 @@ ed shelf share <n...> [--json]
 ```
 
 JSON reports `action`, `opened`, and an `items` array containing the full
-item documents. The helper receives the whole selection in one typed request,
+item documents. Edith receives the whole selection at once,
 then confirms that the picker opened before the command exits successfully.
-Exit 4 means Edith is not running, the Shelf extension is off, the items
+Exit 4 means the Shelf extension is off, the items
 are no longer available, or no shelf panel can present the picker.
 
 - [`ed shelf`](./README.md)

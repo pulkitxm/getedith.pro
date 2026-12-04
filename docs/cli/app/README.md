@@ -1,13 +1,7 @@
 # `ed app`
 
-`ed app` inspects and controls the Edith installation associated with this CLI.
-The window, menu bar, core services, and downloaded extension engines run in one
-app process. The production bundle identifier is `com.pulkit.edith`; development
-builds have a separate identifier and data for each worktree.
-
-Commands reach the matching app through its authenticated local command channel.
-Use the CLI inside a development app to control that build. The `ed` on your
-shell path normally reaches the installed application.
+`ed app` inspects and controls the Edith app that this `ed` belongs to. The
+`ed` on your shell path reaches the Edith in your Applications folder.
 
 `quit`, `relaunch`, `rollback`, and `clear-updates` preview their effect until `--yes` is
 present. JSON previews include `action`, `targets`, `applied`, `changed`, and
@@ -18,7 +12,7 @@ present. JSON previews include `action`, `targets`, `applied`, `changed`, and
 | Command | What it does |
 | --- | --- |
 | `ed app info` | Show app identity, version, build, and bundle path. |
-| `ed app diagnostics` | Inspect the app process, core services, and active extensions. |
+| `ed app diagnostics` | Inspect the running app, its services, and active extensions. |
 | `ed app paths` | List the installation's data and support folders. |
 | `ed app links` | List creator, community and extension guide links. |
 | `ed app open-path <id>` | Open or reveal one listed path. |
@@ -85,18 +79,17 @@ present. JSON previews include `action`, `targets`, `applied`, `changed`, and
 
 ## Notes and gotchas
 
-Closing windows leaves the same app process, menu bar, and enabled background
-work running. `ed app quit --completely --yes` quits that process and its
-extension engines. `ed app relaunch --yes` restarts the matching app so new
+Closing the window keeps Edith running in the menu bar, along with enabled
+background work. `ed app quit --completely --yes` quits everything. `ed app relaunch --yes` restarts the matching app so new
 permission grants can take effect.
 
 Availability depends on the installation and enabled extensions. Check
 `ed app actions --json` and `ed extensions ls --json` before invoking an optional
-feature. Development builds do not provide the production updater.
+feature.
 
 `--json` writes one document to stdout. Diagnostics and paths can contain local
 paths or other personal information. Window snapshots capture the actual open
-content, so use a separate build with synthetic data for shareable evidence.
+content, so check them before you share them.
 
 ## Where to go next
 

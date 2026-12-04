@@ -61,28 +61,14 @@ The reversal replays the step's moves backwards using the same guarded rename
 in the meantime stops rather than overwriting, and it stops at the first move
 that fails.
 
-Three things make this exit 4. Edith's main window not being open at all, which
-is checked as soon as the name has resolved, so a name that matches nothing
-still exits 3 ahead of it:
-
-```
-$ ed machines files undo devbox
-error: the undo history lives in an open Finder window, and Edith is not running
-hint: open Edith and its Files window for Devbox, then retry
-```
-
-A running app with nothing to give back:
+When no open Files window for that machine has anything to undo, the command
+exits 4. A name that matches no machine exits 3 first:
 
 ```
 $ ed machines files undo devbox
 error: no Finder window for Devbox has anything to undo
 hint: open one with the Files tab, or reverse it with `ed machines files mv`
 ```
-
-And an app that never answers within the 20 seconds, which is reported as
-`Edith did not answer for undoing a file change in time`, or as
-`Edith is not running, so it cannot answer for undoing a file change` when the
-menu bar helper has gone away in the meantime.
 
 On success the human line is `undid <label> on <machine>`. The label is the
 pane's own menu title, which already starts with the word Undo, so the line

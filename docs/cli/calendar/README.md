@@ -1,14 +1,13 @@
 # `ed calendar`
 
-Your schedule, as the Edith app sees it. The calendar grant belongs to the Edith
-bundle rather than to this binary, so `ed` never reads EventKit itself: it asks
-the running menu bar app for the events it holds and prints them. Reach
-for it when you want the next few days on stdout, or as JSON for something else
-to read.
+Your schedule, as the Edith app sees it. Calendar access belongs to Edith, so
+`ed` asks Edith for the events and prints them. You do not need to open Edith
+first: `ed` starts it in the background when needed. Reach for it when you want
+the next few days on stdout, or as JSON for something else to read. The same
+agenda is on the Calendar page in Edith.
 
-The agenda and join commands need the running app. If the app is closed, the Calendar extension is off, or
-macOS has not granted calendar access, it exits 4 and says which of the three it
-was.
+If the Calendar extension is off or macOS has not granted calendar access, the
+command exits 4 and says which.
 
 ## At a glance
 
@@ -41,7 +40,7 @@ an alias for `ed calendar availability`.
 | 0 | Events were printed, including the case where the window holds none |
 | 2 | `--days` was outside 0 through 120, had no value or was not an integer, an `availability` option or a `cost` assumption was invalid, or the command line carried an unknown flag |
 | 3 | `join`, `directions` or `cost` could not find one unambiguous event |
-| 4 | The menu bar app is not running, the Calendar extension is off, macOS has not granted calendar access, or the app did not answer within 4 seconds |
+| 4 | The Calendar extension is off, macOS has not granted calendar access or did not let Edith read the calendar, or the command timed out |
 
 ## Notes and gotchas
 

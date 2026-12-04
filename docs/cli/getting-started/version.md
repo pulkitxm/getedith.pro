@@ -29,14 +29,11 @@ ed version --json
 ed --version
 ```
 
-`appRunning` is about the menu bar helper, bundle id
-`com.pulkit.edith.helper.v2`, not the main window, because the helper is what
-answers the commands that need the app. This is the polite way to find out: it
+`appRunning` reports whether the Edith app is running. This is the polite way to find out: it
 reports the state and exits 0 either way, where a command that actually needs
 the app exits 4.
 
-`ed --version` prints the same string through the argument parser. The version
-is declared on the root command, so it is inherited: `ed schema --version` and
+`ed --version` prints the same string, and every command accepts it: `ed schema --version` and
 `ed machines ls --version` also print `1.0.0` and exit 0.
 
 ## Where to go next

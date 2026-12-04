@@ -8,9 +8,8 @@ the saved port forwards and command snippets each machine offers.
 The directory is three JSON files under
 `~/Library/Application Support/Edith/machines`: `machines.json`,
 `forwards.json` and `snippets.json`. Passwords and key passphrases live in the
-login keychain, never in those files. The terminal broadcast group talks to the
-running Edith app because its purpose is to write into already open tabs. Every
-other command on this page works whether or not Edith is running; every
+login keychain, never in those files. The terminal broadcast group writes into tabs
+already open in Edith. You do not need to open Edith first: `ed` starts it in the background when needed. Every
 mutation posts the same `machinesChanged` notification the app posts to itself,
 so an open Machines window updates immediately when it is there to hear it.
 The Tools and Processes tabs use the same operation definitions as these
@@ -174,9 +173,7 @@ alias, followed by ` · user@host` when the resolved target differs from the
 alias.
 
 A stored password or passphrase is not part of the record and no command prints
-it. It lives in the login keychain under service `com.pulkit.edith.machines`,
-account `<id>.password` or `<id>.passphrase`, which is the same item the app
-reads and writes.
+it. It lives in your login keychain, in the same item the app reads and writes.
 
 ## Commands
 
@@ -222,9 +219,8 @@ operation as the mounted-disk button. It exits 4 when the machine is not mounted
 remote command's own exit code, so any value from 0 to 255 can come back and
 none of them mean what the table above says.
 
-Only `ed machines terminal broadcast` needs the Edith app. It exits 4 when the
-main app is closed, 3 when the selected machine has no open or running terminal
-tabs, and 1 when only some running tabs receive the line.
+`ed machines terminal broadcast` exits 3 when the selected machine has no open
+or running terminal tabs, and 1 when only some running tabs receive the line.
 
 ## Notes and gotchas
 
@@ -243,12 +239,7 @@ tabs, and 1 when only some running tabs receive the line.
   `ed machines metrics devbox`, still parses. `ed <machine> ...` is shorthand for
   `ed machines <machine> ...`, and `ed <machine>` alone is
   `ed machines show <machine>`.
-- Every mutation posts `com.pulkit.edith.machinesChanged` on the distributed
-  notification centre. That is fire and forget: nothing waits for a reply, and
-  posting with Edith closed is harmless.
-- The `machines` extension, the switch that decides whether the app shows the
-  Machines tab, is never consulted by `ed`. These commands work with every
-  extension turned off.
+- Changes made with `ed` show up in Edith right away.
 - Indexes are positions in a listing, not identities. Removing a forward or a
   snippet renumbers everything after it, so read the list again between two
   deletes rather than counting down.
