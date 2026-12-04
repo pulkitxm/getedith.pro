@@ -7,8 +7,8 @@ ed cleaner categories
 ed cleaner categories --json
 ```
 
-The catalogue includes Xcode, language and package-manager caches, browser and application caches, crash reports, archives and device backups. Additional project rules are discovered under explicit roots. Category identifiers are case-sensitive.
+The catalogue includes unused apps, leftovers of removed apps, app cache and log files, web app caches, installers, unfinished and old downloads, broken preference files and background items, device backups and updates, Xcode, language and package-manager caches, browser and application caches, crash reports and archives. Additional project rules are discovered under explicit roots. Category identifiers are case-sensitive.
 
-Browser caches, application caches, device backups and crash reports added with Cleaner start unchecked. Quit the owning application before removing caches. Device backups and release archives contain valuable data and require deliberate selection. JSON includes `category`, `name`, `detail`, `paths` and `onByDefault` for each catalogue entry.
+Every category belongs to a group (Apps, System junk, Browsers, App caches, Downloads, iPhone and iPad, Developer tools, Projects) and has a safety level: `safe` (rebuilt or downloaded again), `review` (check each item) or `personal` (can hold your own files). Only safe categories can start selected; unused apps, leftovers, old downloads, device backups and release archives always need deliberate selection. Quit the owning application before removing caches. JSON includes `category`, `name`, `detail`, `group`, `safety`, `paths`, `detector` and `onByDefault` for each catalogue entry; `detector` names the built-in search for categories that are found by inspection rather than fixed paths.
 
 [Cleaner](./README.md) · [All commands](../README.md).

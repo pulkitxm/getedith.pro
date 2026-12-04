@@ -4,12 +4,12 @@ Cleaner combines Cleanup, Disk Map and File review.
 
 | Command | Purpose |
 | --- | --- |
-| [`scan`](./scan.md) | Inspect cache and project categories. |
-| [`categories`](./categories.md) | Show every rule, path and default selection. |
+| [`scan`](./scan.md) | Inspect caches, unused apps, leftovers, downloads and project categories. |
+| [`categories`](./categories.md) | Show every rule, path, group, safety level and default selection. |
 | [`clean`](./clean.md) | Preview or move an explicit selection to Trash. |
 | [`drives`](./drives.md) | List available volumes. |
 | [`machines [scan\|clean]`](./machines.md) | Scan and clean the machines saved in Machines like this Mac. |
-| `worktrees --root <folder>` | Inspect worktree size, age and git status. |
+| `worktrees --root <folder>` | Inspect worktree size, age, git status and whether Cleaner may remove it. |
 | [`map <folder> --json`](./map.md) | Export allocated and logical sizes, coverage and ranked entries. |
 | [`review <folder> --json`](./review.md) | Find large, old and duplicate files and installers. |
 | [`protect [path]`](./protect.md) | Add a persistent protection, or list existing protections. |
@@ -37,6 +37,6 @@ Trash history records at most 500 receipts; the screen offers search and pages o
 
 ## Navigation
 
-Enable Cleaner in Library and open its page. Cleanup offers categories and worktree controls. Disk Map offers treemap and rings, largest-item lists, search, size filtering and hidden-entry controls. Files offers review presets, sorting, file selection and report export. Restore offers persistent protected paths and Trash history.
+Enable Cleaner in Library and open its page. Cleanup offers categories and worktree controls. Disk Map offers treemap and rings, largest-item lists, search, size filtering and hidden-entry controls. Files offers review presets, sorting, file selection and report export. Restore offers persistent protected paths and the history of every move, permanent delete and worktree removal.
 
 [All commands](../README.md).
