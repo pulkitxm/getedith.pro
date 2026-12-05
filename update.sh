@@ -187,6 +187,8 @@ resolve_download_url() {
   if [[ "$url" == "$download_api_prefix"* ]]; then
     [[ "${url#"$download_api_prefix"}" == "v$latest_version" ]] || return 1
     url="${release_prefix}download/v$latest_version/Edith.dmg"
+  elif [[ "$url" == "${release_prefix}download/v$latest_version/Edith.tar.xz" ]]; then
+    url="${release_prefix}download/v$latest_version/Edith.dmg"
   fi
   [[ "$url" =~ $release_download_pattern ]] || return 1
   printf '%s\n' "$url"
