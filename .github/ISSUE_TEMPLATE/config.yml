@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Ask a question
-    url: https://github.com/pulkitxm/getedith.pro/discussions
+    url: https://github.com/getEdith/getedith.pro/discussions
     about: Questions, setups and ideas that are not ready to be a request.
   - name: Report a vulnerability
-    url: https://github.com/pulkitxm/getedith.pro/security/advisories/new
+    url: https://github.com/getEdith/getedith.pro/security/advisories/new
     about: Report security problems privately, never in a public issue.

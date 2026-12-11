@@ -1,7 +1,7 @@
 # Security
 
 Please report vulnerabilities privately through
-[GitHub private vulnerability reporting](https://github.com/pulkitxm/getedith.pro/security/advisories/new).
+[GitHub private vulnerability reporting](https://github.com/getEdith/getedith.pro/security/advisories/new).
 Do not open a public issue, discussion or comment about it.
 
 Include the Edith version (`ed version`), the extension and its version if one

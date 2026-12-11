@@ -20,21 +20,21 @@ curl -fsSL https://getedith.pro/update_app_to_latest.sh | bash
 
 ## Report a bug
 
-[Open a bug report](https://github.com/pulkitxm/getedith.pro/issues/new?template=bug_report.yml).
+[Open a bug report](https://github.com/getEdith/getedith.pro/issues/new?template=bug_report.yml).
 Include your Edith version (Edith menu, About Edith, or `ed version`), your
 macOS version and the steps that make it happen. Search the
-[open issues](https://github.com/pulkitxm/getedith.pro/issues) first and add
+[open issues](https://github.com/getEdith/getedith.pro/issues) first and add
 to an existing one when it is the same problem.
 
 ## Request a feature
 
-[Open a feature request](https://github.com/pulkitxm/getedith.pro/issues/new?template=feature_request.yml)
+[Open a feature request](https://github.com/getEdith/getedith.pro/issues/new?template=feature_request.yml)
 for a new extension, a change to an existing one, or anything in the app.
 Describe the problem you want solved before the solution you have in mind.
 
 ## Ask a question
 
-Use [Discussions](https://github.com/pulkitxm/getedith.pro/discussions) for
+Use [Discussions](https://github.com/getEdith/getedith.pro/discussions) for
 questions, setups and ideas that are not ready to be a request.
 
 ## Security
