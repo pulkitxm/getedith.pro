@@ -16,6 +16,7 @@ Cleaner combines Cleanup, Disk Map and File review.
 | `protect <path> --remove` | Remove a protection. |
 | [`history --json`](./history.md) | List recorded Trash locations and restore identifiers. |
 | [`restore <receipt-id> [--yes]`](./restore.md) | Preview a restore, then apply it without overwriting files. |
+| [`reset [plan\|apply\|ls\|restore\|purge]`](./reset.md) | Preview, hold and undo a Reset of caches, history and leftovers. Beta. |
 
 ## File review
 

@@ -1,6 +1,6 @@
 # `ed clipboard ls`
 
-Lists the history with the number every other verb takes.
+Shows the clipboard history, each entry with the number every other verb takes.
 
 ```
 ed clipboard ls [--pinned] [--search <text>] [--category <kind>] [--limit <n>] [--json]

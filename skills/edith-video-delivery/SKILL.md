@@ -41,7 +41,7 @@ settings rather than inventing flags from the tool-name pattern.
 Read [full-quality delivery](references/full-quality-delivery.md) before choosing
 output settings. Read local `references/` files if the full skill folder is
 attached. The Plugins preview and copy contain only `SKILL.md`; for a Markdown-only
-attachment, fetch each referenced path from GitHub repository `pulkitxm/edith`,
+attachment, fetch each referenced path from GitHub repository `getEdith/edith`,
 branch `main`, beneath `skills/edith-video-delivery/`. If fetching
 fails, use installed help and report the unavailable guidance rather than guessing.
 

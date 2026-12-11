@@ -58,7 +58,7 @@ sorting by capture date, reserving or relinking assets. Read local `references/`
 files when the full skill folder is available. The Plugins preview and copy contain
 only `SKILL.md`; for a Markdown-only attachment, fetch each referenced path from
 GitHub repository
-`pulkitxm/edith`, branch `main`, beneath
+`getEdith/edith`, branch `main`, beneath
 `skills/edith-video-edit/`. If a blueprint is unavailable, report
 that limitation and use installed help rather than guessing its contract.
 
